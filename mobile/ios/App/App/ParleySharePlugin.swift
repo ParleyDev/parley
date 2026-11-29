@@ -9,8 +9,7 @@ import Capacitor
 ///
 /// The other way, `ParleyShare.save({ url, name })` saves a file from a chat to the phone: downloaded in the background
 /// to a temporary file (so a video too big to hold in memory saves too, and leaving the app doesn't stop it), then the
-/// share sheet with it (Save Video, Save Image, Save
-/// to Files). The web view cannot download, and opening the file's address left the app for the browser.
+/// share sheet with it (Save Video, Save Image, Save to Files). The web view cannot download, and opening the file's address left the app for the browser.
 @objc(ParleySharePlugin)
 public class ParleySharePlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "ParleySharePlugin"
@@ -81,8 +80,10 @@ public class ParleySharePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         while let top = vc.presentedViewController, !top.isBeingDismissed { vc = top }
         let sheet = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+        // The file stays put when the sheet closes: Save to Files closes the sheet first and only then shows its own
+        // picker, which still needs the file (removing it here made that picker open and close at once). Earlier
+        // saves are cleared out by the next one (SaveDownloads.sweep).
         sheet.completionWithItemsHandler = { _, completed, _, _ in
-            try? FileManager.default.removeItem(at: dir)
             call.resolve(["done": completed])
         }
         // iPad: the sheet is a popover, from the middle of the screen.
@@ -131,6 +132,7 @@ final class SaveDownloads: NSObject, URLSessionDownloadDelegate {
     }()
 
     func start(_ url: URL, name: String, done: @escaping (Outcome) -> Void) {
+        SaveDownloads.sweep()
         let task = session.downloadTask(with: url)
         lock.lock(); waiting[task.taskIdentifier] = (name, done); lock.unlock()
         task.resume()
@@ -166,6 +168,18 @@ final class SaveDownloads: NSObject, URLSessionDownloadDelegate {
         // Only failures are still waiting here: a finished download was handed over above.
         guard let entry = take(task) else { return }
         entry.done(.failed(error?.localizedDescription ?? "The file could not be downloaded"))
+    }
+
+    /// Removes the folders of earlier saves, once whatever the share sheet handed them to (Files, Mail, AirDrop) has
+    /// long finished with them. iOS also empties the temporary folder by itself now and then.
+    static func sweep(olderThan age: TimeInterval = 3600) {
+        let fm = FileManager.default
+        let tmp = fm.temporaryDirectory
+        guard let items = try? fm.contentsOfDirectory(at: tmp, includingPropertiesForKeys: [.creationDateKey]) else { return }
+        for dir in items where dir.lastPathComponent.hasPrefix("ParleySave-") {
+            let made = (try? dir.resourceValues(forKeys: [.creationDateKey]))?.creationDate ?? .distantPast
+            if Date().timeIntervalSince(made) > age { try? fm.removeItem(at: dir) }
+        }
     }
 
     func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
