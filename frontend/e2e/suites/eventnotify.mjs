@@ -5,7 +5,7 @@
 import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright'
-import { WEB, S, reg, call, callS, ok, finish, adminToken, testContainer } from '../lib.mjs'
+import { WEB, B, H, S, reg, call, callS, ok, finish, adminToken, testContainer } from '../lib.mjs'
 
 const admin = await adminToken()
 // Links are absolute, on the instance's APP_URL: http(s)://host[:port].
@@ -56,6 +56,16 @@ let m = await waitFor((x) => x.content.includes(`New account: **evtnew${S}**`))
 ok('a sign-up is posted by the Parley account', !!m && m.author?.username?.startsWith('parley'), JSON.stringify(m?.author))
 ok('with a link to the user in the console', linked(m?.content, 'User', `/admin/users/${fresh.user.id}`), m?.content)
 ok('under its category', m?.content.startsWith('**Users** · '))
+// Trying Parley as a guest isn't a sign-up; keeping that account is, and says so.
+const settings = await call(admin.token, 'GET', '/admin/settings')
+await callS(admin.token, 'PUT', '/admin/settings', { ...settings, demo_guild_id: g.id })
+const guest = await fetch(`${B}/auth/guest`, { method: 'POST', headers: { ...H, 'X-Forwarded-For': `10.9.${Date.now() % 250}.7` }, body: '{}' }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }))
+await new Promise((r) => setTimeout(r, 500))
+ok('a guest trying Parley is not posted', guest.status === 200 && !(await posts()).some((x) => x.content.includes(guest.body.user.username)), JSON.stringify(guest.body))
+await callS(guest.body.token, 'POST', '/auth/claim', { username: `evtkept${S}`, email: `evtkept${S}@x.io`, password: 'password1' })
+m = await waitFor((x) => x.content.includes(`New account: **evtkept${S}** (kept a guest account)`))
+ok('keeping a guest account is posted as a new account', !!m && linked(m.content, 'User', `/admin/users/${guest.body.user.id}`), m?.content)
+await callS(admin.token, 'PUT', '/admin/settings', { ...settings, demo_guild_id: settings.demo_guild_id ?? null })
 const made = await call(a.token, 'POST', '/guilds', { name: `**loud** @everyone ${S}` })
 m = await waitFor((x) => x.content.includes('created the server'))
 ok('a new server is posted with links to it and its owner', m?.content.includes(`/admin/servers/${made.id}`) && m.content.includes(`/admin/users/${a.user.id}`), m?.content)

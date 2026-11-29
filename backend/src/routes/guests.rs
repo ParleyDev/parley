@@ -113,8 +113,9 @@ struct ClaimReq {
     password: String,
 }
 
-/// `POST /auth/claim {username, email, password}`: keep the guest as a normal account, with everything it did.
-async fn claim(State(state): State<AppState>, AuthUser(uid): AuthUser, Json(req): Json<ClaimReq>) -> AppResult<Json<PrivateUser>> {
+/// `POST /auth/claim {username, email, password}`: keep the guest as a normal account, with everything it did. This is
+/// a sign-up like `/auth/register`: the same checks, and it posts the Users event ("New account").
+async fn claim(State(state): State<AppState>, headers: HeaderMap, AuthUser(uid): AuthUser, Json(req): Json<ClaimReq>) -> AppResult<Json<PrivateUser>> {
     if !is_guest(&state, uid).await? { return Err(AppError::BadRequest("This account isn't a guest".into())) }
     let settings = crate::routes::admin::load_settings(&state.db).await?;
     if !settings.registration_enabled { return Err(AppError::BadRequest("Sign-ups are closed on this instance".into())) }
@@ -125,7 +126,7 @@ async fn claim(State(state): State<AppState>, AuthUser(uid): AuthUser, Json(req)
     }
     if crate::routes::deletion::reserved_username(&username) { return Err(AppError::BadRequest("That username is reserved".into())) }
     if !email.contains('@') || email.len() > 254 { return Err(AppError::BadRequest("Invalid email".into())) }
-    if crate::routes::deletion::email_blocked(&state, &email).await? {
+    if crate::routes::deletion::email_blocked(&state, &email).await? || crate::abuse::email_banned(&state, &email).await {
         return Err(AppError::BadRequest("This email can't be used to sign up right now".into()));
     }
     if req.password.len() < 8 { return Err(AppError::BadRequest("Password must be at least 8 characters".into())) }
@@ -137,6 +138,8 @@ async fn claim(State(state): State<AppState>, AuthUser(uid): AuthUser, Json(req)
     sqlx::query("UPDATE users SET username = $2, email = $3, password_hash = $4, guest = false, guest_seen_at = NULL WHERE id = $1 AND guest")
         .bind(uid).bind(&username).bind(&email).bind(&hash).execute(&state.db).await?;
     crate::routes::auth::send_verification(&state, uid, &email).await;
+    crate::notify::send(&state, crate::notify::Event::new("users", "user.signup", format!("New account: **{}** (kept a guest account)", crate::notify::name(&username))).user(uid));
+    crate::abuse::check_new_account(&state, uid, &client_ip(&headers)).await;
     let user = sqlx::query_as::<_, PrivateUser>(&format!("SELECT {PRIVATE_USER_COLS} FROM users WHERE id = $1")).bind(uid).fetch_one(&state.db).await?;
     state.hub.emit_users(vec![uid], "USER_UPDATE", json!(user));
     Ok(Json(user))
