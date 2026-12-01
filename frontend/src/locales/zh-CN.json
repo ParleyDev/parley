@@ -4990,5 +4990,14 @@
 "Profile style": "个人资料风格",
 "1 item": "1 件物品",
 "Filters": "筛选",
-"Show {n}": "显示 {n} 项"
+"Show {n}": "显示 {n} 项",
+"Lower": "放下",
+"Lower all hands": "放下所有人的手",
+"Raised hand": "已举手",
+"Raised hand #{n}": "第 {n} 位举手",
+"Raised hands": "举手",
+"Raised hands — {n}": "举手 — {n}",
+"Your hand was lowered because you spoke.": "你已发言，举手已自动放下。",
+"{name} (you)": "{name}（你）",
+"✋ {name} raised their hand": "✋ {name} 举手了"
 }

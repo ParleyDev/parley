@@ -2,7 +2,7 @@
 title: Spraak en video
 section: Praten
 summary: Doe mee in spraakkanalen, bel vrienden, deel je scherm, houd stages en houd gesprekken privé.
-source: dab86ccace07
+source: 31da2968d831
 ---
 
 ![Een spraakkanaal met camera's aan en de gespreksknoppen](shot:voice)
@@ -30,6 +30,7 @@ Je kunt het kleine gespreksvenster naar elke hoek slepen en het formaat aanpasse
 | **Dempen** | Zet je microfoon uit. Met het pijltje ernaast kies je je microfoon, speakers en volumes. |
 | **Camera** | Zet je camera aan. Met het pijltje bekijk je een voorbeeld en kies je welke camera. |
 | **Scherm delen** | Toont een venster, een tabblad of je hele scherm. |
+| **Hand opsteken** | Laat zien dat je iets wilt zeggen. Zie [Je hand opsteken](#raising-your-hand). |
 | **Reactie** | Laat een emoji over het gesprek zweven. |
 | **Ondertiteling** | Live ondertiteling van wat mensen zeggen, als de server die heeft. |
 | **Activiteiten** | **Samen kijken** (YouTube synchroon), spelletjes zoals **Boter-kaas-en-eieren**, en apps. |
@@ -46,6 +47,17 @@ Ieders beeld wordt zo groot gemaakt dat het in het venster past, dus er valt nie
 Een knop die je nu niet kunt gebruiken, blijft op zijn plek staan, gedimd. Wijs hem aan om te zien waarom: misschien heb je geen toestemming in dit kanaal, heeft een moderator je gedempt of is het gesprek nog aan het verbinden. Wijs **Dempen** aan om de sneltoets te zien.
 
 Het pijltje naast **Scherm delen** stelt de **Kwaliteit van schermdeling** in en of je **Geluid delen** wilt. Terwijl je deelt, laat het zien wat er wordt verzonden en kun je **Iets anders delen** zonder te stoppen.
+
+## Je hand opsteken
+
+Klik in een spraakkanaal of gesprek op **Hand opsteken** (of druk op <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>) om te laten zien dat je iets wilt zeggen zonder iemand te onderbreken.
+
+- Je afbeelding krijgt een gele rand en een ✋ met je plek in de rij. Wie als eerste een hand opstak, is nummer 1.
+- Iedereen in het gesprek ziet een melding, en de ✋ bovenaan het gesprek toont de opgestoken handen op volgorde.
+- Je hand zakt vanzelf zodra je een paar seconden hebt gesproken. Klik op **Hand laten zakken** om hem zelf te laten zakken.
+- Moderators met **Leden dempen**, en de eigenaar van een groeps-DM, kunnen ieders hand laten zakken via die lijst of door met rechts op diens afbeelding te klikken, of op **Alle handen laten zakken** klikken.
+
+Op een podium vraagt **Hand opsteken** de moderators juist of je mag spreken (zie [Podia](#stages)).
 
 ## Iemand bellen
 

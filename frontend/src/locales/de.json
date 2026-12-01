@@ -4990,5 +4990,14 @@
 "Profile style": "Profil-Style",
 "1 item": "1 Item",
 "Filters": "Filter",
-"Show {n}": "{n} anzeigen"
+"Show {n}": "{n} anzeigen",
+"Lower": "Senken",
+"Lower all hands": "Alle Hände senken",
+"Raised hand": "Hand gehoben",
+"Raised hand #{n}": "Gehobene Hand Nr. {n}",
+"Raised hands": "Gehobene Hände",
+"Raised hands — {n}": "Gehobene Hände — {n}",
+"Your hand was lowered because you spoke.": "Deine Hand wurde gesenkt, weil du gesprochen hast.",
+"{name} (you)": "{name} (du)",
+"✋ {name} raised their hand": "✋ {name} hat die Hand gehoben"
 }

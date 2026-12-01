@@ -2,7 +2,7 @@
 title: Voz e vídeo
 section: Conversando
 summary: Entre em canais de voz, ligue para amigos, compartilhe a tela, conduza palcos e mantenha as chamadas privadas.
-source: dab86ccace07
+source: 31da2968d831
 ---
 
 ![Um canal de voz com câmeras ligadas e os controles da chamada](shot:voice)
@@ -30,6 +30,7 @@ Você pode arrastar a janelinha da chamada para qualquer canto e redimensioná-l
 | **Silenciar** | Desliga seu microfone. A seta ao lado escolhe o microfone, as caixas de som e os volumes. |
 | **Câmera** | Liga sua câmera. A seta deixa você ver uma prévia e escolher qual câmera usar. |
 | **Compartilhar sua tela** | Mostra uma janela, uma aba ou a tela inteira. |
+| **Levantar a mão** | Mostra que você quer falar. Veja [Levantar a mão](#raising-your-hand). |
 | **Enviar uma reação** | Faz um emoji flutuar sobre a chamada. |
 | **Legendas** | Legendas ao vivo do que as pessoas falam, se o servidor tiver. |
 | **Atividades** | **Assistir juntos** (YouTube sincronizado), jogos como o **Jogo da velha** e apps. |
@@ -46,6 +47,17 @@ A imagem de cada pessoa é dimensionada para caber na janela, então não há na
 Um controle que você não pode usar agora fica onde está, esmaecido. Aponte para ele para ver o motivo: talvez você não tenha permissão neste canal, um moderador tenha silenciado você ou a chamada ainda esteja conectando. Aponte para **Silenciar** para ver o atalho de teclado.
 
 A seta ao lado de **Compartilhar sua tela** define a **Qualidade do compartilhamento de tela** e se você quer **Compartilhar som**. Enquanto você compartilha, ela mostra o que está sendo enviado e permite **Compartilhar outra coisa** sem parar.
+
+## Levantar a mão
+
+Em um canal de voz ou chamada, clique em **Levantar a mão** (ou pressione <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>) para mostrar que você quer falar sem interromper ninguém.
+
+- Sua imagem ganha uma borda amarela e um ✋ com o seu lugar na fila. Quem levantou a mão primeiro é o número 1.
+- Todos na chamada veem um aviso, e o ✋ no topo da chamada lista as mãos levantadas em ordem.
+- Sua mão abaixa sozinha depois que você fala por alguns segundos. Para abaixá-la você mesmo, clique em **Abaixar a mão**.
+- Moderadores com **Silenciar membros**, e o dono de uma DM em grupo, podem abaixar a mão de qualquer pessoa nessa lista ou clicando com o botão direito na imagem dela, ou clicar em **Abaixar todas as mãos**.
+
+Em um palco, **Levantar a mão** pede aos moderadores que deixem você falar (veja [Palcos](#stages)).
 
 ## Ligando para alguém
 

@@ -580,6 +580,8 @@ export interface VoiceState {
   suppress?: boolean
   /** Stage channels: raised hand. */
   request_to_speak?: boolean
+  /** Voice channels and calls: when they raised their hand (null when it is down). */
+  hand_raised_at?: string | null
   /** Server muted / deafened by a moderator (deafened members can't speak either). */
   mute?: boolean
   deaf?: boolean

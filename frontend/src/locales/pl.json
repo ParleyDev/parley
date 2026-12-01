@@ -4990,5 +4990,14 @@
 "Profile style": "Styl profilu",
 "1 item": "1 przedmiot",
 "Filters": "Filtry",
-"Show {n}": "Pokaż {n}"
+"Show {n}": "Pokaż {n}",
+"Lower": "Opuść",
+"Lower all hands": "Opuść wszystkie ręce",
+"Raised hand": "Podniesiona ręka",
+"Raised hand #{n}": "Podniesiona ręka nr {n}",
+"Raised hands": "Podniesione ręce",
+"Raised hands — {n}": "Podniesione ręce — {n}",
+"Your hand was lowered because you spoke.": "Twoja ręka została opuszczona po Twojej wypowiedzi.",
+"{name} (you)": "{name} (ty)",
+"✋ {name} raised their hand": "✋ {name} podnosi rękę"
 }

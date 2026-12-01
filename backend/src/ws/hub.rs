@@ -46,6 +46,10 @@ pub struct VoiceState {
     /// Stage channels: the member asked to speak (shown to moderators).
     #[serde(default)]
     pub request_to_speak: bool,
+    /// Voice channels and calls: when they raised their hand (Teams-style), so hands are listed in the order raised.
+    /// Lowered by themselves, by a moderator, or by their client once they have spoken; leaving the call lowers it.
+    #[serde(default)]
+    pub hand_raised_at: Option<chrono::DateTime<chrono::Utc>>,
     /// The client can encrypt media end to end (it said so when joining); end-to-end encrypted calls need it.
     #[serde(skip)]
     pub e2ee: bool,

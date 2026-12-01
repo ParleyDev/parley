@@ -2,7 +2,7 @@
 title: Voce e video
 section: Conversare
 summary: Entra nei canali vocali, chiama gli amici, condividi lo schermo, gestisci gli stage e tieni private le chiamate.
-source: dab86ccace07
+source: 31da2968d831
 ---
 
 ![Un canale vocale con le videocamere accese e i controlli della chiamata](shot:voice)
@@ -30,6 +30,7 @@ Puoi trascinare la piccola finestra della chiamata in qualsiasi angolo e ridimen
 | **Silenzia** | Spegne il microfono. La freccia accanto sceglie microfono, altoparlanti e volumi. |
 | **Videocamera** | Accende la videocamera. La freccia ti permette di vedere l'anteprima e scegliere quale videocamera usare. |
 | **Condividi lo schermo** | Mostra una finestra, una scheda o tutto lo schermo. |
+| **Alza la mano** | Mostra che vuoi parlare. Vedi [Alzare la mano](#raising-your-hand). |
 | **Reazione** | Fa fluttuare un'emoji sopra la chiamata. |
 | **Sottotitoli** | Sottotitoli dal vivo di quello che dicono le persone, se il server li offre. |
 | **Attività** | **Guarda insieme** (YouTube in sincronia), giochi come **Tris** e app. |
@@ -46,6 +47,17 @@ L’immagine di ciascuno è dimensionata per stare nella finestra, quindi non c�
 Un controllo che al momento non puoi usare resta al suo posto, attenuato. Passaci sopra con il puntatore per vedere perché: forse non hai il permesso in questo canale, un moderatore ti ha silenziato oppure la chiamata si sta ancora connettendo. Passa il puntatore su **Silenzia** per vedere la scorciatoia da tastiera.
 
 La freccia accanto a **Condividi lo schermo** imposta la **Qualità della condivisione dello schermo** e se vuoi **Condividi l’audio**. Mentre condividi, mostra che cosa viene inviato e ti permette di **Condividi qualcos’altro** senza interrompere.
+
+## Alzare la mano
+
+In un canale vocale o in una chiamata, fai clic su **Alza la mano** (o premi <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>) per mostrare che vuoi parlare senza interrompere nessuno.
+
+- La tua immagine ottiene un bordo giallo e un ✋ con il tuo posto in coda. Chi ha alzato la mano per primo è il numero 1.
+- Tutti nella chiamata vedono un avviso, e il ✋ in cima alla chiamata elenca le mani alzate in ordine.
+- La tua mano si abbassa da sola dopo che hai parlato per un paio di secondi. Per abbassarla tu, fai clic su **Abbassa la mano**.
+- I moderatori con **Silenziare i membri**, e il proprietario di un DM di gruppo, possono abbassare la mano di chiunque da quell'elenco o con il clic destro sulla sua immagine, oppure fare clic su **Abbassa tutte le mani**.
+
+Su un palco, **Alza la mano** chiede invece ai moderatori di farti parlare (vedi [Palchi](#stages)).
 
 ## Chiamare qualcuno
 

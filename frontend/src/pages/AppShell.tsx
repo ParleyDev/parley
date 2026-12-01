@@ -3,6 +3,7 @@ import { lookOf, setGuildLook, useColorThemes } from '../lib/colorThemes'
 import { toggleOverlay } from '../lib/overlay'
 import { FAMILY_CODE_KEY } from '../components/modals/settings/FamilyTab'
 import { saveClip } from '../lib/clips'
+import { toggleHand } from '../lib/hands'
 import { unseenEntry } from '../lib/changelog'
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
@@ -305,6 +306,7 @@ function Shortcuts() {
     saveClip: () => { void saveClip() },
     jumpToCall: () => { const s = useStore.getState(); const id = s.myVoiceChannelId; if (!id) return; const g = s.channels[id]?.guild_id; navigate(g ? `/channels/${g}/${id}` : `/channels/@me/${id}`) },
     toggleOverlay: () => toggleOverlay(),
+    toggleHand: () => toggleHand(),
     toggleStreamer: () => { const on = !getPrefs().streamer; setPrefs({ streamer: on }); useStore.getState().pushToast(on ? t('Streamer Mode on') : t('Streamer Mode off')) },
     quickSwitcher: () => { const s = useStore.getState(); if (s.modal?.kind === 'quickSwitcher') s.closeModal(); else openModal({ kind: 'quickSwitcher' }) },
     prevUnread: () => step(-1, true),

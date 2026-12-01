@@ -4990,5 +4990,14 @@
 "Profile style": "프로필 스타일",
 "1 item": "아이템 1개",
 "Filters": "필터",
-"Show {n}": "{n}개 보기"
+"Show {n}": "{n}개 보기",
+"Lower": "내리기",
+"Lower all hands": "모든 손 내리기",
+"Raised hand": "손 들기 중",
+"Raised hand #{n}": "{n}번째로 손 든 사람",
+"Raised hands": "손 든 사람",
+"Raised hands — {n}": "손 든 사람 — {n}",
+"Your hand was lowered because you spoke.": "말을 해서 손을 내렸어요.",
+"{name} (you)": "{name}(나)",
+"✋ {name} raised their hand": "✋ {name}님이 손을 들었어요"
 }

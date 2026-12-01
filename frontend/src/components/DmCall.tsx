@@ -1,5 +1,5 @@
 import { useShallow } from 'zustand/react/shallow'
-import { HeadphoneOff, Maximize2, Mic, MicOff, Minimize2, Monitor, MonitorOff, MonitorUp, Music2, Phone, Video, VideoOff } from 'lucide-react'
+import { Hand, HeadphoneOff, Maximize2, Mic, MicOff, Minimize2, Monitor, MonitorOff, MonitorUp, Music2, Phone, Video, VideoOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { api } from '../lib/api'
 import { playSfx, sfxEnabled } from '../lib/sfx'
@@ -9,6 +9,7 @@ import { useUserMenu } from './UserContextMenu'
 import { useUserAudioMap } from '../lib/userAudio'
 import type { DmChannel, User, VoiceState } from '../lib/types'
 import SoundboardPicker from './SoundboardPicker'
+import { HandBadge, HandButton, RaisedHands, lowerHand, useLowersHands } from './Hands'
 import { ConnQuality, ReactButton, StreamViewers, TileReactions, ZoomPan } from './CallExtras'
 import { ActivitiesButton, ActivityChips, ActivityFrame, ClipButton } from './Activities'
 import { loadActivities, useActivities, useCallActivities } from '../lib/activities'
@@ -55,6 +56,7 @@ export default function DmCall({ channel }: { channel: DmChannel }) {
   // Right-click a tile: the person's menu, with their volume and local mute while you're in the call.
   const userMenu = useUserMenu(null)
   const tileMenu = useContextMenu()
+  const lowersHands = useLowersHands(channel.id)
   const watching = useStore((s) => s.watching)
   const [focused, setFocused] = useState<string | null>(null)
   // Phones: a tile or the Activity across the whole screen ('activity' for the Activity).
@@ -118,12 +120,13 @@ export default function DmCall({ channel }: { channel: DmChannel }) {
   const fullscreenTile = (key: string) => { if (!fs.on) setFocused(key); fs.toggle() }
 
   const renderTile = (tile: Tile, big: boolean, cell = false) => {
+    const handUp = tile.kind === 'camera' && !!tile.state.hand_raised_at
     const talking = tile.kind === 'camera' && !!speaking[tile.userId]
     const name = (tile.user ? nameOf(tile.user, notes) : '') || t('User')
     return (
       <div key={tile.key} onClick={() => { if (phone) { if (!phoneStage) setPhoneStage(tile.key) } else clicks.click(() => setFocused((f) => (f === tile.key ? null : tile.key))) }} onDoubleClick={(e) => { e.stopPropagation(); if (!phone) clicks.double(() => fullscreenTile(tile.key)) }}
-        onContextMenu={(e) => { if (!tile.isMe || tile.kind === 'camera') tileMenu.open(e, userMenu({ id: tile.userId, display_name: name }, e.currentTarget.getBoundingClientRect())) }}
-        className={`group relative min-h-0 min-w-0 overflow-hidden rounded-xl bg-bg-2 border-2 transition-colors cursor-pointer ${talking ? 'border-success' : 'border-line'} ${big || cell ? 'h-full w-full' : 'aspect-video'}`}
+        onContextMenu={(e) => { if (!tile.isMe || tile.kind === 'camera') tileMenu.open(e, [...(handUp && (tile.isMe || lowersHands) ? [{ label: t('Lower Hand'), icon: <Hand size={16} />, onClick: () => { void lowerHand(channel.id, tile.userId) } }, 'sep' as const] : []), ...userMenu({ id: tile.userId, display_name: name }, e.currentTarget.getBoundingClientRect())]) }}
+        className={`group relative min-h-0 min-w-0 overflow-hidden rounded-xl bg-bg-2 border-2 transition-colors cursor-pointer ${talking ? 'border-success' : handUp ? 'border-warn' : 'border-line'} ${big || cell ? 'h-full w-full' : 'aspect-video'}`}
         data-call-tile={tile.key} data-tile-big={big ? '1' : '0'} title={big ? t('Click to return to the grid · double-click for fullscreen') : t('Click to focus · double-click for fullscreen')}
         {...(tile.kind === 'camera' ? { 'data-call-participant': tile.userId } : { 'data-call-screen': tile.userId })}>
         {tile.kind === 'screen' && !tile.isMe && !watching[tile.userId] ? (
@@ -149,6 +152,7 @@ export default function DmCall({ channel }: { channel: DmChannel }) {
         {tile.kind === 'screen' && <span className="absolute left-2 top-2 rounded-md bg-danger px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white">{t('LIVE')}</span>}
         {tile.kind === 'screen' && <StreamViewers streamerId={tile.userId} channelId={channel.id} />}
         {tile.kind === 'camera' && <TileReactions userId={tile.userId} />}
+        {tile.kind === 'camera' && <HandBadge channelId={channel.id} userId={tile.userId} />}
         <div className="absolute right-2 bottom-2 flex items-center gap-1">
           {tile.kind === 'camera' && !tile.isMe && inThis && <ConnQuality userId={tile.userId} />}
           {tile.stream && tile.kind === 'camera' && <FitToggle />}
@@ -200,6 +204,7 @@ export default function DmCall({ channel }: { channel: DmChannel }) {
       )}
       <div className={`relative mt-2 shrink-0 flex justify-center pb-1 transition-opacity duration-200 ${fs.on && fs.idle ? 'pointer-events-none opacity-0' : ''}`} data-dm-controls data-controls-hidden={fs.on && fs.idle ? '1' : undefined}>
         <span className="absolute left-0 top-1/2 -translate-y-1/2 phone:hidden"><CallLock channelId={channel.id} /></span>
+        <span className="absolute right-0 top-1/2 -translate-y-1/2 z-10"><RaisedHands channelId={channel.id} guildId={null} up /></span>
         {inThis ? (
           <ControlBar compact>
             <ControlGroup>
@@ -213,6 +218,7 @@ export default function DmCall({ channel }: { channel: DmChannel }) {
             {(() => {
               const extras = (
                 <>
+              <HandButton />
               <ReactButton />
               <span className="relative flex">
                 <ControlButton label={t('Soundboard')} on={board} onClick={() => setBoard((b) => !b)} data-dm-soundboard=""><Music2 size={18} /></ControlButton>

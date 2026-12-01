@@ -100,6 +100,8 @@ enum ClientOp {
     VoiceReaction { emoji: String },
     /// Turn live captions on or off for yourself in the current call.
     VoiceCaptions { on: bool },
+    /// Raise or lower your hand in the current call (not a stage's audience hand: that is `/stage/hand`).
+    VoiceHand { up: bool },
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -501,7 +503,7 @@ async fn handle_client_op(
             let suppress = guild_id.is_some() && (!has(p, perms::SPEAK) || ((channel.kind == "stage" || channel.kind == "project") && !crew) || is_afk_channel(&state.db, &channel).await);
             // The "active for" timer keeps counting across reconnects to the same channel.
             let joined_at = state.hub.voice_state(user_id).filter(|v| v.channel_id == channel_id).map(|v| v.joined_at).unwrap_or_else(chrono::Utc::now);
-            let vs = VoiceState { guild_id, channel_id, user_id, self_mute, self_deaf, self_video: false, self_stream: false, suppress, mute, deaf, request_to_speak: false, e2ee, session, peers, watching: Vec::new(), joined_at, priority: false, captions: false };
+            let vs = VoiceState { guild_id, channel_id, user_id, self_mute, self_deaf, self_video: false, self_stream: false, suppress, mute, deaf, request_to_speak: false, hand_raised_at: None, e2ee, session, peers, watching: Vec::new(), joined_at, priority: false, captions: false };
             let moved_in = state.hub.voice_join(vs.clone()).map(|prev| {
                 if prev.channel_id != channel_id || prev.guild_id != guild_id { emit_voice_leave(state, &prev); true } else { false }
             }).unwrap_or(true);
@@ -573,6 +575,11 @@ async fn handle_client_op(
         }
         ClientOp::VoiceCaptions { on } => {
             let Some(vs) = state.hub.voice_update(user_id, |v| v.captions = on) else { return };
+            broadcast_voice(state, &vs).await;
+        }
+        ClientOp::VoiceHand { up } => {
+            // Raising it again keeps its place in the queue.
+            let Some(vs) = state.hub.voice_update(user_id, |v| v.hand_raised_at = if up { v.hand_raised_at.or_else(|| Some(chrono::Utc::now())) } else { None }) else { return };
             broadcast_voice(state, &vs).await;
         }
         ClientOp::VoiceReaction { emoji } => {
@@ -651,7 +658,7 @@ async fn is_afk_channel(db: &sqlx::PgPool, channel: &crate::models::Channel) -> 
 }
 
 /// Send a member's voice state to whoever can see that channel (or the DM's members).
-async fn broadcast_voice(state: &AppState, vs: &VoiceState) {
+pub async fn broadcast_voice(state: &AppState, vs: &VoiceState) {
     if vs.guild_id.is_some() {
         let Ok(channel) = sqlx::query_as::<_, crate::models::Channel>(&format!("SELECT {} FROM channels WHERE id = $1", crate::routes::guilds::CHANNEL_COLS)).bind(vs.channel_id).fetch_one(&state.db).await else { return };
         let target = perms::channel_audience(&state.db, &channel).await.unwrap_or(Target::Users(vec![vs.user_id]));

@@ -16,6 +16,7 @@ covers:
   - frontend/src/components/MiniCall.tsx
   - frontend/src/components/PhoneStage.tsx
   - frontend/src/components/DmCall.tsx
+  - frontend/src/components/Hands.tsx
   - frontend/src/components/IncomingCall.tsx
   - frontend/src/components/DeviceMenu.tsx
   - frontend/src/components/SoundboardPicker.tsx
@@ -50,6 +51,7 @@ You can drag the small call window to any corner and resize it from the grip on 
 | **Mute** | Turns your microphone off. The arrow beside it picks your microphone, speakers and volumes. |
 | **Camera** | Turns your camera on. The arrow lets you preview it and pick which camera. |
 | **Share Your Screen** | Shows a window, a tab or your whole screen. |
+| **Raise Hand** | Shows you'd like to speak. See [Raising your hand](#raising-your-hand). |
 | **Reaction** | Floats an emoji over the call. |
 | **Captions** | Live subtitles of what people say, if the server has them. |
 | **Activities** | **Watch Together** (YouTube in sync), games such as **Tic-Tac-Toe**, and apps. |
@@ -66,6 +68,17 @@ Everyone's picture is sized to fit the window, so there is nothing to scroll. Wh
 A control you can't use right now stays where it is, dimmed. Point at it to see why: you may not have permission in this channel, a moderator may have muted you, or the call may still be connecting. Point at **Mute** to see its keyboard shortcut.
 
 The arrow beside **Share Your Screen** sets the **Screen share quality** and whether to **Share sound**. While you're sharing, it shows what is going out and lets you **Share Something Else** without stopping.
+
+## Raising your hand
+
+In a voice channel or a call, click **Raise Hand** (or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>) to show you'd like to speak without talking over anyone.
+
+- Your picture gets a yellow border and a ✋ with your place in the queue. Whoever raised a hand first is number 1.
+- Everyone in the call sees a notice, and the ✋ at the top of the call lists the raised hands in order.
+- Your hand comes down by itself once you've spoken for a couple of seconds. To put it down yourself, click **Lower Hand**.
+- Moderators with **Mute Members**, and the owner of a group DM, can lower anyone's hand from that list or by right-clicking their picture, or click **Lower all hands**.
+
+On a stage, **Raise Hand** asks the moderators to let you speak instead (see [Stages](#stages)).
 
 ## Calling someone
 

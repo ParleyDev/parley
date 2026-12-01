@@ -2,7 +2,7 @@
 title: Ses ve görüntü
 section: Konuşmak
 summary: Sesli kanallara katıl, arkadaşlarını ara, ekranını paylaş, sahneler düzenle ve aramalarını gizli tut.
-source: dab86ccace07
+source: 31da2968d831
 ---
 
 ![Kameraları açık ve arama kontrolleri görünen bir sesli kanal](shot:voice)
@@ -30,6 +30,7 @@ Küçük arama penceresini herhangi bir köşeye sürükleyebilir ve köşesinde
 | **Sustur** | Mikrofonunu kapatır. Yanındaki ok mikrofonunu, hoparlörlerini ve ses düzeylerini seçer. |
 | **Kamera** | Kameranı açar. Ok, önizleme yapmanı ve hangi kamerayı kullanacağını seçmeni sağlar. |
 | **Ekranını Paylaş** | Bir pencereyi, bir sekmeyi veya tüm ekranını gösterir. |
+| **El Kaldır** | Konuşmak istediğini gösterir. Bkz. [El kaldırma](#raising-your-hand). |
 | **Tepki** | Aramanın üzerinde bir emoji uçurur. |
 | **Altyazılar** | Sunucuda varsa insanların söylediklerinin canlı altyazısı. |
 | **Etkinlikler** | **Birlikte İzle** (eşzamanlı YouTube), **XOX** gibi oyunlar ve uygulamalar. |
@@ -46,6 +47,17 @@ Herkesin görüntüsü pencereye sığacak boyuttadır, yani kaydırılacak bir 
 Şu anda kullanamadığın bir denetim yerinde kalır, soluk görünür. Nedenini görmek için üzerine gel: bu kanalda iznin olmayabilir, bir moderatör seni susturmuş olabilir ya da arama hâlâ bağlanıyor olabilir. Klavye kısayolunu görmek için **Sustur** düğmesinin üzerine gel.
 
 **Ekranını Paylaş** düğmesinin yanındaki ok **Ekran paylaşımı kalitesi** ayarını ve **Sesi paylaş** seçeneğini belirler. Paylaşırken neyin gönderildiğini gösterir ve durdurmadan **Başka bir şey paylaş** seçeneğini sunar.
+
+## El kaldırma
+
+Bir ses kanalında veya aramada, kimsenin sözünü kesmeden konuşmak istediğini göstermek için **El Kaldır**'a tıkla (ya da <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> tuşlarına bas).
+
+- Resmine sarı bir çerçeve ve sıradaki yerini gösteren bir ✋ eklenir. Elini ilk kaldıran 1 numaradır.
+- Aramadaki herkes bir bildirim görür ve aramanın üstündeki ✋ kaldırılan elleri sırayla listeler.
+- Birkaç saniye konuştuğunda elin kendiliğinden iner. Kendin indirmek için **Eli İndir**'e tıkla.
+- **Üyeleri Sustur** iznine sahip moderatörler ve bir grup DM'nin sahibi, bu listeden ya da resmine sağ tıklayarak herkesin elini indirebilir veya **Tüm elleri indir**'e tıklayabilir.
+
+Bir sahnede ise **El Kaldır**, moderatörlerden konuşmana izin vermelerini ister (bkz. [Sahneler](#stages)).
 
 ## Birini aramak
 

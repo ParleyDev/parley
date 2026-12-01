@@ -391,6 +391,8 @@ class VoiceManager {
     if (!on) clearCaptions()
     sendOp({ op: 'voice_captions', on })
   }
+  /** Raise or lower your hand in this call (a stage's audience asks to speak with /stage/hand instead). */
+  setHand(up: boolean) { sendOp({ op: 'voice_hand', up }) }
   captionsWanted() { try { return localStorage.getItem('parley.captions') === '1' } catch { return false } }
 
   setMute(mute: boolean) {

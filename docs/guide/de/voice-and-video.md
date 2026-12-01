@@ -2,7 +2,7 @@
 title: Sprache und Video
 section: Reden
 summary: Sprachkanälen beitreten, Freunde anrufen, deinen Bildschirm teilen, Stages leiten und Anrufe privat halten.
-source: dab86ccace07
+source: 31da2968d831
 ---
 
 ![Ein Sprachkanal mit eingeschalteten Kameras und den Anrufsteuerelementen](shot:voice)
@@ -30,6 +30,7 @@ Du kannst das kleine Anruffenster in jede Ecke ziehen und es am Griff an seiner 
 | **Stummschalten** | Schaltet dein Mikrofon aus. Mit dem Pfeil daneben wählst du Mikrofon, Lautsprecher und Lautstärken. |
 | **Kamera** | Schaltet deine Kamera ein. Mit dem Pfeil siehst du eine Vorschau und wählst die Kamera. |
 | **Bildschirm teilen** | Zeigt ein Fenster, einen Tab oder deinen ganzen Bildschirm. |
+| **Hand heben** | Zeigt, dass du etwas sagen möchtest. Siehe [Die Hand heben](#raising-your-hand). |
 | **Reaktion** | Lässt ein Emoji über den Anruf schweben. |
 | **Untertitel** | Live-Untertitel zu dem, was gesagt wird, wenn der Server sie anbietet. |
 | **Aktivitäten** | **Gemeinsam schauen** (YouTube synchron), Spiele wie **Tic-Tac-Toe** und Apps. |
@@ -46,6 +47,17 @@ Alle Bilder werden so groß dargestellt, dass sie ins Fenster passen; es gibt ni
 Ein Steuerelement, das du gerade nicht verwenden kannst, bleibt an seinem Platz und ist abgeblendet. Zeige darauf, um den Grund zu sehen: Dir fehlt vielleicht die Berechtigung in diesem Kanal, ein Moderator hat dich stummgeschaltet oder der Anruf verbindet sich noch. Zeige auf **Stummschalten**, um das Tastenkürzel zu sehen.
 
 Der Pfeil neben **Bildschirm teilen** legt die **Qualität der Bildschirmfreigabe** fest und ob du **Ton teilen** möchtest. Während du teilst, zeigt er, was gesendet wird, und lässt dich **Etwas anderes teilen**, ohne die Freigabe zu beenden.
+
+## Die Hand heben
+
+Klicke in einem Sprachkanal oder Anruf auf **Hand heben** (oder drücke <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>), um zu zeigen, dass du etwas sagen möchtest, ohne jemanden zu unterbrechen.
+
+- Dein Bild bekommt einen gelben Rahmen und ein ✋ mit deinem Platz in der Reihe. Wer die Hand zuerst gehoben hat, ist Nummer 1.
+- Alle im Anruf sehen einen Hinweis, und das ✋ oben im Anruf listet die gehobenen Hände der Reihe nach auf.
+- Deine Hand senkt sich von selbst, sobald du ein paar Sekunden gesprochen hast. Um sie selbst zu senken, klicke auf **Hand senken**.
+- Moderatoren mit **Mitglieder stummschalten** und der Besitzer einer Gruppen-DM können jede Hand über diese Liste oder per Rechtsklick auf das Bild senken oder auf **Alle Hände senken** klicken.
+
+Auf einer Stage bittet **Hand heben** stattdessen die Moderatoren, dich sprechen zu lassen (siehe [Stages](#stages)).
 
 ## Jemanden anrufen
 

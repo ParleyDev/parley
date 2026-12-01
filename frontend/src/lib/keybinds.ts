@@ -2,7 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { STORAGE_PREFIX } from './brand'
 
 /** Actions a user can bind. Combos are stored as "Ctrl+Shift+M" (modifier names + KeyboardEvent.key, upper-cased). */
-export type KeybindAction = 'toggleMute' | 'toggleDeafen' | 'toggleMembers' | 'focusComposer' | 'prevChannel' | 'nextChannel' | 'openSettings' | 'jumpToDate' | 'toggleStreamer' | 'showShortcuts' | 'quickSwitcher' | 'prevUnread' | 'nextUnread' | 'prevServer' | 'nextServer' | 'toggleInbox' | 'togglePins' | 'saveClip' | 'jumpToCall' | 'toggleOverlay'
+export type KeybindAction = 'toggleMute' | 'toggleDeafen' | 'toggleMembers' | 'focusComposer' | 'prevChannel' | 'nextChannel' | 'openSettings' | 'jumpToDate' | 'toggleStreamer' | 'showShortcuts' | 'quickSwitcher' | 'prevUnread' | 'nextUnread' | 'prevServer' | 'nextServer' | 'toggleInbox' | 'togglePins' | 'saveClip' | 'jumpToCall' | 'toggleOverlay' | 'toggleHand'
 
 export const KEYBIND_LABELS: Record<KeybindAction, string> = {
   toggleMute: 'Toggle mute',
@@ -25,6 +25,7 @@ export const KEYBIND_LABELS: Record<KeybindAction, string> = {
   saveClip: 'Save a clip of the call',
   jumpToCall: 'Jump to the call you are in',
   toggleOverlay: 'Show or hide the in-game overlay',
+  toggleHand: 'Raise or lower your hand in a call',
 }
 
 export const DEFAULT_KEYBINDS: Record<KeybindAction, string> = {
@@ -48,6 +49,7 @@ export const DEFAULT_KEYBINDS: Record<KeybindAction, string> = {
   saveClip: 'Ctrl+Alt+C',
   jumpToCall: 'Ctrl+Alt+V',
   toggleOverlay: 'Ctrl+Shift+O',
+  toggleHand: 'Ctrl+Shift+K',
 }
 
 const KEY = `${STORAGE_PREFIX}keybinds`

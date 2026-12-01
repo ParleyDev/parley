@@ -2,7 +2,7 @@
 title: Głos i wideo
 section: Rozmowy
 summary: Dołączaj do kanałów głosowych, dzwoń do znajomych, udostępniaj ekran, prowadź sceny i dbaj o prywatność rozmów.
-source: dab86ccace07
+source: 31da2968d831
 ---
 
 ![Kanał głosowy z włączonymi kamerami i przyciskami rozmowy](shot:voice)
@@ -30,6 +30,7 @@ Małe okno rozmowy możesz przeciągnąć do dowolnego rogu i zmienić jego rozm
 | **Wycisz** | Wyłącza mikrofon. Strzałka obok pozwala wybrać mikrofon, głośniki i głośność. |
 | **Kamera** | Włącza kamerę. Strzałka pozwala zobaczyć podgląd i wybrać kamerę. |
 | **Udostępnij ekran** | Pokazuje okno, kartę lub cały ekran. |
+| **Podnieś rękę** | Pokazuje, że chcesz coś powiedzieć. Zobacz [Podnoszenie ręki](#raising-your-hand). |
 | **Reakcja** | Wypuszcza emoji nad rozmową. |
 | **Napisy** | Napisy na żywo do tego, co mówią inni, jeśli serwer je ma. |
 | **Aktywności** | **Oglądajcie razem** (zsynchronizowany YouTube), gry takie jak **Kółko i krzyżyk** oraz aplikacje. |
@@ -46,6 +47,17 @@ Obraz każdej osoby jest dopasowany do okna, więc nie trzeba niczego przewijać
 Element sterujący, którego nie możesz teraz użyć, zostaje na swoim miejscu, przygaszony. Wskaż go, aby zobaczyć powód: możesz nie mieć uprawnień na tym kanale, moderator mógł cię wyciszyć albo rozmowa wciąż się łączy. Wskaż **Wycisz**, aby zobaczyć skrót klawiszowy.
 
 Strzałka obok **Udostępnij ekran** ustawia **Jakość udostępniania ekranu** oraz to, czy chcesz **Udostępniaj dźwięk**. Podczas udostępniania pokazuje, co jest wysyłane, i pozwala wybrać **Udostępnij coś innego** bez przerywania.
+
+## Podnoszenie ręki
+
+Na kanale głosowym lub w rozmowie kliknij **Podnieś rękę** (albo naciśnij <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>), aby pokazać, że chcesz coś powiedzieć, nie przerywając nikomu.
+
+- Twoje zdjęcie dostaje żółtą ramkę i ✋ z Twoim miejscem w kolejce. Kto pierwszy podniósł rękę, ma numer 1.
+- Wszyscy w rozmowie widzą powiadomienie, a ✋ u góry rozmowy pokazuje podniesione ręce po kolei.
+- Ręka opuszcza się sama, gdy mówisz przez kilka sekund. Aby opuścić ją samodzielnie, kliknij **Opuść rękę**.
+- Moderatorzy z uprawnieniem **Wyciszanie członków** oraz właściciel grupowej wiadomości prywatnej mogą opuścić rękę każdemu z tej listy lub prawym kliknięciem na jego zdjęcie, albo kliknąć **Opuść wszystkie ręce**.
+
+Na scenie **Podnieś rękę** prosi moderatorów o pozwolenie na zabranie głosu (zobacz [Sceny](#stages)).
 
 ## Dzwonienie do kogoś
 

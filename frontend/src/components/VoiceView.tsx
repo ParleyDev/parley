@@ -1,4 +1,5 @@
 import { CaptionsButton, CaptionsOverlay } from './Captions'
+import { HandBadge, HandButton, RaisedHands, lowerHand, useLowersHands } from './Hands'
 import { STORAGE_PREFIX } from '../lib/brand'
 import { useShallow } from 'zustand/react/shallow'
 import { Check, Disc3, Hand, SlidersHorizontal, Megaphone, HeadphoneOff, Maximize2, MessageSquare, Mic, MicOff, Minimize2, Monitor, MonitorOff, MonitorUp, MoreHorizontal, Music2, PhoneOff, Radio, Video, VideoOff, Volume2, X } from 'lucide-react'
@@ -128,6 +129,7 @@ export default function VoiceView({ channel }: { channel: Channel }) {
   const inviteToSpeak = (uid: string) => stageCall('put', `/channels/${channel.id}/stage/speakers/${uid}`)
   const toAudience = (uid: string) => stageCall('delete', `/channels/${channel.id}/stage/speakers/${uid}`)
   const audience = isStage ? participants.filter((p) => p.suppress) : []
+  const lowersHands = useLowersHands(channel.id)
   useEffect(() => { if (board && channel.guild_id && !sounds) loadSounds(channel.guild_id) }, [board, channel.guild_id, sounds, loadSounds])
   const playSound = async (id: string) => { try { await api.post(`/channels/${channel.id}/soundboard/${id}`) } catch (e) { pushToast((e as Error).message, 'error') } }
   const inThis = myChannel === channel.id
@@ -203,8 +205,8 @@ export default function VoiceView({ channel }: { channel: Channel }) {
     const name = shownName(tile.user ?? members?.[tile.userId], members?.[tile.userId], notes[tile.userId]?.nickname) || t('Unknown')
     return (
       <div key={tile.key} onClick={() => { if (phone) { if (!stage) setStage(tile.key) } else clicks.click(() => setFocused((f) => (f === tile.key ? null : tile.key))) }} onDoubleClick={(e) => { e.stopPropagation(); if (!phone) clicks.double(() => fullscreenTile(tile.key)) }}
-        onContextMenu={(e) => { if (!tile.isMe || tile.kind === 'camera') tileMenu.open(e, [...(isStudio && tile.kind === 'camera' && roleEntries(tile.userId).length ? [{ node: <div className="px-2 pt-1 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-text-2">{t('Project role')}</div> }, ...roleEntries(tile.userId), 'sep' as const] : []), ...userMenu({ id: tile.userId, display_name: name }, e.currentTarget.getBoundingClientRect())]) }}
-        className={`group relative overflow-hidden rounded-2xl bg-bg-2 border-2 transition-colors cursor-pointer ${talking ? 'border-success' : 'border-line'} ${big || fill ? 'h-full w-full' : 'aspect-video'}`} data-voice-tile={tile.userId} data-tile-big={big ? '1' : '0'} title={big ? t('Click to return to the grid · double-click for fullscreen') : t('Click to focus · double-click for fullscreen')}>
+        onContextMenu={(e) => { if (!tile.isMe || tile.kind === 'camera') tileMenu.open(e, [...(!isStage && tile.kind === 'camera' && tile.state.hand_raised_at && (tile.isMe || lowersHands) ? [{ label: t('Lower Hand'), icon: <Hand size={16} />, onClick: () => { void lowerHand(channel.id, tile.userId) } }, 'sep' as const] : []), ...(isStudio && tile.kind === 'camera' && roleEntries(tile.userId).length ? [{ node: <div className="px-2 pt-1 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-text-2">{t('Project role')}</div> }, ...roleEntries(tile.userId), 'sep' as const] : []), ...userMenu({ id: tile.userId, display_name: name }, e.currentTarget.getBoundingClientRect())]) }}
+        className={`group relative overflow-hidden rounded-2xl bg-bg-2 border-2 transition-colors cursor-pointer ${talking ? 'border-success' : !isStage && tile.kind === 'camera' && tile.state.hand_raised_at ? 'border-warn' : 'border-line'} ${big || fill ? 'h-full w-full' : 'aspect-video'}`} data-voice-tile={tile.userId} data-tile-big={big ? '1' : '0'} title={big ? t('Click to return to the grid · double-click for fullscreen') : t('Click to focus · double-click for fullscreen')}>
         {isStage && isMod && inThis && !tile.isMe && tile.kind === 'camera' && <button type="button" onClick={(e) => { e.stopPropagation(); toAudience(tile.userId) }} className="absolute right-2 top-2 z-10 rounded-md bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white opacity-0 group-hover:opacity-100" data-to-audience>{t('Move to audience')}</button>}
         {isStudio && tile.kind === 'camera' && engineers.includes(tile.userId) && <span className="absolute left-2 top-2 z-10 rounded-md bg-warn px-1.5 py-0.5 text-[10px] font-bold uppercase text-black" data-engineer-badge>{t('Engineer')}</span>}
         {isStudio && tile.kind === 'camera' && !engineers.includes(tile.userId) && !tile.state.suppress && <span className="absolute left-2 top-2 z-10 rounded-md bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase text-white" data-artist-badge>{t('Artist')}</span>}
@@ -232,6 +234,7 @@ export default function VoiceView({ channel }: { channel: Channel }) {
         {tile.kind === 'screen' && <span className="absolute left-3 top-3 rounded-md bg-danger px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white">{t('LIVE')}</span>}
         {tile.kind === 'screen' && <StreamViewers streamerId={tile.userId} channelId={channel.id} />}
         {tile.kind === 'camera' && <TileReactions userId={tile.userId} />}
+        {!isStage && tile.kind === 'camera' && <HandBadge channelId={channel.id} userId={tile.userId} />}
         {status && status !== 'connected' && (
           <span className={`absolute right-3 top-3 rounded-md px-2 py-0.5 text-[11px] font-bold uppercase ${status === 'failed' ? 'bg-danger/20 text-danger' : 'bg-warn/20 text-warn'}`} data-peer-status={status} title={status === 'failed' ? t("Parley can't reach {name} directly, often because of a firewall. It keeps trying; a relay (TURN) server on this instance fixes it for good.", { name }) : undefined}>{status === 'failed' ? t("Can't connect") : t('Connecting')}</span>
         )}
@@ -268,6 +271,7 @@ export default function VoiceView({ channel }: { channel: Channel }) {
         {inThis && !suppressed && myVs?.deaf && <span className="rounded-md bg-danger/20 text-danger px-2 py-0.5 text-[11px] font-bold uppercase" data-server-deafened>{t('Deafened by a moderator')}</span>}
         {inThis && !suppressed && !myVs?.deaf && myVs?.mute && <span className="rounded-md bg-danger/20 text-danger px-2 py-0.5 text-[11px] font-bold uppercase" data-server-muted>{t('Muted by a moderator')}</span>}
         <span className="ml-auto flex items-center gap-1">
+          {!isStage && <RaisedHands channelId={channel.id} guildId={channel.guild_id} />}
           {isStudio && !inThis && <button onClick={() => voice.join(channel.id)} disabled={!canConnect || connecting} className="btn-primary h-8 shrink-0 py-0 text-xs" data-project-join><Mic size={14} /> {t('Join session')}</button>}
           {hasConsole && <button onClick={toggleConsole} title={consoleOpen ? t('Hide console') : t('Show console')} className={`h-9 w-9 shrink-0 rounded-md flex items-center justify-center hover:bg-bg-3 ${consoleOpen ? 'text-text-0' : 'text-text-2 hover:text-text-0'}`} aria-pressed={consoleOpen} data-studio-console-toggle><SlidersHorizontal size={20} /></button>}
           {chatToggle}<MembersToggle /></span>
@@ -380,6 +384,7 @@ export default function VoiceView({ channel }: { channel: Channel }) {
                   )}
                   {isStage && suppressed && <ControlButton label={handUp ? t('Lower Hand') : t('Raise Hand')} on={handUp} onClick={toggleHand}><Hand size={20} /></ControlButton>}
                   {isStage && !isStudio && !suppressed && !isMod && <ControlButton label={t('Leave the stage')} onClick={() => toAudience(me!.id)}><Hand size={20} /></ControlButton>}
+                  {!isStage && inThis && <HandButton />}
                   <ReactButton />
                   {inThis && <CaptionsButton channelId={channel.id} />}
                   {channel.guild_id && channel.kind === 'voice' && has(perms, P.PRIORITY_SPEAKER) && <ControlButton label={priorityOn ? t('Priority Speaker: on') : t('Priority Speaker')} on={priorityOn} onClick={() => { voice.setPriority(!priorityOn); setPriorityOn(!priorityOn) }} data-priority-toggle=""><Megaphone size={20} /></ControlButton>}

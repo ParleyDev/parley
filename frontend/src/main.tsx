@@ -24,6 +24,7 @@ import { initOverlayHost } from './lib/overlay'
 import { installKeepInView } from './lib/keepInView'
 import { installTouchHold } from './lib/touchHold'
 import { watchDownloads } from './lib/fileActions'
+import { watchHands } from './lib/hands'
 
 initAppearance()
 initPrefs()
@@ -32,6 +33,7 @@ const languageReady = initLanguage()
 void initNative()
 initPwa()
 watchDownloads()
+watchHands()
 initViewport()
 installSettingsSync()
 installArrowNav()

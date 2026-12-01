@@ -4990,5 +4990,14 @@
 "Profile style": "Profielstijl",
 "1 item": "1 item",
 "Filters": "Filters",
-"Show {n}": "{n} tonen"
+"Show {n}": "{n} tonen",
+"Lower": "Laten zakken",
+"Lower all hands": "Alle handen laten zakken",
+"Raised hand": "Hand opgestoken",
+"Raised hand #{n}": "Opgestoken hand nr. {n}",
+"Raised hands": "Opgestoken handen",
+"Raised hands — {n}": "Opgestoken handen — {n}",
+"Your hand was lowered because you spoke.": "Je hand is gezakt omdat je hebt gesproken.",
+"{name} (you)": "{name} (jij)",
+"✋ {name} raised their hand": "✋ {name} heeft een hand opgestoken"
 }

@@ -15,7 +15,45 @@ use serde_json::{json, Value};
 use uuid::Uuid;
 
 pub fn router() -> Router<AppState> {
-    Router::new().route("/voice/token", post(token))
+    Router::new()
+        .route("/voice/token", post(token))
+        .route("/channels/:id/voice/hands", axum::routing::delete(lower_all_hands))
+        .route("/channels/:id/voice/hands/:uid", axum::routing::delete(lower_hand))
+}
+
+// ---- raised hands ----------------------------------------------------------------------------------------------
+// People raise and lower their own hand on the socket (`voice_hand`). Here someone else lowers it: in a server, a
+// member with Mute Members in the channel; in a group DM call, the group's owner. Anyone may lower their own.
+
+fn may_lower_others(c: &crate::models::Channel, p: u64, uid: Uuid) -> bool {
+    match c.guild_id { Some(_) => has(p, perms::MUTE_MEMBERS), None => c.owner_id == Some(uid) }
+}
+
+async fn lower(state: &AppState, channel: Uuid, target: Uuid) -> bool {
+    let Some(vs) = state.hub.voice_update(target, |v| if v.channel_id == channel { v.hand_raised_at = None }) else { return false };
+    if vs.channel_id != channel { return false }
+    crate::ws::handler::broadcast_voice(state, &vs).await;
+    true
+}
+
+/// `DELETE /channels/:id/voice/hands/:uid`: lower someone's raised hand.
+async fn lower_hand(State(state): State<AppState>, AuthUser(uid): AuthUser, axum::extract::Path((id, target)): axum::extract::Path<(Uuid, Uuid)>) -> AppResult<axum::http::StatusCode> {
+    let (c, p) = require_channel_perms(&state.db, id, uid).await?;
+    if target != uid && !may_lower_others(&c, p, uid) { return Err(AppError::Forbidden) }
+    let up = state.hub.voice_state(target).map(|v| v.channel_id == id && v.hand_raised_at.is_some()).unwrap_or(false);
+    if !up { return Err(AppError::NotFound("Their hand isn't raised".into())) }
+    lower(&state, id, target).await;
+    Ok(axum::http::StatusCode::NO_CONTENT)
+}
+
+/// `DELETE /channels/:id/voice/hands`: lower every raised hand in the call. `{ lowered: n }`.
+async fn lower_all_hands(State(state): State<AppState>, AuthUser(uid): AuthUser, axum::extract::Path(id): axum::extract::Path<Uuid>) -> AppResult<Json<Value>> {
+    let (c, p) = require_channel_perms(&state.db, id, uid).await?;
+    if !may_lower_others(&c, p, uid) { return Err(AppError::Forbidden) }
+    let raised: Vec<Uuid> = state.hub.voice_states_for_channels(&[id]).into_iter().filter(|v| v.hand_raised_at.is_some()).map(|v| v.user_id).collect();
+    let mut n = 0;
+    for t in raised { if lower(&state, id, t).await { n += 1 } }
+    Ok(Json(json!({ "lowered": n })))
 }
 
 #[derive(Deserialize)]

@@ -2,7 +2,7 @@
 title: Voix et vidéo
 section: Discuter
 summary: Rejoins des salons vocaux, appelle tes amis, partage ton écran, anime des scènes et garde tes appels privés.
-source: dab86ccace07
+source: 31da2968d831
 ---
 
 ![Un salon vocal avec des caméras allumées et les commandes de l'appel](shot:voice)
@@ -30,6 +30,7 @@ Vous pouvez faire glisser la petite fenêtre d’appel dans n’importe quel coi
 | **Couper le micro** | Coupe ton micro. La flèche à côté permet de choisir ton micro, tes haut-parleurs et les volumes. |
 | **Caméra** | Allume ta caméra. La flèche te permet de la prévisualiser et de choisir laquelle utiliser. |
 | **Partager ton écran** | Montre une fenêtre, un onglet ou tout ton écran. |
+| **Lever la main** | Montre que tu veux parler. Voir [Lever la main](#raising-your-hand). |
 | **Réaction** | Fait flotter un émoji au-dessus de l'appel. |
 | **Sous-titres** | Des sous-titres en direct de ce que disent les gens, si le serveur les propose. |
 | **Activités** | **Regarder ensemble** (YouTube synchronisé), des jeux comme le **Morpion**, et des applis. |
@@ -46,6 +47,17 @@ L’image de chacun est dimensionnée pour tenir dans la fenêtre, il n’y a do
 Une commande que vous ne pouvez pas utiliser pour l’instant reste à sa place, grisée. Pointez dessus pour voir pourquoi : vous n’avez peut-être pas la permission dans ce salon, un modérateur vous a peut-être rendu muet, ou l’appel est peut-être encore en cours de connexion. Pointez sur **Couper le micro** pour voir son raccourci clavier.
 
 La flèche à côté de **Partager ton écran** règle la **Qualité du partage d'écran** et permet de choisir **Partager le son**. Pendant le partage, elle indique ce qui est envoyé et vous permet de **Partager autre chose** sans arrêter.
+
+## Lever la main
+
+Dans un salon vocal ou un appel, clique sur **Lever la main** (ou appuie sur <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>) pour montrer que tu veux parler sans couper la parole à personne.
+
+- Ton image prend une bordure jaune et un ✋ avec ta place dans la file. La première personne à lever la main a le numéro 1.
+- Tout le monde dans l'appel voit une notification, et le ✋ en haut de l'appel liste les mains levées dans l'ordre.
+- Ta main se baisse toute seule après quelques secondes de parole. Pour la baisser toi-même, clique sur **Baisser la main**.
+- Les modérateurs qui ont **Rendre des membres muets**, et le propriétaire d'un MP de groupe, peuvent baisser la main de n'importe qui depuis cette liste ou d'un clic droit sur son image, ou cliquer sur **Baisser toutes les mains**.
+
+Sur une scène, **Lever la main** demande plutôt aux modérateurs de te laisser parler (voir [Scènes](#stages)).
 
 ## Appeler quelqu'un
 
