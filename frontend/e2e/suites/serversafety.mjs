@@ -4,7 +4,7 @@
 import { chromium } from 'playwright'
 import { createHmac } from 'node:crypto'
 import { execSync } from 'node:child_process'
-import { WEB, S, PASSWORD, reg, call, raw, callS, ok, finish, testContainer } from '../lib.mjs'
+import { WEB, B, H, S, PASSWORD, reg, call, raw, callS, ok, finish, testContainer } from '../lib.mjs'
 const b32 = (s) => { const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; let bits = 0, val = 0; const out = []; for (const ch of s.toUpperCase()) { val = (val << 5) | A.indexOf(ch); bits += 5; if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8 } } return Buffer.from(out) }
 const totp = (secret) => { const msg = Buffer.alloc(8); msg.writeBigInt64BE(BigInt(Math.floor(Date.now() / 30000))); const h = createHmac('sha1', b32(secret)).update(msg).digest(); const o = h[19] & 15; const n = ((h[o] & 127) << 24) | (h[o + 1] << 16) | (h[o + 2] << 8) | h[o + 3]; return String(n % 1e6).padStart(6, '0') }
 const a = await reg('alice'), b = await reg('bob')
@@ -96,6 +96,22 @@ const own = await call(c.token, 'POST', '/guilds', { name: `Keyed ${S}` })
 ok('an owner without a passkey or app still cannot require it', (await raw(c.token, 'PATCH', `/guilds/${own.id}`, { mfa_level: 1 })).status === 400)
 addPasskey(c.user.id)
 ok('with just a passkey, the owner can require it', (await raw(c.token, 'PATCH', `/guilds/${own.id}`, { mfa_level: 1 })).status === 200)
+
+console.log("-- bots: their owner's 2FA counts")
+// A bot can't turn on 2FA itself. As on Discord, it keeps its powers when its owner has 2FA (here a, with an app).
+const botOf = async (owner, name) => {
+  const app = await call(owner.token, 'POST', '/applications', { name: `${name} ${S}`, redirect_uris: ['https://bot.example/cb'] })
+  const bot = await call(owner.token, 'POST', `/applications/${app.id}/bot`, {})
+  await raw(a.token, 'POST', '/oauth2/authorize', { client_id: app.client_id, scope: 'bot', guild_id: g.id })
+  await call(a.token, 'PATCH', `/guilds/${g.id}/members/${bot.bot.id}`, { roles: [mod.id] })
+  return (m, path, body) => fetch(B + path, { method: m, headers: { ...H, Authorization: 'Bot ' + bot.token }, body: body ? JSON.stringify(body) : undefined })
+}
+const keyed = await botOf(a, 'Keyed bot'), bare = await botOf(c, 'Bare bot')
+await patch(a.token, { mfa_level: 1 })
+ok('a bot whose owner has 2FA keeps its moderator powers', (await keyed('POST', `/channels/${general.id}/messages/bulk-delete`, { limit: 1 })).status === 200)
+sql(`DELETE FROM passkeys WHERE user_id = '${c.user.id}'`) // c added one above
+ok('a bot whose owner has none loses them', (await bare('POST', `/channels/${general.id}/messages/bulk-delete`, { limit: 1 })).status === 403)
+await patch(a.token, { mfa_level: 0 })
 
 console.log('-- pause invites')
 await patch(a.token, { invites_paused: true })

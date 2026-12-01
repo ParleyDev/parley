@@ -2,7 +2,7 @@
 title: Moderasyon ve güvenlik
 section: Sunucu yönetmek
 summary: AutoMod, zaman aşımları, yasaklar, bildirimler, baskın koruması ve denetim kaydıyla sunucunu dostane tut.
-source: cef706ea7d87
+source: b12ed5270a41
 ---
 
 ## Biriyle ilgilenmek
@@ -48,7 +48,7 @@ Rolleri veya kanalları da muaf tutabilirsin; örneğin moderatörlerin kötü k
 - **Davetleri duraklat** ve **Üyeler arası DM'leri duraklat**: baskın sırasında acil frenler.
 - **Yalnızca yetişkinlere açık sunucu**: **Bu sunucudaki her şey 18+** kutusunu işaretlersen sunucunun herhangi bir yerinde yalnızca 18 yaşında veya daha büyük olduğu onaylanmış üyeler okuyabilir ya da sohbete katılabilir. Yalnızca bazı alanları kısıtlamak için bunun yerine bir kanalda veya kategoride **Yaş sınırlı**'yı kullan. Bkz. [Kanallar ve kategoriler](server-settings#channels-and-categories).
 - **Müstehcen görsel filtresi**: sunucuda paylaşılan resimleri tarar. Kontrolü her üyenin uygulaması yapar; yöneticileri bunu kurduysa Parley sunucun da yapar.
-- **Moderatörler için iki faktörlü kimlik doğrulama**: moderatörlerin 2FA'yı açmış ya da bir geçiş anahtarı eklemiş olması gerekir; böylece çalınan bir parola sunucuya karşı kullanılamaz. İkisinden biri yeterlidir ve bunu açmak için senin de birine sahip olman gerekir.
+- **Moderatörler için iki faktörlü kimlik doğrulama**: moderatörlerin 2FA'yı açmış ya da bir geçiş anahtarı eklemiş olması gerekir; böylece çalınan bir parola sunucuya karşı kullanılamaz. İkisinden biri yeterlidir ve bunu açmak için senin de birine sahip olman gerekir. Botlar 2FA'yı açamaz; bu yüzden bir bot, sahibi 2FA'ya ya da bir geçiş anahtarına sahipse moderatör izinlerini korur.
 - **Yapay zeka özetleri**: Özetler düğmesini aç veya kapat.
 
 ## Bildirimler

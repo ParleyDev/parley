@@ -154,8 +154,11 @@ pub struct GuildCtx {
 
 /// Powers that need two-factor authentication when a server requires it (Discord's list, as far as Parley has them).
 /// SQL over `users u`: the account meets a server's "require 2FA for moderator actions", with an authenticator app
-/// (TOTP) or at least one passkey or security key.
-pub const MFA_SATISFIED: &str = "(u.totp_secret IS NOT NULL OR EXISTS (SELECT 1 FROM passkeys pk WHERE pk.user_id = u.id))";
+/// (TOTP) or at least one passkey or security key. A bot can't have either: as on Discord, it counts when the owner of
+/// its application does (otherwise a server requiring 2FA silently took Manage Roles and the rest from every bot).
+pub const MFA_SATISFIED: &str = "(u.totp_secret IS NOT NULL OR EXISTS (SELECT 1 FROM passkeys pk WHERE pk.user_id = u.id) \
+    OR (u.bot AND EXISTS (SELECT 1 FROM applications ba JOIN users bo ON bo.id = ba.owner_id WHERE ba.bot_user_id = u.id \
+        AND (bo.totp_secret IS NOT NULL OR EXISTS (SELECT 1 FROM passkeys bpk WHERE bpk.user_id = bo.id)))))";
 pub const MFA_GATED: u64 = ADMINISTRATOR | KICK_MEMBERS | BAN_MEMBERS | MANAGE_CHANNELS | MANAGE_GUILD | MANAGE_MESSAGES | MANAGE_ROLES | MODERATE_MEMBERS;
 
 impl GuildCtx {

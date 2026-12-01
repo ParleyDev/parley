@@ -2,7 +2,7 @@
 title: Moderación y seguridad
 section: Gestionar un servidor
 summary: Mantén un buen ambiente en tu servidor con AutoMod, aislamientos temporales, baneos, reportes, protección contra raids y el registro de auditoría.
-source: cef706ea7d87
+source: b12ed5270a41
 ---
 
 ## Actuar con alguien
@@ -48,7 +48,7 @@ También puedes eximir roles o canales, como un canal en el que tus moderadores 
 - **Pausar invitaciones** y **Pausar los MD entre miembros**: frenos de emergencia durante una raid.
 - **Servidor solo para adultos**: marca **Todo en este servidor es 18+** y solo los miembros confirmados como mayores de 18 años podrán leer o participar, en cualquier parte del servidor. Para restringir solo algunas zonas, usa mejor **Canal con restricción de edad** en un canal o una categoría. Consulta [Canales y categorías](server-settings#channels-and-categories).
 - **Filtro de imágenes explícitas**: analiza las imágenes que se publican en el servidor. La comprobación la hace la app de cada miembro, y también la instancia si sus administradores lo han configurado.
-- **Autenticación en dos pasos para moderadores**: los moderadores deben tener activada la verificación en dos pasos o haber añadido una clave de acceso, para que una contraseña robada no pueda usarse contra el servidor. Cualquiera de las dos vale, y necesitas una tú para activar esta opción.
+- **Autenticación en dos pasos para moderadores**: los moderadores deben tener activada la verificación en dos pasos o haber añadido una clave de acceso, para que una contraseña robada no pueda usarse contra el servidor. Cualquiera de las dos vale, y necesitas una tú para activar esta opción. Los bots no pueden activar la verificación en dos pasos, así que un bot conserva sus permisos de moderación cuando la persona a la que pertenece tiene la verificación en dos pasos o una clave de acceso.
 - **Resúmenes con IA**: activa o desactiva el botón de Resúmenes.
 
 ## Reportes

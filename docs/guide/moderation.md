@@ -60,7 +60,7 @@ You can also exempt roles or channels, like a channel where your moderators disc
 - **Pause invites** and **Pause DMs between members**: emergency brakes during a raid.
 - **Adults-only server**: tick **Everything in this server is 18+** and only members confirmed as 18 or older can read or join in, anywhere in the server. To restrict only some areas, use **Age-Restricted** on a channel or a category instead. See [Channels and categories](server-settings#channels-and-categories).
 - **Explicit image filter**: scans pictures posted in the server. Each member's app does the checking, and so does the instance if its admins have set that up.
-- **Two-factor authentication for moderators**: moderators must have 2FA turned on or a passkey added, so a stolen password can't be used against the server. Either one counts, and you need one yourself to switch this on.
+- **Two-factor authentication for moderators**: moderators must have 2FA turned on or a passkey added, so a stolen password can't be used against the server. Either one counts, and you need one yourself to switch this on. Bots can't turn on 2FA, so a bot keeps its moderator permissions when the person who owns it has 2FA or a passkey.
 - **AI summaries**: turn the Summaries button on or off.
 
 ## Reports

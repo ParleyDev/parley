@@ -2,7 +2,7 @@
 title: Moderazione e sicurezza
 section: Gestire un server
 summary: Mantieni il server accogliente con AutoMod, timeout, ban, segnalazioni, protezione anti-raid e registro attività.
-source: cef706ea7d87
+source: b12ed5270a41
 ---
 
 ## Gestire una persona
@@ -48,7 +48,7 @@ Puoi anche escludere ruoli o canali, come un canale in cui i moderatori discuton
 - **Metti in pausa gli inviti** e **Metti in pausa i DM tra membri**: freni di emergenza durante un raid.
 - **Server per soli adulti**: spunta **Tutto in questo server è 18+** e solo i membri confermati come maggiorenni (almeno 18 anni) possono leggere o partecipare, ovunque nel server. Per limitare solo alcune aree, usa invece **Canale vietato ai minori** su un canale o una categoria. Vedi [Canali e categorie](server-settings#channels-and-categories).
 - **Filtro immagini esplicite**: analizza le immagini pubblicate nel server. Il controllo lo fa l'app di ogni membro, e anche l'istanza se i suoi admin l'hanno configurata per farlo.
-- **Autenticazione a due fattori per i moderatori**: i moderatori devono avere la 2FA attiva o una passkey aggiunta, così una password rubata non può essere usata contro il server. Va bene una delle due, e per attivarlo ne serve una anche a te.
+- **Autenticazione a due fattori per i moderatori**: i moderatori devono avere la 2FA attiva o una passkey aggiunta, così una password rubata non può essere usata contro il server. Va bene una delle due, e per attivarlo ne serve una anche a te. I bot non possono attivare la 2FA, quindi un bot mantiene i permessi da moderatore quando la persona a cui appartiene ha la 2FA o una passkey.
 - **Riassunti IA**: attiva o disattiva il pulsante Riassunti.
 
 ## Segnalazioni

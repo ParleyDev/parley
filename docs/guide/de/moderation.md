@@ -2,7 +2,7 @@
 title: Moderation und Sicherheit
 section: Einen Server leiten
 summary: Halte deinen Server freundlich mit AutoMod, Timeouts, Banns, Meldungen, Raid-Schutz und dem Audit-Log.
-source: cef706ea7d87
+source: b12ed5270a41
 ---
 
 ## Mit jemandem umgehen
@@ -48,7 +48,7 @@ Du kannst auch Rollen oder Kanäle ausnehmen, etwa einen Kanal, in dem deine Mod
 - **Einladungen pausieren** und **DMs zwischen Mitgliedern pausieren**: Notbremsen während eines Raids.
 - **Server nur für Erwachsene**: Setze das Häkchen bei **Alles auf diesem Server ist 18+**, dann können nur Mitglieder, die als mindestens 18 bestätigt sind, irgendwo auf dem Server mitlesen oder mitreden. Um nur einzelne Bereiche zu beschränken, nutze stattdessen **Altersbeschränkter Kanal** bei einem Kanal oder einer Kategorie. Siehe [Kanäle und Kategorien](server-settings#channels-and-categories).
 - **Filter für explizite Bilder**: prüft Bilder, die auf dem Server gepostet werden. Die Prüfung übernimmt die App jedes Mitglieds und zusätzlich die Instanz, wenn ihre Admins das eingerichtet haben.
-- **Zwei-Faktor-Authentifizierung für Moderatoren**: Moderatoren müssen 2FA eingeschaltet oder einen Passkey hinzugefügt haben, damit ein gestohlenes Passwort nicht gegen den Server verwendet werden kann. Beides zählt, und du brauchst selbst eins davon, um das einzuschalten.
+- **Zwei-Faktor-Authentifizierung für Moderatoren**: Moderatoren müssen 2FA eingeschaltet oder einen Passkey hinzugefügt haben, damit ein gestohlenes Passwort nicht gegen den Server verwendet werden kann. Beides zählt, und du brauchst selbst eins davon, um das einzuschalten. Bots können 2FA nicht einschalten, deshalb behält ein Bot seine Moderationsrechte, wenn die Person, der er gehört, 2FA oder einen Passkey hat.
 - **KI-Zusammenfassungen**: Schalte die Schaltfläche Zusammenfassungen ein oder aus.
 
 ## Meldungen

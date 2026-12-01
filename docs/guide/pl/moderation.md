@@ -2,7 +2,7 @@
 title: Moderacja i bezpieczeństwo
 section: Prowadzenie serwera
 summary: Dbaj o przyjazną atmosferę dzięki AutoModowi, przerwom, banom, zgłoszeniom, ochronie przed najazdami i dziennikowi zdarzeń.
-source: cef706ea7d87
+source: b12ed5270a41
 ---
 
 ## Radzenie sobie z kimś
@@ -48,7 +48,7 @@ Możesz też wyłączyć z reguł wybrane role lub kanały, np. kanał, na któr
 - **Wstrzymaj zaproszenia** i **Wstrzymaj wiadomości prywatne między członkami**: hamulce awaryjne na czas najazdu.
 - **Serwer tylko dla dorosłych**: zaznacz **Wszystko na tym serwerze jest 18+**, a czytać i brać udział w rozmowach gdziekolwiek na serwerze będą mogli tylko członkowie z potwierdzonym ukończeniem 18 lat. Aby ograniczyć tylko niektóre miejsca, użyj zamiast tego opcji **Kanał z ograniczeniem wiekowym** na kanale lub kategorii. Zobacz [Kanały i kategorie](server-settings#channels-and-categories).
 - **Filtr obrazów dla dorosłych**: skanuje obrazy publikowane na serwerze. Sprawdza je aplikacja każdego członka, a także instancja, jeśli jej administratorzy to skonfigurowali.
-- **Uwierzytelnianie dwuskładnikowe dla moderatorów**: moderatorzy muszą mieć włączone 2FA lub dodany klucz dostępu, żeby skradzione hasło nie mogło zostać użyte przeciw serwerowi. Liczy się jedno albo drugie, a żeby to włączyć, sam musisz mieć jedno z nich.
+- **Uwierzytelnianie dwuskładnikowe dla moderatorów**: moderatorzy muszą mieć włączone 2FA lub dodany klucz dostępu, żeby skradzione hasło nie mogło zostać użyte przeciw serwerowi. Liczy się jedno albo drugie, a żeby to włączyć, sam musisz mieć jedno z nich. Boty nie mogą włączyć 2FA, więc bot zachowuje uprawnienia moderatora, jeśli jego właściciel ma 2FA lub klucz dostępu.
 - **Podsumowania AI**: włącz lub wyłącz przycisk Podsumowania.
 
 ## Zgłoszenia
