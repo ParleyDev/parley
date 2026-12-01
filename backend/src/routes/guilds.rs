@@ -48,7 +48,7 @@ pub fn guild_payload(g: &Guild, extra: serde_json::Value) -> serde_json::Value {
     v
 }
 
-pub const GUILD_COLS: &str = "id, name, icon_url, owner_id, min_age, created_at, banner_url, rules, rules_required, description, system_channel_id, join_notices, join_wave, default_notifications, verification_level, mfa_level, invites_paused, dms_paused_until, afk_channel_id, afk_timeout, rules_channel_id, welcome_screen, widget_enabled, widget_invite, invite_splash_url, raid_protection, raid_threshold, safety_alerts_channel_id, onboarding, applications, tag, tag_badge, tag_color, partnered, explicit_filter, summaries_enabled, theme, scheduled_off, invite_preview_channel_id";
+pub const GUILD_COLS: &str = "id, name, icon_url, owner_id, min_age, created_at, banner_url, rules, rules_required, description, system_channel_id, join_notices, join_wave, default_notifications, verification_level, mfa_level, invites_paused, dms_paused_until, afk_channel_id, afk_timeout, rules_channel_id, welcome_screen, widget_enabled, widget_invite, invite_splash_url, raid_protection, raid_threshold, safety_alerts_channel_id, onboarding, applications, tag, tag_badge, tag_color, partnered, explicit_filter, summaries_enabled, theme, scheduled_off, invite_preview_channel_id, landing_channel_id";
 pub const CHANNEL_COLS: &str = "id, guild_id, name, kind, topic, position, created_at, owner_id, icon_url, parent_id, nsfw, min_age, audio_mode, audio_bitrate, audio_low_latency, e2ee, rate_limit_per_user, user_limit, voice_status, spoiler, video_quality, forum_layout, forum_sort, forum_require_tag, forum_default_reaction, news, media";
 
 pub async fn require_member(db: &PgPool, guild_id: Uuid, user_id: Uuid) -> AppResult<Guild> {
@@ -246,6 +246,9 @@ struct UpdateGuild {
     /// A text channel @everyone can read, peeked at on the logged-out invite page, or null for none.
     #[serde(default, deserialize_with = "crate::routes::roles::deserialize_nullable_uuid")]
     invite_preview_channel_id: Option<Option<Uuid>>,
+    /// Where new members land when their invite names no channel, or null for the first text channel.
+    #[serde(default, deserialize_with = "crate::routes::roles::deserialize_nullable_uuid")]
+    landing_channel_id: Option<Option<Uuid>>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -360,6 +363,13 @@ async fn update_guild(
     if let Some(cid) = req.invite_preview_channel_id {
         sqlx::query("UPDATE guilds SET invite_preview_channel_id = $2 WHERE id = $1").bind(id).bind(cid).execute(&state.db).await?;
     }
+    if let Some(Some(cid)) = req.landing_channel_id {
+        let ok: Option<(bool,)> = sqlx::query_as("SELECT true FROM channels WHERE id = $1 AND guild_id = $2 AND kind <> 'category'").bind(cid).bind(id).fetch_optional(&state.db).await?;
+        if ok.is_none() { return Err(AppError::BadRequest("Pick a channel in this server".into())) }
+    }
+    if let Some(cid) = req.landing_channel_id {
+        sqlx::query("UPDATE guilds SET landing_channel_id = $2 WHERE id = $1").bind(id).bind(cid).execute(&state.db).await?;
+    }
     if let Some(on) = req.summaries_enabled {
         sqlx::query("UPDATE guilds SET summaries_enabled = $2 WHERE id = $1").bind(id).bind(on).execute(&state.db).await?;
     }
@@ -440,6 +450,7 @@ async fn update_guild(
     if let Some(v) = &req.default_notifications { changed.insert("default_notifications".into(), json!(v)); }
     if let Some(v) = req.verification_level { changed.insert("verification_level".into(), json!(v)); }
     if req.invite_preview_channel_id.is_some() { changed.insert("invite_preview_channel".into(), json!(g.invite_preview_channel_id)); }
+    if req.landing_channel_id.is_some() { changed.insert("landing_channel".into(), json!(g.landing_channel_id)); }
     if req.afk_channel_id.is_some() { changed.insert("afk_channel".into(), json!(g.afk_channel_id)); }
     if let Some(v) = req.afk_timeout { changed.insert("afk_timeout".into(), json!(v)); }
     if req.rules_channel_id.is_some() { changed.insert("rules_channel".into(), json!(g.rules_channel_id)); }
@@ -917,7 +928,7 @@ pub const INVITE_MAX_AGES: [i64; 7] = [1800, 3600, 6 * 3600, 12 * 3600, 86400, 7
 pub const INVITE_MAX_USES: [i32; 6] = [1, 5, 10, 25, 50, 100];
 /// Servers approved for Discovery may claim this many vanity links.
 pub const MAX_VANITY: i64 = 3;
-pub const INVITE_COLS: &str = "code, guild_id, creator_id, uses, max_uses, created_at, expires_at, vanity, temporary";
+pub const INVITE_COLS: &str = "code, guild_id, creator_id, uses, max_uses, created_at, expires_at, vanity, temporary, channel_id";
 
 #[derive(Deserialize)]
 struct CreateInvite {
@@ -929,6 +940,8 @@ struct CreateInvite {
     /// Grant temporary membership: they are removed when they go offline unless given a role.
     #[serde(default)]
     temporary: bool,
+    /// The channel it invites to (any kind but a category, one the creator can see); absent: the server's default.
+    channel_id: Option<Uuid>,
 }
 
 /// A vanity code: 3–32 lowercase letters, digits and hyphens, not starting or ending with a hyphen.
@@ -988,9 +1001,10 @@ async fn create_invite(
     if max_age.is_some_and(|n| !INVITE_MAX_AGES.contains(&n)) {
         return Err(AppError::BadRequest("Invites expire after 30 minutes, 1, 6 or 12 hours, 1, 7 or 30 days, or never".into()));
     }
+    if let Some(cid) = req.channel_id { invite_channel(&state, id, cid, uid).await?; }
     let code: String = rand::thread_rng().sample_iter(&Alphanumeric).take(8).map(char::from).collect();
     let inv = sqlx::query_as::<_, Invite>(&format!(
-        "INSERT INTO invites (code, guild_id, creator_id, max_uses, expires_at, temporary) VALUES ($1, $2, $3, $4, now() + make_interval(secs => $5), $6)
+        "INSERT INTO invites (code, guild_id, creator_id, max_uses, expires_at, temporary, channel_id) VALUES ($1, $2, $3, $4, now() + make_interval(secs => $5), $6, $7)
          RETURNING {INVITE_COLS}"
     ))
     .bind(&code)
@@ -999,9 +1013,16 @@ async fn create_invite(
     .bind(max_uses)
     .bind(max_age.map(|n| n as f64))
     .bind(req.temporary)
+    .bind(req.channel_id)
     .fetch_one(&state.db)
     .await?;
     Ok((StatusCode::CREATED, Json(inv)))
+}
+
+/// A channel people can be sent to: in this server, not a category, and one `uid` can see.
+async fn invite_channel(state: &AppState, gid: Uuid, cid: Uuid, uid: Uuid) -> AppResult<()> {
+    let ok = perms::visible_channels(&state.db, gid, uid).await?.into_iter().any(|c| c.id == cid && c.kind != "category");
+    if ok { Ok(()) } else { Err(AppError::BadRequest("Pick a channel in this server".into())) }
 }
 
 /// Every live invite to the server, newest first (Manage Server). Expired and used-up invites are cleared out first.
@@ -1014,7 +1035,7 @@ async fn list_invites(
     perms::check(p, perms::MANAGE_GUILD)?;
     sqlx::query("DELETE FROM invites WHERE guild_id = $1 AND NOT vanity AND (expires_at <= now() OR uses >= max_uses)").bind(id).execute(&state.db).await?;
     let invs = sqlx::query_as::<_, InviteListing>(
-        "SELECT i.code, i.guild_id, i.creator_id, i.uses, i.max_uses, i.created_at, i.expires_at, i.vanity, i.temporary,
+        "SELECT i.code, i.guild_id, i.creator_id, i.uses, i.max_uses, i.created_at, i.expires_at, i.vanity, i.temporary, i.channel_id,
                 u.username AS creator_username, u.display_name AS creator_display_name, u.avatar_url AS creator_avatar_url
          FROM invites i JOIN users u ON u.id = i.creator_id WHERE i.guild_id = $1 ORDER BY i.vanity DESC, i.created_at DESC",
     )

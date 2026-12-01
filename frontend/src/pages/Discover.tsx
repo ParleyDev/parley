@@ -188,8 +188,8 @@ function ServerCard({ l }: { l: Listing }) {
   const quickJoin = async (e: React.MouseEvent) => {
     e.stopPropagation(); setBusy(true)
     try {
-      const g = await api.post<Guild & { channels: Channel[] }>(`/discover/${l.guild_id}/join`, {})
-      upsertGuild(g); markJoined(g.id); pushToast(t('Welcome to {name}!', { name: g.name })); navigate(`/channels/${g.id}`)
+      const g = await api.post<Guild & { channels: Channel[]; landing_channel_id?: string }>(`/discover/${l.guild_id}/join`, {})
+      upsertGuild(g); markJoined(g.id); pushToast(t('Welcome to {name}!', { name: g.name })); navigate(g.landing_channel_id ? `/channels/${g.id}/${g.landing_channel_id}` : `/channels/${g.id}`)
     } catch (err) { pushToast((err as Error).message, 'error') } finally { setBusy(false) }
   }
   return (

@@ -387,6 +387,9 @@ pub struct Guild {
     /// Channel whose latest messages the logged-out invite page peeks at (only while @everyone can read it).
     #[sqlx(default)]
     pub invite_preview_channel_id: Option<Uuid>,
+    /// Where new members land when their invite names no channel (or one they can't see); null: the first text channel.
+    #[sqlx(default)]
+    pub landing_channel_id: Option<Uuid>,
     /// Onboarding questions: {enabled, questions: [{id, title, multi, required, options: [{id, label, emoji, role_ids, channel_ids}]}]}.
     #[sqlx(default)]
     #[serde(default)]
@@ -1069,6 +1072,10 @@ pub struct Invite {
     #[sqlx(default)]
     #[serde(default)]
     pub temporary: bool,
+    /// The channel it invites to: people who accept land there (when they can see it).
+    #[sqlx(default)]
+    #[serde(default)]
+    pub channel_id: Option<Uuid>,
 }
 
 /// An invite as Server Settings › Invites lists it, with who made it.

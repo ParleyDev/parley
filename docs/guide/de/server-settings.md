@@ -2,7 +2,7 @@
 title: Einen Server einrichten
 section: Einen Server leiten
 summary: Name, Icon und Banner, Einladungen, Kanäle, Emojis und Sticker, Begrüßung und Onboarding, Vorlagen und mehr.
-source: 1958fc7c367d
+source: 6aaccbb603f1
 ---
 
 Öffne das Servermenü mit einem Klick auf den Namen des Servers und dann **Servereinstellungen**. Du siehst nur die Seiten, die du ändern darfst. Der Eigentümer sieht alles. Die Einstellungen öffnen sich im selben Fenster wie die Benutzereinstellungen; tippe in das Suchfeld oben in der Liste, um eine Seite zu finden.
@@ -17,6 +17,7 @@ Unter **Serverprofil**:
 - **Servername**: bis zu 100 Zeichen. **Beschreibung**: bis zu 300.
 - **Serverbanner**: das Bild oben in der Kanalliste. Es wird auf 16:9 zugeschnitten; 1920×1080 ist ideal. Animierte GIF, APNG und WebP bleiben animiert.
 - **Systemnachrichten-Kanal**: wo Parley neue Mitglieder begrüßt. Auf Wunsch fordert er Mitglieder auf, zur Begrüßung zu winken.
+- **Standardkanal für neue Mitglieder**: hier landen Leute, die über Entdecken oder über eine Einladung ohne Kanal beitreten. Ohne ihn landen sie im ersten Textkanal.
 - **Serverregeln**: bis zu 4.000 Zeichen. Hake **Mitglieder müssen die Regeln akzeptieren, bevor sie chatten** an, damit Neulinge zuerst zustimmen.
 - **Standard-Benachrichtigungseinstellungen** für neue Mitglieder und ob Mitglieder **Nachrichten planen** dürfen.
 
@@ -35,6 +36,8 @@ Klicke im Servermenü auf **Leute einladen**, um einen Link zum Teilen zu bekomm
 - **Läuft ab nach**: 30 Minuten bis 30 Tage oder nie.
 - **Maximale Anzahl an Verwendungen**: von 1 bis 100 oder unbegrenzt.
 - **Vorübergehende Mitgliedschaft gewähren**: Die Leute verlassen den Server automatisch, wenn sie sich abmelden, außer sie haben eine Rolle bekommen.
+
+Um Leute in einen bestimmten Kanal einzuladen, klicke ihn mit der rechten Maustaste an und wähle **Leute einladen**. Wer annimmt, landet in diesem Kanal; bei einem Sprachkanal oder einer Stage auf dessen Bildschirm **Sprachkanal beitreten**. Unter **Einladungslink bearbeiten** kannst du den Kanal auch bei **Einladen in** wählen. Einladungen aus dem Servermenü führen in den Standardkanal des Servers, und **Einladungen** zeigt zu jeder Einladung ihren Kanal.
 
 Jede aktive Einladung wird aufgelistet, mit **Widerrufen**, um sie ungültig zu machen. Öffentliche Server, die unter Entdecken gelistet sind, können außerdem einen eigenen **Wunschlink** haben.
 

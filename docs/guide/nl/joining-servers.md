@@ -2,14 +2,14 @@
 title: Servers joinen en maken
 section: Aan de slag
 summary: Word lid met een uitnodiging, vind community's in Ontdekken, of start een eigen server.
-source: 43bcf5f5166d
+source: 0b4867f1d2a3
 ---
 
 Een **server** is het thuis van een community: de kanalen, de leden en hun rollen. Je kunt in zoveel servers zitten als je wilt.
 
 ## Lid worden met een uitnodiging
 
-Iemand stuurt je een uitnodigingslink, zoals `app.runparley.com/invite/parley`. Open hem om de naam, het pictogram en het aantal mensen van de server te zien en klik dan op **Uitnodiging accepteren**.
+Iemand stuurt je een uitnodigingslink, zoals `app.runparley.com/invite/parley`. Open hem om de naam, het pictogram en het aantal mensen van de server te zien en klik dan op **Uitnodiging accepteren**. Is de uitnodiging voor een bepaald kanaal, dan staat op de pagina **Uitgenodigd voor** met dat kanaal, en daar kom je terecht.
 
 - **Nog geen account?** De uitnodigingspagina laat je eerst registreren en brengt je daarna meteen naar binnen. Sommige servers laten je een voorproefje lezen voordat je lid wordt.
 - **Uitnodiging in een chat geplakt?** Die verschijnt als kaart met een knop **Deelnemen**.

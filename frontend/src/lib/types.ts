@@ -172,6 +172,8 @@ export interface Guild {
   invite_splash_url?: string | null
   /** Channel whose latest messages the public invite page shows (null = off). */
   invite_preview_channel_id?: string | null
+  /** Where new members land when their invite names no channel; null: the first text channel. */
+  landing_channel_id?: string | null
   raid_protection?: boolean
   raid_threshold?: number
   safety_alerts_channel_id?: string | null
@@ -560,6 +562,8 @@ export interface Invite {
   vanity: boolean
   /** Members who join with it are removed when they go offline, unless given a role. */
   temporary?: boolean
+  /** The channel it invites to: people who accept land there. */
+  channel_id?: string | null
 }
 
 /** An invite in Server Settings › Invites, with who made it. */

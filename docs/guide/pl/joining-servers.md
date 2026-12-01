@@ -2,14 +2,14 @@
 title: Dołączanie do serwerów i tworzenie ich
 section: Pierwsze kroki
 summary: Dołącz przez zaproszenie, znajdź społeczności w Odkrywaniu albo załóż własny serwer.
-source: 43bcf5f5166d
+source: 0b4867f1d2a3
 ---
 
 **Serwer** to dom społeczności: jej kanały, członkowie i ich role. Możesz być na tylu serwerach, na ilu chcesz.
 
 ## Dołączanie przez zaproszenie
 
-Ktoś przysyła ci link z zaproszeniem, na przykład `app.runparley.com/invite/parley`. Otwórz go, aby zobaczyć nazwę serwera, jego ikonę i liczbę osób, a potem kliknij **Przyjmij zaproszenie**.
+Ktoś przysyła ci link z zaproszeniem, na przykład `app.runparley.com/invite/parley`. Otwórz go, aby zobaczyć nazwę serwera, jego ikonę i liczbę osób, a potem kliknij **Przyjmij zaproszenie**. Jeśli zaproszenie dotyczy konkretnego kanału, strona pokazuje **Zaproszenie na** ten kanał i tam trafisz.
 
 - **Nie masz jeszcze konta?** Strona zaproszenia najpierw cię zarejestruje, a potem od razu wpuści. Niektóre serwery pozwalają obejrzeć podgląd przed dołączeniem.
 - **Zaproszenie wklejone na czacie?** Wyświetla się jako karta z przyciskiem **Dołącz**.

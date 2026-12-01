@@ -75,7 +75,7 @@ export default function GuildPreviewPage() {
   if (pv && channel && channel.id !== channelId) return <Navigate to={`/discover/${guildId}/${channel.id}`} replace />
   const join = async () => {
     setJoining(true)
-    try { const g = await api.post<Guild & { channels: Channel[] }>(`/discover/${guildId}/join`, {}); upsertGuild(g); markJoined(g.id); pushToast(t('Welcome to {name}!', { name: g.name })); navigate(`/channels/${g.id}`) } catch (e) { pushToast((e as Error).message, 'error'); setJoining(false) }
+    try { const g = await api.post<Guild & { channels: Channel[]; landing_channel_id?: string }>(`/discover/${guildId}/join`, {}); upsertGuild(g); markJoined(g.id); pushToast(t('Welcome to {name}!', { name: g.name })); navigate(g.landing_channel_id ? `/channels/${g.id}/${g.landing_channel_id}` : `/channels/${g.id}`) } catch (e) { pushToast((e as Error).message, 'error'); setJoining(false) }
   }
   return (
     <SplitLayout defaultPane="content" testid={{ 'data-guild-preview': guildId }} sidebar={

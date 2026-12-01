@@ -23,7 +23,7 @@ A **server** is a community's home: its channels, its members and their roles. Y
 
 ## Joining with an invite
 
-Someone sends you an invite link, such as `app.runparley.com/invite/parley`. Open it to see the server's name, icon and how many people are there, then click **Accept Invite**.
+Someone sends you an invite link, such as `app.runparley.com/invite/parley`. Open it to see the server's name, icon and how many people are there, then click **Accept Invite**. If the invite is for a particular channel, the page says **Invited to** that channel, and that's where you land.
 
 - **No account yet?** The invite page signs you up first, then brings you straight in. Some servers let you read a preview before you join.
 - **Invite pasted in a chat?** It shows as a card with a **Join** button.

@@ -50,6 +50,7 @@ On **Server Profile**:
 - **Server name**: up to 100 characters. **Description**: up to 300.
 - **Server banner**: the picture at the top of the channel list. It's cropped to 16:9; 1920×1080 is ideal. Animated GIF, APNG and WebP stay animated.
 - **System messages channel**: where Parley welcomes new members. Optionally it prompts members to wave hello.
+- **Default channel for new members**: where people land when they join from Discover or from an invite that doesn't name a channel. Without one, they land in the first text channel.
 - **Server rules**: up to 4,000 characters. Tick **Members must accept the rules before chatting** to have newcomers agree first.
 - **Default notification settings** for new members, and whether members may **schedule messages**.
 
@@ -69,7 +70,9 @@ Click **Invite People** in the server menu for a link to share. On **Invites** i
 - **Max uses**: from 1 to 100, or no limit.
 - **Grant temporary membership**: people leave automatically when they log off, unless they've been given a role.
 
-Every active invite is listed, with **Revoke** to cancel one. Public servers listed in Discover can also have a custom **vanity** link.
+To invite people to a particular channel, right-click it and choose **Invite People**. People who accept land in that channel; for a voice channel or a stage, on its **Join Voice** screen. **Edit invite link** also lets you pick the channel under **Invite to**. Invites from the server menu land people in the server's default channel.
+
+Every active invite is listed with its channel, and **Revoke** to cancel one. Public servers listed in Discover can also have a custom **vanity** link.
 
 **Access**: to approve people by hand, turn on **Review new members before they can chat** and write a few questions. Applications wait for you to **Approve** or **Reject**.
 

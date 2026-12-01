@@ -4999,5 +4999,12 @@
 "Raised hands — {n}": "Podniesione ręce — {n}",
 "Your hand was lowered because you spoke.": "Twoja ręka została opuszczona po Twojej wypowiedzi.",
 "{name} (you)": "{name} (ty)",
-"✋ {name} raised their hand": "✋ {name} podnosi rękę"
+"✋ {name} raised their hand": "✋ {name} podnosi rękę",
+"Default channel for new members": "Domyślny kanał dla nowych członków",
+"Invite to": "Zaproś na",
+"Invited to": "Zaproszenie na",
+"Opens": "Otwiera",
+"The server's default channel": "Domyślny kanał serwera",
+"The server's default channel ({name})": "Domyślny kanał serwera ({name})",
+"Where people land when they join from Discover or from an invite link that doesn't name a channel. Members who can't see it land in the first text channel.": "Tu trafiają osoby, które dołączają z Odkrywaj lub z linku z zaproszeniem bez wskazanego kanału. Kto nie może go zobaczyć, trafia na pierwszy kanał tekstowy."
 }

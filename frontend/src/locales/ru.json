@@ -4999,5 +4999,12 @@
 "Raised hands — {n}": "Поднятые руки — {n}",
 "Your hand was lowered because you spoke.": "Ваша рука опущена, потому что вы выступили.",
 "{name} (you)": "{name} (вы)",
-"✋ {name} raised their hand": "✋ {name} поднимает руку"
+"✋ {name} raised their hand": "✋ {name} поднимает руку",
+"Default channel for new members": "Канал по умолчанию для новых участников",
+"Invite to": "Пригласить в",
+"Invited to": "Приглашение в",
+"Opens": "Открывает",
+"The server's default channel": "Канал сервера по умолчанию",
+"The server's default channel ({name})": "Канал сервера по умолчанию ({name})",
+"Where people land when they join from Discover or from an invite link that doesn't name a channel. Members who can't see it land in the first text channel.": "Куда попадают люди, присоединившиеся через «Обзор» или по ссылке-приглашению без канала. Те, кто не видит этот канал, попадают в первый текстовый канал."
 }

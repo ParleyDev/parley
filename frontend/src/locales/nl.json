@@ -4999,5 +4999,12 @@
 "Raised hands — {n}": "Opgestoken handen — {n}",
 "Your hand was lowered because you spoke.": "Je hand is gezakt omdat je hebt gesproken.",
 "{name} (you)": "{name} (jij)",
-"✋ {name} raised their hand": "✋ {name} heeft een hand opgestoken"
+"✋ {name} raised their hand": "✋ {name} heeft een hand opgestoken",
+"Default channel for new members": "Standaardkanaal voor nieuwe leden",
+"Invite to": "Uitnodigen voor",
+"Invited to": "Uitgenodigd voor",
+"Opens": "Opent",
+"The server's default channel": "Het standaardkanaal van de server",
+"The server's default channel ({name})": "Het standaardkanaal van de server ({name})",
+"Where people land when they join from Discover or from an invite link that doesn't name a channel. Members who can't see it land in the first text channel.": "Waar mensen terechtkomen die lid worden via Ontdekken of via een uitnodigingslink zonder kanaal. Wie het niet kan zien, komt in het eerste tekstkanaal."
 }

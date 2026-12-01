@@ -2,14 +2,14 @@
 title: Entrar e criar servidores
 section: Primeiros passos
 summary: Entre com um convite, encontre comunidades no Descobrir ou crie um servidor só seu.
-source: 43bcf5f5166d
+source: 0b4867f1d2a3
 ---
 
 Um **servidor** é a casa de uma comunidade: seus canais, seus membros e os cargos deles. Você pode estar em quantos quiser.
 
 ## Entrando com um convite
 
-Alguém manda um link de convite para você, como `app.runparley.com/invite/parley`. Abra para ver o nome do servidor, o ícone e quantas pessoas estão lá, e clique em **Aceitar convite**.
+Alguém manda um link de convite para você, como `app.runparley.com/invite/parley`. Abra para ver o nome do servidor, o ícone e quantas pessoas estão lá, e clique em **Aceitar convite**. Se o convite for para um canal específico, a página mostra **Convidado para** esse canal, e é lá que você chega.
 
 - **Ainda não tem conta?** A página do convite cadastra você primeiro e depois leva direto para dentro. Alguns servidores deixam você ler uma prévia antes de entrar.
 - **O convite foi colado em um chat?** Ele aparece como um cartão com o botão **Entrar**.

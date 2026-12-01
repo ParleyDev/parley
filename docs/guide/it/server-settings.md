@@ -2,7 +2,7 @@
 title: Configurare un server
 section: Gestire un server
 summary: Nome, icona e banner, inviti, canali, emoji e sticker, benvenuto e onboarding, modelli e altro.
-source: 1958fc7c367d
+source: 6aaccbb603f1
 ---
 
 Apri il menu del server facendo clic sul suo nome, poi scegli **Impostazioni server**. Vedi solo le pagine che hai il permesso di modificare. Il proprietario vede tutto. Si apre nella stessa finestra di Impostazioni utente; scrivi nella casella di ricerca in cima all'elenco per trovare una pagina.
@@ -17,6 +17,7 @@ In **Profilo del server**:
 - **Nome del server**: fino a 100 caratteri. **Descrizione**: fino a 300.
 - **Banner del server**: l'immagine in cima all'elenco dei canali. Viene ritagliata in 16:9; l'ideale è 1920×1080. GIF, APNG e WebP animati restano animati.
 - **Canale dei messaggi di sistema**: dove Parley dà il benvenuto ai nuovi membri. Se vuoi, invita i membri a salutare.
+- **Canale predefinito per i nuovi membri**: dove arriva chi entra da Esplora o da un invito che non indica un canale. Senza, si arriva nel primo canale testuale.
 - **Regole del server**: fino a 4.000 caratteri. Spunta **I membri devono accettare le regole prima di scrivere** perché i nuovi arrivati le accettino prima.
 - **Impostazioni di notifica predefinite** per i nuovi membri, e se i membri possono **programmare messaggi**.
 
@@ -35,6 +36,8 @@ Fai clic su **Invita persone** nel menu del server per avere un link da condivid
 - **Scade dopo**: da 30 minuti fino a 30 giorni, oppure mai.
 - **Numero massimo di utilizzi**: da 1 a 100, oppure senza limite.
 - **Concedi un'iscrizione temporanea**: le persone escono automaticamente quando si disconnettono, a meno che non abbiano ricevuto un ruolo.
+
+Per invitare persone in un canale preciso, fai clic destro su di esso e scegli **Invita persone**. Chi accetta arriva in quel canale; per un canale vocale o un palco, sulla sua schermata **Entra in vocale**. Con **Modifica link d'invito** puoi anche scegliere il canale in **Invita in**. Gli inviti dal menu del server portano al canale predefinito del server, e **Inviti** mostra il canale di ogni invito.
 
 Ogni invito attivo è elencato, con **Revoca** per annullarlo. I server pubblici elencati in Esplora possono avere anche un **link personalizzato**.
 

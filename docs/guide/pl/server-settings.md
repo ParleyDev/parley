@@ -2,7 +2,7 @@
 title: Konfiguracja serwera
 section: Prowadzenie serwera
 summary: Nazwa, ikona i baner, zaproszenia, kanały, emoji i naklejki, powitanie i wdrażanie, szablony i nie tylko.
-source: 1958fc7c367d
+source: 6aaccbb603f1
 ---
 
 Otwórz menu serwera, klikając jego nazwę, a potem **Ustawienia serwera**. Widzisz tylko te strony, do których zmiany masz uprawnienia. Właściciel widzi wszystko. Ustawienia otwierają się w tym samym oknie co Ustawienia użytkownika; wpisz coś w polu wyszukiwania na górze listy, aby znaleźć stronę.
@@ -17,6 +17,7 @@ Na stronie **Profil serwera**:
 - **Nazwa serwera**: do 100 znaków. **Opis**: do 300.
 - **Baner serwera**: obraz na górze listy kanałów. Przycinany do proporcji 16:9; idealnie 1920×1080. Animowane GIF, APNG i WebP pozostają animowane.
 - **Kanał wiadomości systemowych**: tu Parley wita nowych członków. Opcjonalnie zachęca członków, by im pomachali.
+- **Domyślny kanał dla nowych członków**: tu trafiają osoby, które dołączają z Odkrywaj lub z zaproszenia bez wskazanego kanału. Bez niego trafiają na pierwszy kanał tekstowy.
 - **Regulamin serwera**: do 4000 znaków. Zaznacz **Członkowie muszą zaakceptować regulamin przed czatowaniem**, aby nowi najpierw go zaakceptowali.
 - **Domyślne ustawienia powiadomień** dla nowych członków i to, czy członkowie mogą **planować wiadomości**.
 
@@ -35,6 +36,8 @@ Kliknij **Zaproś znajomych** w menu serwera, aby dostać link do udostępnienia
 - **Wygasa po**: od 30 minut do 30 dni albo nigdy.
 - **Maksymalna liczba użyć**: od 1 do 100 albo bez limitu.
 - **Przyznaj tymczasowe członkostwo**: osoby automatycznie opuszczają serwer, gdy się wylogują, chyba że dostały jakąś rolę.
+
+Aby zaprosić ludzi na konkretny kanał, kliknij go prawym przyciskiem i wybierz **Zaproś znajomych**. Kto przyjmie zaproszenie, trafi na ten kanał; w przypadku kanału głosowego lub sceny na jego ekran **Dołącz do kanału głosowego**. W **Edytuj link z zaproszeniem** możesz też wybrać kanał w polu **Zaproś na**. Zaproszenia z menu serwera prowadzą na domyślny kanał serwera, a **Zaproszenia** pokazują kanał każdego zaproszenia.
 
 Każde aktywne zaproszenie jest na liście, a **Cofnij** je anuluje. Publiczne serwery wystawione w Odkrywaniu mogą też mieć własny link **vanity**.
 

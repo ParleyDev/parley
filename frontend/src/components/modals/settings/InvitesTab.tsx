@@ -21,6 +21,12 @@ export default function InvitesTab({ guildId, onDiscovery, onBadge }: { guildId:
   const members = useStore((s) => s.members[guildId])
   const notes = useStore((s) => s.notes)
   const pushToast = useStore((s) => s.pushToast)
+  const channels = useStore((s) => s.channels)
+  /** "#general", "🔊 Lounge", or "Default" when it lands in the server's default channel. */
+  const channelLabel = (i: Invite) => {
+    const c = i.channel_id ? channels[i.channel_id] : undefined
+    return c ? `${c.kind === 'voice' ? '🔊 ' : c.kind === 'stage' ? '📻 ' : '#'}${c.name}` : t('Default')
+  }
   const [list, setList] = useState<InviteListing[] | null>(null)
   const [approved, setApproved] = useState<boolean | null>(null)
   const [maxAge, setMaxAge] = useState(7 * 86400)
@@ -133,23 +139,24 @@ export default function InvitesTab({ guildId, onDiscovery, onBadge }: { guildId:
           <div className="rounded-xl border border-dashed border-line p-8 text-center text-sm text-text-2">{t('No active invites. Make one above, or with Invite People.')}</div>
         ) : (
           <div className="rounded-lg border border-line divide-y divide-line" data-invite-list>
-            <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_5rem_6.5rem_4.5rem] gap-3 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-text-2 max-sm:hidden">
-              <span>{t('Inviter')}</span><span>{t('Code')}</span><span>{t('Uses')}</span><span>{t('Expires')}</span><span />
+            <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_5rem_6.5rem_4.5rem] gap-3 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-text-2 max-sm:hidden">
+              <span>{t('Inviter')}</span><span>{t('Code')}</span><span>{t('Channel')}</span><span>{t('Uses')}</span><span>{t('Expires')}</span><span />
             </div>
             {regular.map((i) => (
-              <div key={i.code} className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_5rem_6.5rem_4.5rem] max-sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 text-sm" data-invite-row={i.code}>
+              <div key={i.code} className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_5rem_6.5rem_4.5rem] max-sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 text-sm" data-invite-row={i.code}>
                 <div className="flex min-w-0 items-center gap-2">
                   <Avatar user={{ id: i.creator_id, display_name: i.creator_display_name, avatar_url: i.creator_avatar_url }} size={24} />
                   <span className="truncate">{shownName({ display_name: i.creator_display_name, username: i.creator_username }, members?.[i.creator_id], notes[i.creator_id]?.nickname)}</span>
                 </div>
                 <span className="truncate font-mono text-text-1 max-sm:hidden">{i.code}</span>
+                <span className="truncate text-text-1 max-sm:hidden" data-invite-channel-cell={i.channel_id ?? ''}>{channelLabel(i)}</span>
                 <span className="text-text-1 max-sm:hidden" data-invite-uses-cell>{i.uses}{i.max_uses ? ` / ${i.max_uses}` : ''}</span>
                 <span className="text-text-1 max-sm:hidden" data-invite-expires>{expiresIn(i)}{i.temporary && <span className="ml-1 rounded bg-bg-4 px-1 text-[10px] font-semibold text-text-2" title={t('Temporary membership')} data-invite-temporary>{t('TEMP')}</span>}</span>
                 <div className="flex justify-end">
                   {copyBtn(i.code)}
                   <button type="button" onClick={() => revoke(i)} className="rounded p-1.5 text-text-2 hover:bg-bg-3 hover:text-danger" title={t('Revoke')} data-invite-revoke={i.code}><X size={16} /></button>
                 </div>
-                <div className="col-span-2 -mt-1 text-xs text-text-2 sm:hidden"><span className="font-mono">{i.code}</span> · {t('{uses} uses · {expiry}', { uses: `${i.uses}${i.max_uses ? `/${i.max_uses}` : ''}`, expiry: i.expires_at ? t('expires {when}', { when: expiresIn(i) }) : t('never expires') })}</div>
+                <div className="col-span-2 -mt-1 text-xs text-text-2 sm:hidden"><span className="font-mono">{i.code}</span> · {channelLabel(i)} · {t('{uses} uses · {expiry}', { uses: `${i.uses}${i.max_uses ? `/${i.max_uses}` : ''}`, expiry: i.expires_at ? t('expires {when}', { when: expiresIn(i) }) : t('never expires') })}</div>
               </div>
             ))}
           </div>

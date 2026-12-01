@@ -4999,5 +4999,12 @@
 "Raised hands — {n}": "Mains levées — {n}",
 "Your hand was lowered because you spoke.": "Ta main a été baissée parce que tu as parlé.",
 "{name} (you)": "{name} (toi)",
-"✋ {name} raised their hand": "✋ {name} a levé la main"
+"✋ {name} raised their hand": "✋ {name} a levé la main",
+"Default channel for new members": "Salon par défaut pour les nouveaux membres",
+"Invite to": "Inviter dans",
+"Invited to": "Invité dans",
+"Opens": "Ouvre",
+"The server's default channel": "Le salon par défaut du serveur",
+"The server's default channel ({name})": "Le salon par défaut du serveur ({name})",
+"Where people land when they join from Discover or from an invite link that doesn't name a channel. Members who can't see it land in the first text channel.": "Là où arrivent les personnes qui rejoignent depuis Découvrir ou via un lien d'invitation qui n'indique pas de salon. Celles qui ne peuvent pas le voir arrivent dans le premier salon textuel."
 }

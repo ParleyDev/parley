@@ -4999,5 +4999,12 @@
 "Raised hands — {n}": "손 든 사람 — {n}",
 "Your hand was lowered because you spoke.": "말을 해서 손을 내렸어요.",
 "{name} (you)": "{name}(나)",
-"✋ {name} raised their hand": "✋ {name}님이 손을 들었어요"
+"✋ {name} raised their hand": "✋ {name}님이 손을 들었어요",
+"Default channel for new members": "새 멤버 기본 채널",
+"Invite to": "초대할 곳",
+"Invited to": "초대된 곳:",
+"Opens": "열리는 곳:",
+"The server's default channel": "서버 기본 채널",
+"The server's default channel ({name})": "서버 기본 채널({name})",
+"Where people land when they join from Discover or from an invite link that doesn't name a channel. Members who can't see it land in the first text channel.": "탐색이나 채널을 지정하지 않은 초대 링크로 들어온 사람이 처음 보게 되는 곳이에요. 이 채널을 볼 수 없는 사람은 첫 번째 텍스트 채널로 가요."
 }

@@ -2,14 +2,14 @@
 title: Entrare in un server e crearne uno
 section: Per iniziare
 summary: Entra con un invito, trova community in Esplora o crea un server tutto tuo.
-source: 43bcf5f5166d
+source: 0b4867f1d2a3
 ---
 
 Un **server** è la casa di una community: i suoi canali, i suoi membri e i loro ruoli. Puoi stare in quanti ne vuoi.
 
 ## Entrare con un invito
 
-Qualcuno ti manda un link d'invito, come `app.runparley.com/invite/parley`. Aprilo per vedere il nome del server, l'icona e quante persone ci sono, poi fai clic su **Accetta invito**.
+Qualcuno ti manda un link d'invito, come `app.runparley.com/invite/parley`. Aprilo per vedere il nome del server, l'icona e quante persone ci sono, poi fai clic su **Accetta invito**. Se l'invito è per un canale preciso, la pagina dice **Invitato in** quel canale, ed è lì che arrivi.
 
 - **Non hai ancora un account?** La pagina dell'invito ti fa prima registrare, poi ti porta dritto dentro. Alcuni server ti lasciano leggere un'anteprima prima di entrare.
 - **L'invito è stato incollato in una chat?** Compare come una scheda con il pulsante **Unisciti**.

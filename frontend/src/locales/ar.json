@@ -4999,5 +4999,12 @@
 "Raised hands — {n}": "الأيدي المرفوعة — {n}",
 "Your hand was lowered because you spoke.": "أُنزلت يدك لأنك تحدثت.",
 "{name} (you)": "{name} (أنت)",
-"✋ {name} raised their hand": "✋ رفع {name} يده"
+"✋ {name} raised their hand": "✋ رفع {name} يده",
+"Default channel for new members": "القناة الافتراضية للأعضاء الجدد",
+"Invite to": "الدعوة إلى",
+"Invited to": "مدعو إلى",
+"Opens": "تفتح",
+"The server's default channel": "القناة الافتراضية للخادم",
+"The server's default channel ({name})": "القناة الافتراضية للخادم ({name})",
+"Where people land when they join from Discover or from an invite link that doesn't name a channel. Members who can't see it land in the first text channel.": "المكان الذي يصل إليه الأشخاص عند الانضمام من الاستكشاف أو من رابط دعوة لا يحدد قناة. من لا يستطيع رؤيتها يصل إلى أول قناة نصية."
 }

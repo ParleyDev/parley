@@ -25,9 +25,34 @@ const MATCH: &str = "((NOT i.vanity AND i.code = $1) OR (i.vanity AND i.code = l
 const LIVE: &str = "((i.expires_at IS NULL OR i.expires_at > now()) AND (i.max_uses IS NULL OR i.uses < i.max_uses))";
 
 /// guild id, name, icon, member count, live, rules, rules required, invite code.
-type PreviewRow = (Uuid, String, Option<String>, i64, bool, String, bool, String, Option<String>, String);
+type PreviewRow = (Uuid, String, Option<String>, i64, bool, String, bool, String, Option<String>, String, Option<Uuid>);
 /// guild id, uses, max uses, expiry, invite code.
-type AcceptRow = (Uuid, i32, Option<i32>, Option<chrono::DateTime<chrono::Utc>>, String, Uuid, bool);
+type AcceptRow = (Uuid, i32, Option<i32>, Option<chrono::DateTime<chrono::Utc>>, String, Uuid, bool, Option<Uuid>);
+
+/// Where someone who just joined lands: the invite's channel, else the server's default channel for new members, as
+/// long as they can see it (and it isn't a category). Adds `landing_channel_id` and `landing_from` ("invite" or
+/// "default") to the join payload; neither means the client's own choice (a community link, the first text channel).
+pub fn add_landing(payload: &mut Value, channels: &[crate::models::Channel], invite: Option<Uuid>, default: Option<Uuid>) {
+    let ok = |id: Option<Uuid>| id.filter(|id| channels.iter().any(|c| c.id == *id && c.kind != "category"));
+    let (id, from) = match (ok(invite), ok(default)) { (Some(i), _) => (Some(i), "invite"), (None, Some(d)) => (Some(d), "default"), _ => (None, "") };
+    if let (Some(id), Some(obj)) = (id, payload.as_object_mut()) {
+        obj.insert("landing_channel_id".into(), json!(id));
+        obj.insert("landing_from".into(), json!(from));
+    }
+}
+
+/// The invite's channel for its preview ("Invited to #general"): only when @everyone can see it, so a link never
+/// reveals a private channel's name.
+async fn invite_channel_json(db: &sqlx::PgPool, gid: Uuid, cid: Option<Uuid>) -> AppResult<Value> {
+    let Some(cid) = cid else { return Ok(Value::Null) };
+    let Some(c) = perms::guild_channels(db, gid).await?.into_iter().find(|c| c.id == cid && c.kind != "category") else { return Ok(Value::Null) };
+    let ctx = perms::GuildCtx::load(db, gid).await?;
+    let mut cs = [c];
+    perms::attach_overwrites(db, &mut cs).await?;
+    let [c] = cs;
+    if !perms::has(crate::routes::discovery::everyone_perms(&ctx, &c), perms::VIEW_CHANNEL) { return Ok(Value::Null) }
+    Ok(json!({ "id": c.id, "name": c.name, "kind": c.kind }))
+}
 
 pub fn router() -> Router<AppState> {
     Router::new()
@@ -232,13 +257,13 @@ async fn preview(
     Path(code): Path<String>,
 ) -> AppResult<impl IntoResponse> {
     let row: Option<PreviewRow> = sqlx::query_as(&format!(
-        "SELECT g.id, g.name, g.icon_url, (SELECT COUNT(*) FROM guild_members WHERE guild_id = g.id), {LIVE}, g.rules, g.rules_required, i.code, g.invite_splash_url, g.description
+        "SELECT g.id, g.name, g.icon_url, (SELECT COUNT(*) FROM guild_members WHERE guild_id = g.id), {LIVE}, g.rules, g.rules_required, i.code, g.invite_splash_url, g.description, i.channel_id
          FROM invites i JOIN guilds g ON g.id = i.guild_id WHERE {MATCH} ORDER BY i.vanity LIMIT 1"
     ))
     .bind(&code)
     .fetch_optional(&state.db)
     .await?;
-    let (gid, name, icon, count, live, rules, rules_required, code, splash, description) = row.ok_or_else(|| AppError::NotFound("Invite not found or expired".into()))?;
+    let (gid, name, icon, count, live, rules, rules_required, code, splash, description, invite_channel) = row.ok_or_else(|| AppError::NotFound("Invite not found or expired".into()))?;
     let online = crate::ws::bus::visible_online_users(&state.db).await;
     let (online_count,): (i64,) = sqlx::query_as("SELECT COUNT(*) FROM guild_members WHERE guild_id = $1 AND user_id = ANY($2)").bind(gid).bind(&online).fetch_one(&state.db).await?;
     let Some(uid) = uid else {
@@ -250,6 +275,7 @@ async fn preview(
             "expired": !live,
             "paused": paused,
             "preview_channel": preview_channel_json(&state.db, gid).await?,
+            "channel": invite_channel_json(&state.db, gid, invite_channel).await?,
         });
         return Ok(([(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*"), (header::CACHE_CONTROL, "public, max-age=30"), (header::VARY, "Authorization")], Json(body)).into_response());
     };
@@ -266,6 +292,7 @@ async fn preview(
         "banned": is_banned(&state.db, gid, uid).await?,
         "paused": invites_paused(&state.db, gid, uid).await?,
         "preview_channel": preview_channel_json(&state.db, gid).await?,
+        "channel": invite_channel_json(&state.db, gid, invite_channel).await?,
     }))).into_response())
 }
 
@@ -277,12 +304,12 @@ async fn accept(
     crate::routes::guests::deny(&state, uid, "Guests stay in the demo server. Claim your account to join or create others.").await?;
     let mut tx = state.db.begin().await?;
     let row: Option<AcceptRow> = sqlx::query_as(&format!(
-        "SELECT i.guild_id, i.uses, i.max_uses, i.expires_at, i.code, i.creator_id, i.temporary FROM invites i WHERE {MATCH} ORDER BY i.vanity LIMIT 1 FOR UPDATE"
+        "SELECT i.guild_id, i.uses, i.max_uses, i.expires_at, i.code, i.creator_id, i.temporary, i.channel_id FROM invites i WHERE {MATCH} ORDER BY i.vanity LIMIT 1 FOR UPDATE"
     ))
     .bind(&code)
     .fetch_optional(&mut *tx)
     .await?;
-    let (gid, uses, max, expires, code, inviter, temporary) = row.ok_or_else(|| AppError::NotFound("Invite not found or expired".into()))?;
+    let (gid, uses, max, expires, code, inviter, temporary, invite_channel) = row.ok_or_else(|| AppError::NotFound("Invite not found or expired".into()))?;
     if expires.is_some_and(|t| t <= chrono::Utc::now()) {
         return Err(AppError::BadRequest("This invite has expired".into()));
     }
@@ -324,7 +351,8 @@ async fn accept(
     let emojis = crate::routes::expressions::emojis_for_guilds(&state.db, &[gid]).await?;
     let stickers = crate::routes::expressions::stickers_for_guilds(&state.db, &[gid]).await?;
     let extra = crate::routes::communities::with_communities(&state.db, uid, gid, &channels, json!({ "channels": channels, "roles": roles, "emojis": emojis, "stickers": stickers })).await;
-    let payload = crate::routes::guilds::guild_payload(&guild, extra);
+    let mut payload = crate::routes::guilds::guild_payload(&guild, extra);
+    add_landing(&mut payload, &channels, invite_channel, guild.landing_channel_id);
     if inserted > 0 {
         state.hub.emit_users(vec![uid], "GUILD_CREATE", payload.clone());
         if let Ok(member) = fetch_member(&state.db, gid, uid).await {

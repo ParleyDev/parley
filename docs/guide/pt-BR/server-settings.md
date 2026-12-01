@@ -2,7 +2,7 @@
 title: Configurando um servidor
 section: Administrando um servidor
 summary: Nome, ícone e banner, convites, canais, emojis e figurinhas, boas-vindas e integração, modelos e mais.
-source: 1958fc7c367d
+source: 6aaccbb603f1
 ---
 
 Abra o menu do servidor clicando no nome dele e depois em **Configurações do servidor**. Você só vê as páginas que tem permissão para alterar. O dono vê tudo. Elas abrem na mesma janela das Configurações de usuário; digite na caixa de busca no topo da lista para encontrar uma página.
@@ -17,6 +17,7 @@ Em **Perfil do servidor**:
 - **Nome do servidor**: até 100 caracteres. **Descrição**: até 300.
 - **Banner do servidor**: a imagem no topo da lista de canais. É recortada em 16:9; 1920×1080 é o ideal. GIF, APNG e WebP animados continuam animados.
 - **Canal de mensagens do sistema**: onde o Parley dá as boas-vindas aos novos membros. Se quiser, ele convida os membros a acenar dando oi.
+- **Canal padrão para novos membros**: onde chegam as pessoas que entram pelo Descobrir ou por um convite que não indica um canal. Sem ele, elas chegam ao primeiro canal de texto.
 - **Regras do servidor**: até 4.000 caracteres. Marque **Os membros devem aceitar as regras antes de conversar** para que quem chega concorde primeiro.
 - **Configurações de notificação padrão** para novos membros, e se os membros podem **agendar mensagens**.
 
@@ -35,6 +36,8 @@ Clique em **Convidar pessoas** no menu do servidor para ter um link para compart
 - **Expira após**: de 30 minutos a 30 dias, ou nunca.
 - **Número máximo de usos**: de 1 a 100, ou sem limite.
 - **Conceder associação temporária**: as pessoas saem automaticamente quando se desconectam, a menos que tenham recebido um cargo.
+
+Para convidar pessoas para um canal específico, clique com o botão direito nele e escolha **Convidar pessoas**. Quem aceitar chega a esse canal; em um canal de voz ou palco, à tela **Entrar na voz** dele. Em **Editar link de convite** você também pode escolher o canal em **Convidar para**. Convites do menu do servidor levam ao canal padrão do servidor, e **Convites** mostra o canal de cada convite.
 
 Todos os convites ativos ficam listados, com **Revogar** para cancelar um. Servidores públicos listados no Descobrir também podem ter um **link personalizado**.
 

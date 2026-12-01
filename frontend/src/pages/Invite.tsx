@@ -12,12 +12,13 @@ import { colorFor, initials } from '../lib/format'
 import { markJoined } from '../lib/welcome'
 import { splashBackground } from '../lib/splash'
 import { useT } from '../lib/i18n'
-import { inviteTarget, resolveInviteLanding } from '../lib/invites'
+import { inviteTarget, landAfterJoin, resolveInviteLanding, type JoinLanding } from '../lib/invites'
+import { InviteChannel } from '../components/InviteLanding'
 import { defaultChannel } from '../lib/channelOrder'
 import { NO_COMMUNITIES, NO_FOLLOWS, unfollowedCategoryIds } from '../lib/communities'
 
 interface GroupPreview { code: string; channel_id: string; name: string; icon_url: string | null; already_member: boolean; full: boolean; members: { id: string; display_name: string; avatar_url: string | null }[] }
-interface Preview { code: string; guild: { id: string; name: string; icon_url: string | null; member_count: number; rules?: string; rules_required?: boolean; splash_url?: string | null; description?: string }; expired: boolean; already_member: boolean; banned: boolean; paused?: boolean }
+interface Preview { code: string; channel?: { id: string; name: string; kind: string } | null; guild: { id: string; name: string; icon_url: string | null; member_count: number; rules?: string; rules_required?: boolean; splash_url?: string | null; description?: string }; expired: boolean; already_member: boolean; banned: boolean; paused?: boolean }
 
 export default function InvitePage() {
   const t = useT()
@@ -38,8 +39,10 @@ export default function InvitePage() {
 
   const say = (e: unknown) => e instanceof ApiError && e.status === 429 ? t('Too many requests. Try again in a minute.') : (e as Error).message
 
-  // An already-member's way in: the community the link names, else the server as the app last had it.
-  const landIn = async (guildId: string, replace = false) => {
+  // An already-member's way in: the invite's channel, else the community the link names, else the server as the app
+  // last had it.
+  const landIn = async (guildId: string, replace = false, channelId?: string) => {
+    if (channelId && useStore.getState().channels[channelId]) { navigate(`/channels/${guildId}/${channelId}`, { replace }); return }
     const to = inviteTarget(location.search)
     navigate(to ? await resolveInviteLanding(guildId, to, null) : `/channels/${guildId}`, { replace })
   }
@@ -47,10 +50,10 @@ export default function InvitePage() {
   const join = async () => {
     setBusy(true)
     try {
-      const g = await api.post<Guild & { channels: Channel[]; communities?: CommunitySlim[]; community_follows?: string[] }>(`/invites/${code}`)
+      const g = await api.post<Guild & JoinLanding & { channels: Channel[]; communities?: CommunitySlim[]; community_follows?: string[] }>(`/invites/${code}`)
       upsertGuild(g); markJoined(g.id)
       const first = defaultChannel(g.channels, unfollowedCategoryIds(g.communities ?? NO_COMMUNITIES, g.community_follows ?? NO_FOLLOWS))
-      navigate(await resolveInviteLanding(g.id, inviteTarget(location.search), first?.id ?? null), { replace: true })
+      navigate(await landAfterJoin(g, inviteTarget(location.search), first?.id ?? null), { replace: true })
     } catch (e) { setErr(say(e)) } finally { setBusy(false) }
   }
 
@@ -67,7 +70,7 @@ export default function InvitePage() {
       // Coming back from the landing's sign-up or sign-in: join without another click, unless something needs the visitor first.
       let want = false
       try { want = sessionStorage.getItem(AUTOJOIN_KEY) === code; sessionStorage.removeItem(AUTOJOIN_KEY) } catch { /* private mode */ }
-      if (want && pv.already_member) { void landIn(pv.guild.id, true); return }
+      if (want && pv.already_member) { void landIn(pv.guild.id, true, pv.channel?.id); return }
       if (want && !pv.already_member && !pv.banned && !pv.paused && !pv.expired && !pv.guild.rules_required) void join()
     }).catch(fail)
     // Runs once per code and session: say/join are recreated every render and must not re-trigger the fetch (or a second autojoin).
@@ -107,6 +110,7 @@ export default function InvitePage() {
             </div>
             <p className="text-text-2 text-sm">{t("You've been invited to join")}</p>
             <h1 className="text-2xl font-bold mb-1">{p.guild.name}</h1>
+            {p.channel && <InviteChannel channel={p.channel} />}
             <p className="text-text-2 text-sm mb-6">{p.guild.member_count === 1 ? t('1 member') : t('{n} members', { n: p.guild.member_count })}</p>
             {p.guild.rules && (
               <div className="mb-6 rounded-xl border border-line bg-bg-1 p-3 text-left" data-invite-rules>
@@ -115,7 +119,7 @@ export default function InvitePage() {
               </div>
             )}
             {p.already_member ? (
-              <button className="btn-primary w-full" disabled={busy} onClick={async () => { setBusy(true); try { await landIn(p.guild.id) } finally { setBusy(false) } }}>{busy ? t('Opening…') : t('Open server')}</button>
+              <button className="btn-primary w-full" disabled={busy} onClick={async () => { setBusy(true); try { await landIn(p.guild.id, false, p.channel?.id) } finally { setBusy(false) } }}>{busy ? t('Opening…') : t('Open server')}</button>
             ) : p.banned ? (
               <p className="text-danger text-sm">{t('You are banned from this server.')}</p>
             ) : p.expired ? (

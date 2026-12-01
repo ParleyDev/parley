@@ -2,14 +2,14 @@
 title: Unirse a servidores y crearlos
 section: Primeros pasos
 summary: Únete con una invitación, encuentra comunidades en Descubrir o crea tu propio servidor.
-source: 43bcf5f5166d
+source: 0b4867f1d2a3
 ---
 
 Un **servidor** es el hogar de una comunidad: sus canales, sus miembros y sus roles. Puedes estar en todos los que quieras.
 
 ## Unirse con una invitación
 
-Alguien te envía un enlace de invitación, como `app.runparley.com/invite/parley`. Ábrelo para ver el nombre del servidor, su icono y cuánta gente hay, y haz clic en **Aceptar invitación**.
+Alguien te envía un enlace de invitación, como `app.runparley.com/invite/parley`. Ábrelo para ver el nombre del servidor, su icono y cuánta gente hay, y haz clic en **Aceptar invitación**. Si la invitación es para un canal concreto, la página dice **Invitado a** ese canal y llegarás allí.
 
 - **¿Aún no tienes cuenta?** La página de la invitación primero te registra y luego te lleva directamente dentro. Algunos servidores te dejan ver una vista previa antes de unirte.
 - **¿Te han pegado la invitación en un chat?** Aparece como una tarjeta con un botón **Unirse**.

@@ -85,6 +85,18 @@ export function landingPath(guildId: string, channelIds: string[], kindOf: (id: 
 
 /** Where an invite visitor ends up once in the server. With a valid `to`, follows that community and goes to its chat;
  * a missing community, a failed request or no channels fall back to the server's first text channel. */
+/** What the server says about where someone who just joined should land (see backend invites::add_landing). */
+export interface JoinLanding { id: string; landing_channel_id?: string; landing_from?: 'invite' | 'default' }
+
+/**
+ * Where to go after joining: the invite's own channel; else the community the link names (`?to=`); else the server's
+ * default channel for new members; else its first text channel.
+ */
+export async function landAfterJoin(g: JoinLanding, to: string | null, firstTextChannelId: string | null): Promise<string> {
+  if (g.landing_channel_id && g.landing_from === 'invite') return `/channels/${g.id}/${g.landing_channel_id}`
+  return resolveInviteLanding(g.id, to, g.landing_channel_id ?? firstTextChannelId)
+}
+
 export async function resolveInviteLanding(guildId: string, to: string | null, firstTextChannelId: string | null): Promise<string> {
   const fallback = landingPath(guildId, [], () => undefined, firstTextChannelId)
   if (!to) return fallback

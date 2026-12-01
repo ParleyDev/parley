@@ -2,7 +2,7 @@
 title: Configurer un serveur
 section: Gérer un serveur
 summary: Nom, icône et bannière, invitations, salons, émojis et autocollants, accueil et intégration, modèles et plus encore.
-source: 1958fc7c367d
+source: 6aaccbb603f1
 ---
 
 Ouvre le menu du serveur en cliquant sur son nom, puis **Paramètres du serveur**. Tu ne vois que les pages que tu as la permission de modifier. Le propriétaire voit tout. Ils s'ouvrent dans la même fenêtre que les Paramètres utilisateur ; tape dans la zone de recherche en haut de la liste pour trouver une page.
@@ -17,6 +17,7 @@ Dans **Profil du serveur** :
 - **Nom du serveur** : jusqu'à 100 caractères. **Description** : jusqu'à 300.
 - **Bannière du serveur** : l'image en haut de la liste des salons. Elle est recadrée en 16:9 ; 1920×1080, c'est l'idéal. Les GIF, APNG et WebP animés restent animés.
 - **Salon des messages système** : là où Parley souhaite la bienvenue aux nouveaux membres. Il peut aussi inviter les membres à leur faire coucou.
+- **Salon par défaut pour les nouveaux membres** : là où arrivent les personnes qui rejoignent depuis Découvrir ou via une invitation qui n'indique pas de salon. Sans lui, elles arrivent dans le premier salon textuel.
 - **Règles du serveur** : jusqu'à 4 000 caractères. Coche **Les membres doivent accepter les règles avant de discuter** pour que les nouveaux les acceptent d'abord.
 - **Paramètres de notification par défaut** pour les nouveaux membres, et si les membres peuvent **programmer des messages**.
 
@@ -35,6 +36,8 @@ Clique sur **Inviter des gens** dans le menu du serveur pour obtenir un lien à 
 - **Expire après** : de 30 minutes à 30 jours, ou jamais.
 - **Nombre maximal d'utilisations** : de 1 à 100, ou sans limite.
 - **Accorder une adhésion temporaire** : les gens partent automatiquement quand ils se déconnectent, sauf si on leur a donné un rôle.
+
+Pour inviter des gens dans un salon précis, fais un clic droit dessus et choisis **Inviter des gens**. Les personnes qui acceptent arrivent dans ce salon ; pour un salon vocal ou une scène, sur son écran **Rejoindre le vocal**. **Modifier le lien d'invitation** permet aussi de choisir le salon sous **Inviter dans**. Les invitations du menu du serveur mènent au salon par défaut du serveur, et **Invitations** indique le salon de chaque invitation.
 
 Chaque invitation active est listée, avec **Révoquer** pour en annuler une. Les serveurs publics présents dans Découvrir peuvent aussi avoir un lien **personnalisé**.
 

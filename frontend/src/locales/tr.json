@@ -4999,5 +4999,12 @@
 "Raised hands — {n}": "Kaldırılan eller — {n}",
 "Your hand was lowered because you spoke.": "Konuştuğun için elin indirildi.",
 "{name} (you)": "{name} (sen)",
-"✋ {name} raised their hand": "✋ {name} elini kaldırdı"
+"✋ {name} raised their hand": "✋ {name} elini kaldırdı",
+"Default channel for new members": "Yeni üyeler için varsayılan kanal",
+"Invite to": "Davet edilecek yer",
+"Invited to": "Davet edildiğin yer:",
+"Opens": "Açılan yer:",
+"The server's default channel": "Sunucunun varsayılan kanalı",
+"The server's default channel ({name})": "Sunucunun varsayılan kanalı ({name})",
+"Where people land when they join from Discover or from an invite link that doesn't name a channel. Members who can't see it land in the first text channel.": "Keşfet'ten ya da kanal belirtmeyen bir davet bağlantısından katılanların ilk geldiği yer. Bu kanalı göremeyenler ilk metin kanalına gelir."
 }

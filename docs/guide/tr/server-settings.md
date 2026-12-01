@@ -2,7 +2,7 @@
 title: Sunucu kurmak
 section: Sunucu yönetmek
 summary: Ad, simge ve banner, davetler, kanallar, emojiler ve çıkartmalar, karşılama ve ilk katılım, şablonlar ve dahası.
-source: 1958fc7c367d
+source: 6aaccbb603f1
 ---
 
 Sunucunun adına tıklayarak sunucu menüsünü aç, ardından **Sunucu Ayarları**'nı seç. Yalnızca değiştirme iznin olan sayfaları görürsün. Sunucu sahibi her şeyi görür. Kullanıcı Ayarları ile aynı pencerede açılır; bir sayfayı bulmak için listenin üstündeki arama kutusuna yaz.
@@ -17,6 +17,7 @@ Sunucunun adına tıklayarak sunucu menüsünü aç, ardından **Sunucu Ayarlar�
 - **Sunucu adı**: en fazla 100 karakter. **Açıklama**: en fazla 300.
 - **Sunucu banner'ı**: kanal listesinin üstündeki resim. 16:9 oranında kırpılır; ideali 1920×1080. Hareketli GIF, APNG ve WebP hareketli kalır.
 - **Sistem mesajları kanalı**: Parley'nin yeni üyeleri karşıladığı yer. İstersen üyeleri el sallayarak selam vermeye teşvik eder.
+- **Yeni üyeler için varsayılan kanal**: Keşfet'ten ya da kanal belirtmeyen bir davetten katılanların geldiği yer. Ayarlanmazsa ilk metin kanalına gelirler.
 - **Sunucu kuralları**: en fazla 4.000 karakter. Yeni gelenlerin önce kabul etmesi için **Üyeler sohbet etmeden önce kuralları kabul etmeli** seçeneğini işaretle.
 - Yeni üyeler için **Varsayılan bildirim ayarları** ve üyelerin **mesaj zamanlayıp** zamanlayamayacağı.
 
@@ -35,6 +36,8 @@ Paylaşılacak bir bağlantı için sunucu menüsünde **Kişileri Davet Et**'e 
 - **Şu süre sonra sona erer**: 30 dakikadan 30 güne kadar ya da asla.
 - **En fazla kullanım sayısı**: 1'den 100'e kadar ya da sınırsız.
 - **Geçici üyelik ver**: kendilerine bir rol verilmedikçe insanlar oturumu kapattıklarında otomatik olarak ayrılır.
+
+İnsanları belirli bir kanala davet etmek için kanala sağ tıkla ve **Kişileri Davet Et**'i seç. Daveti kabul edenler o kanala gelir; ses kanalı ya da sahnede ise kanalın **Sesliye Katıl** ekranına. **Davet bağlantısını düzenle**'de kanalı **Davet edilecek yer** altından da seçebilirsin. Sunucu menüsünden yapılan davetler sunucunun varsayılan kanalına götürür ve **Davetler** her davetin kanalını gösterir.
 
 Her etkin davet listelenir; birini iptal etmek için **İptal et** var. Keşfet'te listelenen herkese açık sunucuların özel bir **kişisel** bağlantısı da olabilir.
 

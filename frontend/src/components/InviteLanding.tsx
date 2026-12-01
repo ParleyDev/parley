@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Hash, Radio, Volume2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import CropImg from './CropImg'
 import { api } from '../lib/api'
@@ -13,6 +14,19 @@ export interface AnonPreview {
   expired: boolean
   paused: boolean
   preview_channel: { id: string; name: string } | null
+  /** The channel the invite opens, when everyone may see it. */
+  channel?: { id: string; name: string; kind: string } | null
+}
+
+/** "Invited to #general" / "🔊 Lounge" under the server's name. */
+export function InviteChannel({ channel }: { channel: { name: string; kind: string } }) {
+  const t = useT()
+  const Icon = channel.kind === 'voice' ? Volume2 : channel.kind === 'stage' ? Radio : Hash
+  return (
+    <p className="mb-1 inline-flex items-center gap-1 text-sm text-text-1" data-invite-channel={channel.kind}>
+      {t('Invited to')} <Icon size={14} className="shrink-0 text-text-2" /><span className="font-semibold">{channel.name}</span>
+    </p>
+  )
 }
 interface PeekMessage { id: string; content: string; created_at: string; author: { display_name: string; avatar_url: string | null } }
 
@@ -44,6 +58,7 @@ export default function InviteLanding({ code, preview: p, returnTo }: { code: st
           <div>
             <h1 className="text-2xl font-bold break-words">{p.guild.name}</h1>
             <p className="text-text-2 text-sm">{t("You've been invited to join")}</p>
+            {p.channel && <InviteChannel channel={p.channel} />}
           </div>
           {p.guild.description && <p className="text-sm text-text-1 whitespace-pre-wrap break-words">{p.guild.description}</p>}
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-text-1">

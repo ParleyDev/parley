@@ -2,7 +2,7 @@
 title: Configurar un servidor
 section: Gestionar un servidor
 summary: Nombre, icono y banner, invitaciones, canales, emoji y stickers, bienvenida e incorporación, plantillas y más.
-source: 1958fc7c367d
+source: 6aaccbb603f1
 ---
 
 Abre el menú del servidor haciendo clic en su nombre y luego en **Ajustes del servidor**. Solo ves las páginas que tienes permiso para cambiar. El propietario lo ve todo. Se abre en la misma ventana que los Ajustes de usuario; escribe en el cuadro de búsqueda de arriba de la lista para encontrar una página.
@@ -17,6 +17,7 @@ En **Perfil del servidor**:
 - **Nombre del servidor**: hasta 100 caracteres. **Descripción**: hasta 300.
 - **Banner del servidor**: la imagen de la parte superior de la lista de canales. Se recorta a 16:9; lo ideal es 1920×1080. Los GIF, APNG y WebP animados siguen animados.
 - **Canal de mensajes del sistema**: donde Parley da la bienvenida a los miembros nuevos. Si quieres, invita a los miembros a saludar.
+- **Canal predeterminado para nuevos miembros**: donde llegan quienes se unen desde Descubrir o desde una invitación que no indica un canal. Si no hay ninguno, llegan al primer canal de texto.
 - **Reglas del servidor**: hasta 4000 caracteres. Marca **Los miembros deben aceptar las reglas antes de chatear** para que los recién llegados las acepten primero.
 - **Ajustes de notificación predeterminados** para los miembros nuevos, y si los miembros pueden **programar mensajes**.
 
@@ -35,6 +36,8 @@ Haz clic en **Invitar personas** en el menú del servidor para obtener un enlace
 - **Caduca después de**: de 30 minutos a 30 días, o nunca.
 - **Número máximo de usos**: de 1 a 100, o sin límite.
 - **Conceder membresía temporal**: la gente sale automáticamente al desconectarse, salvo que se le haya dado un rol.
+
+Para invitar a personas a un canal concreto, haz clic derecho en él y elige **Invitar personas**. Quien acepte llega a ese canal; si es un canal de voz o un escenario, a su pantalla de **Unirse a voz**. En **Editar enlace de invitación** también puedes elegir el canal en **Invitar a**. Las invitaciones del menú del servidor llevan al canal predeterminado del servidor, e **Invitaciones** muestra el canal de cada invitación.
 
 Todas las invitaciones activas aparecen en la lista, con **Revocar** para cancelar una. Los servidores públicos que aparecen en Descubrir también pueden tener un enlace **personalizado**.
 

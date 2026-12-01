@@ -29,27 +29,30 @@ export default function GuildOverviewTab({ guildId }: { guildId: string }) {
   const [afkChannel, setAfkChannel] = useState(guild?.afk_channel_id ?? '')
   const [afkTimeout, setAfkTimeout] = useState(guild?.afk_timeout ?? 300)
   const [rulesChannel, setRulesChannel] = useState(guild?.rules_channel_id ?? '')
+  const [landing, setLanding] = useState(guild?.landing_channel_id ?? '')
   const channels = useStore((s) => s.channels)
   const toggleScheduled = async (on: boolean) => {
     try { upsertGuild(await api.patch<Guild>(`/guilds/${guildId}`, { scheduled_off: !on })); pushToast(on ? t('Scheduled messages on') : t('Scheduled messages off')) } catch (e) { pushToast((e as Error).message, 'error') }
   }
   const voiceChannels = useMemo(() => Object.values(channels).filter((c) => c.guild_id === guildId && c.kind === 'voice').sort((a, b) => a.position - b.position), [channels, guildId])
+  // Anywhere but a category can be where new members land: text, voice, stage, forum…
+  const landable = useMemo(() => Object.values(channels).filter((c) => c.guild_id === guildId && c.kind !== 'category').sort((a, b) => a.position - b.position), [channels, guildId])
   const textChannels = useMemo(() => Object.values(channels).filter((c) => c.guild_id === guildId && c.kind === 'text').sort((a, b) => a.position - b.position), [channels, guildId])
   const [busy, setBusy] = useState(false)
   const t = useT()
   if (!guild) return null
   const extrasDirty = description !== (guild.description ?? '') || systemChannel !== (guild.system_channel_id ?? '') || joinNotices !== (guild.join_notices ?? true) || joinWave !== (guild.join_wave ?? true) || defaultNotif !== (guild.default_notifications ?? 'all')
-    || afkChannel !== (guild.afk_channel_id ?? '') || afkTimeout !== (guild.afk_timeout ?? 300) || rulesChannel !== (guild.rules_channel_id ?? '')
+    || afkChannel !== (guild.afk_channel_id ?? '') || afkTimeout !== (guild.afk_timeout ?? 300) || rulesChannel !== (guild.rules_channel_id ?? '') || landing !== (guild.landing_channel_id ?? '')
   const dirty = extrasDirty || name !== guild.name || (icon ?? null) !== (guild.icon_url ?? null) || (banner ?? null) !== (guild.banner_url ?? null) || rules !== (guild.rules ?? '') || rulesRequired !== !!guild.rules_required
   const reset = () => {
     setName(guild.name); setIcon(guild.icon_url); setBanner(guild.banner_url ?? null); setRules(guild.rules ?? ''); setRulesRequired(!!guild.rules_required)
     setDescription(guild.description ?? ''); setSystemChannel(guild.system_channel_id ?? ''); setJoinNotices(guild.join_notices ?? true); setJoinWave(guild.join_wave ?? true); setDefaultNotif(guild.default_notifications ?? 'all')
-    setAfkChannel(guild.afk_channel_id ?? ''); setAfkTimeout(guild.afk_timeout ?? 300); setRulesChannel(guild.rules_channel_id ?? '')
+    setAfkChannel(guild.afk_channel_id ?? ''); setAfkTimeout(guild.afk_timeout ?? 300); setRulesChannel(guild.rules_channel_id ?? ''); setLanding(guild.landing_channel_id ?? '')
   }
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setBusy(true)
     try {
-      const g = await api.patch<Guild>(`/guilds/${guildId}`, { name, icon_url: icon ?? '', banner_url: banner ?? '', rules, rules_required: rulesRequired, description, system_channel_id: systemChannel || null, join_notices: joinNotices, join_wave: joinWave, default_notifications: defaultNotif, afk_channel_id: afkChannel || null, afk_timeout: afkTimeout, rules_channel_id: rulesChannel || null })
+      const g = await api.patch<Guild>(`/guilds/${guildId}`, { name, icon_url: icon ?? '', banner_url: banner ?? '', rules, rules_required: rulesRequired, description, system_channel_id: systemChannel || null, join_notices: joinNotices, join_wave: joinWave, default_notifications: defaultNotif, afk_channel_id: afkChannel || null, afk_timeout: afkTimeout, rules_channel_id: rulesChannel || null, landing_channel_id: landing || null })
       upsertGuild(g); pushToast(t('Server updated'))
     } catch (e) { pushToast((e as Error).message, 'error') } finally { setBusy(false) }
   }
@@ -76,6 +79,17 @@ export default function GuildOverviewTab({ guildId }: { guildId: string }) {
         </p>
         {guild.owner_id === me?.id && <button type="button" className="btn-ghost mt-3" onClick={() => openModal({ kind: 'transferOwnership', guildId })}><Crown size={16} /> {t('Transfer Ownership')}</button>}
       </div>
+      <section className="space-y-3" data-new-members>
+        <h2 className="text-xs font-bold uppercase tracking-wider text-text-2">{t('New members')}</h2>
+        <div>
+          <label className="label" htmlFor="landing-channel">{t('Default channel for new members')}</label>
+          <Dropdown id="landing-channel" className="input" value={landing} onChange={(e) => setLanding(e.target.value)} data-landing-channel>
+            <option value="">{t('First text channel')}{textChannels[0] ? ` (#${textChannels[0].name})` : ''}</option>
+            {landable.map((c) => <option key={c.id} value={c.id}>{c.kind === 'voice' ? '🔊 ' : c.kind === 'stage' ? '📻 ' : '#'}{c.name}</option>)}
+          </Dropdown>
+          <p className="mt-1 text-xs text-text-2">{t("Where people land when they join from Discover or from an invite link that doesn't name a channel. Members who can't see it land in the first text channel.")}</p>
+        </div>
+      </section>
       <section className="space-y-3" data-system-messages>
         <h2 className="text-xs font-bold uppercase tracking-wider text-text-2">{t('System messages')}</h2>
         <div>

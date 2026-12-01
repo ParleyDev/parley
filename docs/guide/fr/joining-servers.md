@@ -2,14 +2,14 @@
 title: Rejoindre et créer des serveurs
 section: Premiers pas
 summary: Rejoins un serveur avec une invitation, trouve des communautés dans Découvrir, ou crée ton propre serveur.
-source: 43bcf5f5166d
+source: 0b4867f1d2a3
 ---
 
 Un **serveur** est la maison d'une communauté : ses salons, ses membres et leurs rôles. Tu peux en rejoindre autant que tu veux.
 
 ## Rejoindre avec une invitation
 
-Quelqu'un t'envoie un lien d'invitation, comme `app.runparley.com/invite/parley`. Ouvre-le pour voir le nom du serveur, son icône et le nombre de personnes présentes, puis clique sur **Accepter l'invitation**.
+Quelqu'un t'envoie un lien d'invitation, comme `app.runparley.com/invite/parley`. Ouvre-le pour voir le nom du serveur, son icône et le nombre de personnes présentes, puis clique sur **Accepter l'invitation**. Si l'invitation concerne un salon précis, la page indique **Invité dans** ce salon, et c'est là que tu arrives.
 
 - **Pas encore de compte ?** La page d'invitation te fait d'abord t'inscrire, puis t'amène directement sur le serveur. Certains serveurs te laissent lire un aperçu avant de rejoindre.
 - **Invitation collée dans une discussion ?** Elle s'affiche sous forme de carte avec un bouton **Rejoindre**.

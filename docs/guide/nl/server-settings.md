@@ -2,7 +2,7 @@
 title: Een server inrichten
 section: Een server runnen
 summary: Naam, pictogram en banner, uitnodigingen, kanalen, emoji en stickers, welkom en introductie, sjablonen en meer.
-source: 1958fc7c367d
+source: 6aaccbb603f1
 ---
 
 Open het servermenu door op de naam van de server te klikken en kies dan **Serverinstellingen**. Je ziet alleen de pagina's die je mag wijzigen. De eigenaar ziet alles. Het opent in hetzelfde venster als Gebruikersinstellingen; typ in het zoekvak bovenaan de lijst om een pagina te vinden.
@@ -17,6 +17,7 @@ Op **Serverprofiel**:
 - **Servernaam**: tot 100 tekens. **Beschrijving**: tot 300.
 - **Serverbanner**: de afbeelding bovenaan de kanalenlijst. Hij wordt bijgesneden tot 16:9; 1920×1080 is ideaal. Geanimeerde GIF, APNG en WebP blijven geanimeerd.
 - **Systeemberichtenkanaal**: waar Parley nieuwe leden welkom heet. Desgewenst nodigt het leden uit om hallo te zwaaien.
+- **Standaardkanaal voor nieuwe leden**: waar mensen terechtkomen die lid worden via Ontdekken of via een uitnodiging zonder kanaal. Zonder standaardkanaal komen ze in het eerste tekstkanaal.
 - **Serverregels**: tot 4.000 tekens. Vink **Leden moeten de regels accepteren voordat ze chatten** aan om nieuwkomers eerst akkoord te laten gaan.
 - **Standaardmeldingsinstellingen** voor nieuwe leden, en of leden **berichten mogen inplannen**.
 
@@ -35,6 +36,8 @@ Klik op **Mensen uitnodigen** in het servermenu voor een link om te delen. Op **
 - **Verloopt na**: 30 minuten tot 30 dagen, of nooit.
 - **Maximaal aantal keer te gebruiken**: van 1 tot 100, of geen limiet.
 - **Tijdelijk lidmaatschap verlenen**: mensen vertrekken automatisch als ze uitloggen, tenzij ze een rol hebben gekregen.
+
+Om mensen voor een bepaald kanaal uit te nodigen, klik je er met rechts op en kies je **Mensen uitnodigen**. Wie accepteert, komt in dat kanaal; bij een spraakkanaal of podium op het scherm **Deelnemen aan spraak**. Bij **Uitnodigingslink bewerken** kies je het kanaal ook onder **Uitnodigen voor**. Uitnodigingen uit het servermenu brengen mensen naar het standaardkanaal van de server, en **Uitnodigingen** toont het kanaal van elke uitnodiging.
 
 Elke actieve uitnodiging staat in de lijst, met **Intrekken** om er een te annuleren. Openbare servers in Ontdekken kunnen ook een eigen **vanity**-link hebben.
 

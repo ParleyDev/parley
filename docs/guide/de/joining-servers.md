@@ -2,14 +2,14 @@
 title: Server beitreten und erstellen
 section: Erste Schritte
 summary: Tritt per Einladung bei, finde Communities unter Entdecken oder starte deinen eigenen Server.
-source: 43bcf5f5166d
+source: 0b4867f1d2a3
 ---
 
 Ein **Server** ist das Zuhause einer Community: ihre Kanäle, ihre Mitglieder und deren Rollen. Du kannst auf so vielen sein, wie du willst.
 
 ## Mit einer Einladung beitreten
 
-Jemand schickt dir einen Einladungslink, etwa `app.runparley.com/invite/parley`. Öffne ihn, um Namen, Icon und Mitgliederzahl des Servers zu sehen, und klicke dann auf **Einladung annehmen**.
+Jemand schickt dir einen Einladungslink, etwa `app.runparley.com/invite/parley`. Öffne ihn, um Namen, Icon und Mitgliederzahl des Servers zu sehen, und klicke dann auf **Einladung annehmen**. Gilt die Einladung für einen bestimmten Kanal, steht auf der Seite **Eingeladen in** mit diesem Kanal, und dort landest du.
 
 - **Noch kein Konto?** Die Einladungsseite registriert dich zuerst und bringt dich dann direkt hinein. Manche Server lassen dich vor dem Beitritt schon mal reinlesen.
 - **Einladung in einen Chat eingefügt?** Sie erscheint als Karte mit einer Schaltfläche **Beitreten**.

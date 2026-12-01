@@ -282,7 +282,7 @@ export default function ChannelSidebar({ guildId }: { guildId: string }) {
       'sep',
       ...notifEntries(c.id, 'Channel', notifSettings, { serverDefault: true }),
       'sep',
-      ...(canInvite ? [{ label: t('Invite People'), icon: <UserPlus size={16} />, accent: true, onClick: () => openModal({ kind: 'invite', guildId }) }] : []),
+      ...(canInvite ? [{ label: t('Invite People'), icon: <UserPlus size={16} />, accent: true, onClick: () => openModal({ kind: 'invite', guildId, channelId: c.id }) }] : []),
       { label: t('Copy Link'), icon: <Link2 size={16} />, onClick: () => copyText(t('Link'), `${location.origin}/channels/${guildId}/${c.id}`) },
       ...(canEdit ? ['sep' as const, { label: t('Edit Channel'), icon: <Settings size={16} />, onClick: () => openModal({ kind: 'channelSettings', channelId: c.id }) }] : []),
       ...(canEdit && list.length > 1 ? [{ label: t('Delete Channel'), icon: <Trash2 size={16} />, danger: true, onClick: () => openModal({ kind: 'confirm', title: t("Delete '{name}'", { name: c.name }), body: t('Are you sure you want to delete #{name}? This cannot be undone.', { name: c.name }), danger: true, confirmLabel: t('Delete Channel'), action: async () => { try { await api.delete(`/channels/${c.id}`) } catch (e) { pushToast((e as Error).message, 'error') } } }) }] : []),

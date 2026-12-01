@@ -2,14 +2,14 @@
 title: Sunuculara katılmak ve sunucu oluşturmak
 section: Başlarken
 summary: Bir davetle katıl, Keşfet'te topluluklar bul ya da kendi sunucunu başlat.
-source: 43bcf5f5166d
+source: 0b4867f1d2a3
 ---
 
 Bir **sunucu** bir topluluğun evidir: kanalları, üyeleri ve onların rolleri. İstediğin kadar sunucuda olabilirsin.
 
 ## Davetle katılmak
 
-Biri sana `app.runparley.com/invite/parley` gibi bir davet bağlantısı gönderir. Sunucunun adını, simgesini ve orada kaç kişi olduğunu görmek için aç, sonra **Daveti Kabul Et**'e tıkla.
+Biri sana `app.runparley.com/invite/parley` gibi bir davet bağlantısı gönderir. Sunucunun adını, simgesini ve orada kaç kişi olduğunu görmek için aç, sonra **Daveti Kabul Et**'e tıkla. Davet belirli bir kanal içinse sayfada **Davet edildiğin yer:** ile o kanal görünür ve oraya gelirsin.
 
 - **Henüz hesabın yok mu?** Davet sayfası önce seni kaydeder, sonra doğrudan içeri alır. Bazı sunucular katılmadan önce bir önizleme okumana izin verir.
 - **Davet bir sohbete mi yapıştırıldı?** **Katıl** düğmeli bir kart olarak görünür.

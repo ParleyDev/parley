@@ -4999,5 +4999,12 @@
 "Raised hands — {n}": "挙手 — {n}",
 "Your hand was lowered because you spoke.": "発言したので手を下ろしました。",
 "{name} (you)": "{name}（あなた）",
-"✋ {name} raised their hand": "✋ {name}さんが手を挙げました"
+"✋ {name} raised their hand": "✋ {name}さんが手を挙げました",
+"Default channel for new members": "新しいメンバーのデフォルトチャンネル",
+"Invite to": "招待先",
+"Invited to": "招待先：",
+"Opens": "開く",
+"The server's default channel": "サーバーのデフォルトチャンネル",
+"The server's default channel ({name})": "サーバーのデフォルトチャンネル（{name}）",
+"Where people land when they join from Discover or from an invite link that doesn't name a channel. Members who can't see it land in the first text channel.": "「見つける」から、またはチャンネルを指定しない招待リンクから参加した人が最初に表示される場所です。見られない人は最初のテキストチャンネルに移動します。"
 }
