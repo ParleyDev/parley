@@ -397,7 +397,8 @@ pub fn audience(ctx: &GuildCtx, channel: &Channel) -> Vec<Uuid> {
 pub async fn channel_audience(db: &PgPool, channel: &Channel) -> AppResult<Target> {
     let gid = channel.guild_id.ok_or(AppError::Forbidden)?;
     let ctx = GuildCtx::load(db, gid).await?;
-    Ok(Target::Users(crate::age::filter(db, channel.id, audience(&ctx, channel)).await?))
+    let channel = with_overwrites(db, channel).await?;
+    Ok(Target::Users(crate::age::filter(db, channel.id, audience(&ctx, &channel)).await?))
 }
 
 /// Everyone who has this channel in their list, whether or not they meet its age: for events about the channel
@@ -405,7 +406,18 @@ pub async fn channel_audience(db: &PgPool, channel: &Channel) -> AppResult<Targe
 pub async fn channel_listing_audience(db: &PgPool, channel: &Channel) -> AppResult<Target> {
     let gid = channel.guild_id.ok_or(AppError::Forbidden)?;
     let ctx = GuildCtx::load(db, gid).await?;
-    Ok(Target::Users(audience(&ctx, channel)))
+    let channel = with_overwrites(db, channel).await?;
+    Ok(Target::Users(audience(&ctx, &channel)))
+}
+
+/// The channel with its current overwrites (its own, or those it inherits from its category or forum). Who receives
+/// a channel's events is never worked out from what the caller happened to load: a channel read with a plain SELECT
+/// has none, and would look open to the whole server.
+async fn with_overwrites(db: &PgPool, channel: &Channel) -> AppResult<Channel> {
+    let mut one = [channel.clone()];
+    attach_overwrites(db, &mut one).await?;
+    let [c] = one;
+    Ok(c)
 }
 
 /// All channels of a guild with overwrites attached, ordered for display.
