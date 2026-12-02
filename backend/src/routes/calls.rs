@@ -52,6 +52,10 @@ async fn ring(State(state): State<AppState>, AuthUser(uid): AuthUser, Path(id): 
     let members = dm_members(&state, id).await?;
     let targets: Vec<Uuid> = req.user_ids.into_iter().filter(|t| *t != uid && members.contains(t) && state.hub.voice_state(*t).map(|v| v.channel_id != id).unwrap_or(true)).collect();
     if targets.is_empty() { return Err(AppError::BadRequest("Nobody to ring".into())) }
+    // Nobody who muted this conversation, or blocks or ignores the caller, is rung (the caller isn't told).
+    let mut quiet = Vec::new();
+    for t in &targets { if crate::push::silenced(&state.db, *t, &[id]).await.contains(&id) || crate::push::shuns(&state.db, *t, uid).await { quiet.push(*t) } }
+    let targets: Vec<Uuid> = targets.into_iter().filter(|t| !quiet.contains(t)).collect();
     state.hub.emit_users(targets.clone(), "CALL_RING", json!({ "channel_id": id, "user_id": uid }));
     let online = crate::ws::bus::online_users(&state.db).await;
     let offline: Vec<Uuid> = targets.into_iter().filter(|t| !online.contains(t)).collect();

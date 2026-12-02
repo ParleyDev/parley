@@ -30,6 +30,8 @@ const sa = JSON.stringify({ type: 'service_account', project_id: 'test', client_
 const admin = await adminToken()
 const a = await reg('alice'); const b = await reg('bob')
 await openDms(a, b)
+// Friends, so their DM is a conversation and not a message request (those wait quietly: alertrules).
+await call(a.token, 'POST', '/users/@me/relationships', { user_id: b.user.id }); await call(b.token, 'PUT', `/users/@me/relationships/${a.user.id}`)
 let settings = await call(admin.token, 'GET', '/admin/settings')
 const put = async (patch) => { const r = await callS(admin.token, 'PUT', '/admin/settings', { ...settings, ...patch }); if (r.status === 200) settings = r.body; return r }
 
@@ -109,7 +111,8 @@ await callS(b.token, 'PUT', `/channels/${dm.id}/read`, { message_id: lastMsg.id 
 await callS(b.token, 'PUT', `/channels/${dm.id}/read`, { message_id: lastMsg.id })
 for (let i = 0; i < 50 && apnsSent.length === beforeRead; i++) await new Promise((r) => setTimeout(r, 150)); await new Promise((r) => setTimeout(r, 600))
 const cleared = apnsSent.slice(beforeRead)
-const stillUnread = (await call(b.token, 'GET', '/users/@me/unreads')).channels.reduce((n, c) => n + c.mentions, 0)
+// Bob set the server to Nothing above: its mentions don't count towards the icon (alertrules).
+const stillUnread = (await call(b.token, 'GET', '/users/@me/unreads')).channels.filter((c) => c.server_id !== g.id).reduce((n, c) => n + c.mentions, 0)
 ok('reading updates the icon number with one quiet, badge-only push (what is still unread elsewhere)', cleared.length === 1 && cleared[0].body.aps.badge === stillUnread && cleared[0].body.aps.badge < apnsSent[2].body.aps.badge && !cleared[0].body.aps.alert && !cleared[0].body.aps.sound && cleared[0].priority === '5', JSON.stringify(cleared.map((m) => [m.body, m.priority])))
 await callS(b.token, 'PUT', '/users/@me/push-tokens', { platform: 'ios', token: iosGone })
 r = await callS(b.token, 'POST', '/users/@me/push-tokens/test', {})

@@ -2,7 +2,7 @@
 title: Notificações e caixa de entrada
 section: Conversando
 summary: Controle o que avisa você e acompanhe as mensagens não lidas, menções, favoritos e lembretes.
-source: dc21d360df89
+source: 76a1a432fe28
 ---
 
 ## Mensagens não lidas
@@ -26,12 +26,14 @@ Em um canal com mensagens novas, clique na barra para ir à primeira, ou em **Ma
 
 Clique com o botão direito em um servidor, categoria, canal ou DM (ou use o menu do servidor) para ver duas opções:
 
-- **Silenciar**: por 15 minutos, 1 hora, 8 horas, 24 horas ou **Até eu reativar**. Lugares silenciados param de mostrar marcas de não lido, mas uma menção direta a você ainda chega.
+- **Silenciar**: por 15 minutos, 1 hora, 8 horas, 24 horas ou **Até eu reativar**. Um lugar silenciado nunca te avisa: nada de som, janela, notificação no celular, chamada tocando ou número no ícone do app. Ele também para de mostrar marcas de não lido, mas uma menção a você continua aparecendo como um número vermelho dentro do Parley para você encontrar.
 - **Configurações de notificação**:
   - **Todas as mensagens**
   - **Só @menções**
   - **Nada**
   - **Usar padrão do servidor** (só para canais)
+
+Silenciar vale para tudo o que está dentro: uma categoria silenciada silencia seus canais e os tópicos e posts de fórum deles. Uma configuração de notificação também vale para tudo o que está dentro, exceto o que tiver a sua própria.
 
 Para um servidor inteiro, abra o menu do servidor e escolha **Configurações de notificação**. Além do que está acima, você pode:
 
@@ -67,4 +69,6 @@ Em **Configurações de usuário → Notificações**:
 - **Notificações por e-mail** enviam no máximo um e-mail por hora, e só enquanto você está offline.
 - **Sons:** escolha quais sons tocam e em que volume.
 
-Os lembretes de eventos chegam 10 minutos antes dos eventos que você marcou como **Interessado**.
+Você nunca é notificado sobre mensagens em canais que não pode ver, de pessoas que bloqueou ou ignorou, ou em solicitações de mensagem que não aceitou.
+
+Os lembretes de eventos chegam 10 minutos antes dos eventos que você marcou como **Interessado**, a menos que você tenha silenciado esse servidor ou desligado os avisos de eventos dele.

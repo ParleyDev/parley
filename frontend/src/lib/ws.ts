@@ -4,8 +4,8 @@ import { folderChanged } from './assetCatalog'
 import { loadCustomBadges, setCustomBadges, type CustomBadge } from './customBadges'
 import { desktop, desktopBridge, isOverlay } from './desktop'
 import { pushCaption } from './captions'
-import { mentionsMe, useStore, type ReadyPayload } from '../store'
-import { effective, shouldNotify, type NotifSetting } from './notify'
+import { mentionsMe, silencedFor, shunned, useStore, type ReadyPayload } from '../store'
+import { effective, mutedTarget, shouldNotify, type NotifSetting } from './notify'
 import type { VoiceInvite } from '../store'
 import { applyActivityUpdate, dispatchSessionEvent, type CallActivity } from './activities'
 import type { Activity, Ban, Channel, CommunitySlim, DmChannel, Emoji, Guild, Member, Message, Poll, PrivateUser, Relationship, Role, Sound, Sticker, ThreadInfo, TypingIndicator, User, VoiceState } from './types'
@@ -267,7 +267,7 @@ function handle(ev: Ev) {
         const gid = ch?.guild_id ?? ''
         const com = ch ? communityOfChannel(ch, s.channels, s.communities[gid] ?? NO_COMMUNITIES) : null
         const quiet = communitySuppresses(!!com && !(s.communityFollows[gid] ?? NO_FOLLOWS).includes(com.id), mentioned, ev.d.message.referenced?.author.id === me)
-        if (!quiet && !streamerHides('notifications') && shouldNotify(effective(s.notifSettings, ch, s.guilds), mentioned, ev.d.message, !!ch && ch.guild_id === null)) {
+        if (!quiet && !streamerHides('notifications') && shouldNotify(effective(s.notifSettings, ch, s.guilds, s.channels), mentioned, ev.d.message, !!ch && ch.guild_id === null)) {
           if (hidden) notifyMessage(ev.d.message, ev.d.guild_id)
           // A sound unless you are looking right at that channel in a focused window.
           if (hidden || !document.hasFocus() || s.activeChannelId !== ev.d.message.channel_id) playSfx(mentioned ? 'mention' : 'message')
@@ -386,7 +386,8 @@ function handle(ev: Ev) {
     case 'SOUNDBOARD_UPDATE': s.setSounds(ev.d.guild_id, ev.d.sounds); break
     case 'EVENT_UPDATE': if (s.events[ev.d.guild_id]) void s.loadEvents(ev.d.guild_id); void s.loadLiveEvents(); break
     case 'EVENT_START': {
-      // An event you're interested in has started (a moderator pressed Start).
+      // An event you're interested in has started (a moderator pressed Start). Not if you muted the server or its events.
+      if (s.notifSettings[ev.d.guild_id]?.mute_events || mutedTarget(s.notifSettings, ev.d.guild_id)) { void s.loadEvents(ev.d.guild_id); break }
       const where = ev.d.channel_id ? `#${s.channels[ev.d.channel_id]?.name ?? t('voice')}` : ev.d.location
       s.pushToast(where ? t('{name} is happening now in {where}', { name: ev.d.name, where }) : t('{name} is happening now', { name: ev.d.name }))
       try { localStorage.setItem(`parley.reminded.${ev.d.id}`, '1') } catch { /* ignore */ }
@@ -428,7 +429,8 @@ function handle(ev: Ev) {
     case 'MEMBER_WARNING': if (!s.modal) s.openModal({ kind: 'warning', guildName: ev.d.guild_name, reason: ev.d.reason }); else s.pushToast(t('Warning from {guild}: {reason}', { guild: ev.d.guild_name, reason: ev.d.reason }), 'error'); break
     case 'VOICE_REACTION': if (s.myVoiceChannelId === ev.d.channel_id) emitCallReaction(ev.d.user_id, ev.d.emoji); break
     case 'CALL_CAPTION': if (s.myVoiceChannelId === ev.d.channel_id) pushCaption(ev.d.user_id, ev.d.text); break
-    case 'VOICE_INVITE': if (!s.user?.ignored_users?.includes(ev.d.from.id)) { s.setVoiceInvite(ev.d); playSfx('invite_speak') } break
+    // Not from someone you block or ignore, nor into a channel you muted (the server checks this too).
+    case 'VOICE_INVITE': if (!shunned(s, ev.d.from.id) && !silencedFor(s, ev.d.channel_id)) { s.setVoiceInvite(ev.d); playSfx('invite_speak') } break
     case 'VOICE_DISCONNECT': if (s.myVoiceChannelId) { s.pushToast(t('A moderator disconnected you from voice')); voice.leave(true) } break
   }
 }

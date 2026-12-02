@@ -2,7 +2,7 @@
 title: Notifiche e posta in arrivo
 section: Conversare
 summary: Decidi cosa ti avvisa e recupera non letti, menzioni, segnalibri e promemoria.
-source: dc21d360df89
+source: 76a1a432fe28
 ---
 
 ## Messaggi non letti
@@ -26,12 +26,14 @@ In un canale con nuovi messaggi, fai clic sulla barra per andare al primo, oppur
 
 Fai clic destro su un server, una categoria, un canale o un DM (o usa il menu del server) per due opzioni:
 
-- **Silenzia**: per 15 minuti, 1 ora, 8 ore, 24 ore o **Finché non lo riattivo**. I posti silenziati non mostrano più i segni di non letto, ma una menzione diretta a te arriva comunque.
+- **Silenzia**: per 15 minuti, 1 ora, 8 ore, 24 ore o **Finché non lo riattivo**. Un posto silenziato non ti avvisa mai: niente suoni, finestre, notifiche sul telefono, chiamate che squillano o numeri sull'icona dell'app. Non mostra più nemmeno i segni di non letto, ma una menzione a te compare comunque come numero rosso dentro Parley, così puoi trovarla.
 - **Impostazioni notifiche**:
   - **Tutti i messaggi**
   - **Solo @menzioni**
   - **Niente**
   - **Usa impostazione del server** (solo per i canali)
+
+Silenziare vale per tutto ciò che c'è dentro: una categoria silenziata zittisce i suoi canali e i loro thread e post del forum. Anche un'impostazione di notifica vale per tutto ciò che c'è dentro, tranne ciò che ne ha una propria.
 
 Per un intero server, apri il menu del server e scegli **Impostazioni notifiche**. Oltre a quanto sopra, puoi:
 
@@ -67,4 +69,6 @@ In **Impostazioni utente → Notifiche**:
 - **Notifiche via email** invia al massimo un'email all'ora, e solo mentre sei offline.
 - **Suoni:** scegli quali suoni riprodurre e a che volume.
 
-I promemoria degli eventi arrivano 10 minuti prima degli eventi che hai segnato con **Interessato**.
+Non ricevi mai notifiche per messaggi in canali che non puoi vedere, da persone che hai bloccato o ignorato, o in richieste di messaggio che non hai accettato.
+
+I promemoria degli eventi arrivano 10 minuti prima degli eventi che hai segnato con **Interessato**, a meno che tu non abbia silenziato quel server o disattivato i suoi avvisi degli eventi.

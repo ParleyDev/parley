@@ -2,7 +2,7 @@
 title: Meldingen en je inbox
 section: Praten
 summary: Bepaal wat je een seintje geeft, en haal ongelezen berichten, vermeldingen, bladwijzers en herinneringen in.
-source: dc21d360df89
+source: 76a1a432fe28
 ---
 
 ## Ongelezen berichten
@@ -26,12 +26,14 @@ Klik in een kanaal met nieuwe berichten op de balk om naar het eerste te gaan, o
 
 Klik met rechts op een server, categorie, kanaal of DM (of gebruik het servermenu) voor twee keuzes:
 
-- **Dempen**: voor 15 minuten, 1 uur, 8 uur, 24 uur of **Totdat ik het weer inschakel**. Gedempte plekken tonen geen ongelezen-markeringen meer, maar een directe vermelding van jou komt nog steeds door.
+- **Dempen**: voor 15 minuten, 1 uur, 8 uur, 24 uur of **Totdat ik het weer inschakel**. Een gedempte plek waarschuwt je nooit: geen geluid, pop-up, melding op je telefoon, rinkelend gesprek of getal op het app-pictogram. Hij toont ook geen ongelezen-markeringen meer, maar een vermelding van jou verschijnt in Parley nog steeds als rood getal, zodat je hem kunt vinden.
 - **Meldingsinstellingen**:
   - **Alle berichten**
   - **Alleen @vermeldingen**
   - **Niets**
   - **Serverstandaard gebruiken** (alleen kanalen)
+
+Dempen geldt voor alles daarbinnen: een gedempte categorie maakt haar kanalen en hun threads en forumberichten stil. Een meldingsinstelling geldt ook voor alles daarbinnen, behalve voor wat een eigen instelling heeft.
 
 Voor een hele server open je het servermenu en kies je **Meldingsinstellingen**. Naast het bovenstaande kun je:
 
@@ -67,4 +69,6 @@ In **Gebruikersinstellingen → Meldingen**:
 - **E-mailmeldingen** sturen hooguit één e-mail per uur, en alleen als je offline bent.
 - **Geluiden:** kies welke geluiden er spelen, en hoe hard.
 
-Herinneringen voor evenementen komen 10 minuten voor evenementen die je als **Geïnteresseerd** hebt gemarkeerd.
+Je krijgt nooit meldingen van berichten in kanalen die je niet kunt zien, van mensen die je hebt geblokkeerd of genegeerd, of in berichtverzoeken die je niet hebt geaccepteerd.
+
+Herinneringen voor evenementen komen 10 minuten voor evenementen die je als **Geïnteresseerd** hebt gemarkeerd, tenzij je die server hebt gedempt of de meldingen voor zijn evenementen hebt uitgezet.

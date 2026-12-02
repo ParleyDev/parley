@@ -2,7 +2,7 @@
 title: Notifications et boîte de réception
 section: Discuter
 summary: Choisis ce qui te notifie, rattrape tes non-lus, tes mentions, tes favoris et tes rappels.
-source: dc21d360df89
+source: 76a1a432fe28
 ---
 
 ## Messages non lus
@@ -26,12 +26,14 @@ Dans un salon avec de nouveaux messages, cliquez sur la barre pour aller au prem
 
 Fais un clic droit sur un serveur, une catégorie, un salon ou un MP (ou utilise le menu du serveur) pour deux options :
 
-- **Couper le micro** : pendant 15 minutes, 1 heure, 8 heures, 24 heures ou **Jusqu'à ce que je le réactive**. Les endroits en sourdine n'affichent plus de marques de non-lu, mais une mention directe de toi passe toujours.
+- **Couper le micro** : pendant 15 minutes, 1 heure, 8 heures, 24 heures ou **Jusqu'à ce que je le réactive**. Un endroit en sourdine ne t'alerte jamais : ni son, ni fenêtre, ni notification sur le téléphone, ni appel qui sonne, ni nombre sur l'icône de l'app. Il n'affiche plus de marques de non-lu non plus, mais une mention de toi apparaît toujours en chiffre rouge dans Parley pour que tu la retrouves.
 - **Paramètres de notification** :
   - **Tous les messages**
   - **Seulement les @mentions**
   - **Rien**
   - **Utiliser le paramètre par défaut du serveur** (salons uniquement)
+
+Une mise en sourdine couvre tout ce qui se trouve à l'intérieur : une catégorie en sourdine rend muets ses salons ainsi que leurs fils et publications de forum. Un réglage de notifications couvre aussi tout ce qui se trouve à l'intérieur, sauf ce qui a son propre réglage.
 
 Pour tout un serveur, ouvre le menu du serveur et choisis **Paramètres de notification**. En plus de ce qui précède, tu peux :
 
@@ -67,4 +69,6 @@ Dans **Paramètres utilisateur → Notifications** :
 - **Notifications par e-mail** envoie au maximum un e-mail par heure, et seulement quand tu es hors ligne.
 - **Sons :** choisis quels sons sont joués, et à quel volume.
 
-Les rappels d'événements arrivent 10 minutes avant les événements que tu as marqués **Intéressé**.
+Tu n'es jamais notifié des messages dans les salons que tu ne peux pas voir, des personnes que tu as bloquées ou ignorées, ni des demandes de message que tu n'as pas acceptées.
+
+Les rappels d'événements arrivent 10 minutes avant les événements que tu as marqués **Intéressé**, sauf si tu as mis ce serveur en sourdine ou désactivé ses alertes d'événements.

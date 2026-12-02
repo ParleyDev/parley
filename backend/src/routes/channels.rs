@@ -975,6 +975,8 @@ async fn voice_invite(State(state): State<AppState>, AuthUser(uid): AuthUser, Pa
         return Err(AppError::TooMany("You just invited them. Give them a moment.".into()));
     }
     state.hub.voice_invites.insert(key, now);
+    // Muted (the channel, its category or the server), or ignoring the inviter: no alert. The inviter isn't told.
+    if crate::push::silenced(&state.db, req.user_id, &[id]).await.contains(&id) || crate::push::shuns(&state.db, req.user_id, uid).await { return Ok(StatusCode::NO_CONTENT) }
     let from: crate::models::User = sqlx::query_as::<_, crate::models::User>(&format!("SELECT {} FROM users WHERE id = $1", crate::routes::users::USER_COLS)).bind(uid).fetch_one(&state.db).await?;
     state.hub.emit_users(vec![req.user_id], "VOICE_INVITE", json!({ "channel_id": id, "guild_id": c.guild_id, "channel_name": c.name, "from": from }));
     if !crate::ws::bus::online_users(&state.db).await.contains(&req.user_id) {

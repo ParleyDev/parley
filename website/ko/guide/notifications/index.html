@@ -143,7 +143,8 @@ footer .langs .list { top:auto; bottom:calc(100% + 8px); }
 <p>새 메시지가 있는 채널에서 바를 클릭하면 첫 번째 새 메시지로 이동합니다. <strong>읽음으로 표시하기</strong>을(를) 클릭하면 최신 메시지로 이동하고 <strong>새로운</strong> 선이 사라집니다. <kbd>Shift</kbd>+<kbd>Page Up</kbd>은 가장 오래된 읽지 않은 메시지로 이동합니다.</p>
 <h2 id="choosing-what-notifies-you"><a class="anchor" href="#choosing-what-notifies-you" aria-hidden="true">#</a>알림 받을 것 고르기</h2>
 <p>서버, 카테고리, 채널, DM을 마우스 오른쪽 버튼으로 클릭하면(또는 서버 메뉴에서) 두 가지를 고를 수 있어요.</p>
-<ul><li><strong>알림 끄기</strong>: 15분, 1시간, 8시간, 24시간 또는 <strong>다시 켤 때까지</strong>. 알림을 끈 곳에는 읽지 않음 표시가 나오지 않지만, 나를 직접 멘션하면 그래도 알려 줘요.</li><li><strong>알림 설정</strong>:<ul><li><strong>모든 메시지</strong></li><li><strong>@멘션만</strong></li><li><strong>없음</strong></li><li><strong>서버 기본값 사용</strong>(채널에만 있음)</li></ul></li></ul>
+<ul><li><strong>알림 끄기</strong>: 15분, 1시간, 8시간, 24시간 또는 <strong>다시 켤 때까지</strong>. 알림을 끈 곳은 절대 알려 주지 않아요. 소리, 팝업, 휴대폰 알림, 울리는 통화, 앱 아이콘의 숫자 모두 없어요. 읽지 않음 표시도 나오지 않지만, 나를 멘션한 메시지는 Parley 안에서 빨간 숫자로 계속 보여서 찾을 수 있어요.</li><li><strong>알림 설정</strong>:<ul><li><strong>모든 메시지</strong></li><li><strong>@멘션만</strong></li><li><strong>없음</strong></li><li><strong>서버 기본값 사용</strong>(채널에만 있음)</li></ul></li></ul>
+<p>알림 끄기는 그 안의 모든 곳에 적용돼요. 알림을 끈 카테고리는 그 안의 채널과 채널의 스레드, 포럼 게시물까지 조용해져요. 알림 설정도 그 안의 모든 곳에 적용되지만, 안에서 따로 설정한 곳은 예외예요.</p>
 <p>서버 전체에 대해서는 서버 메뉴를 열고 <strong>알림 설정</strong>을 고르세요. 위의 설정 외에도 이런 것을 할 수 있어요.</p>
 <ul><li><code>@everyone</code>, <code>@here</code>, 역할 멘션 무시하기</li><li>하이라이트와 새 이벤트 알림 끄기</li><li>그 서버의 푸시 알림을 휴대폰으로 받을지 정하기</li><li>특정 채널에 다른 규칙 정하기</li></ul>
 <aside class="callout tip"><b>팁</b> 바쁜 서버라면 서버를 <strong>@멘션만</strong>으로 두고, 정말 관심 있는 채널 한두 개만 <strong>모든 메시지</strong>로 바꾸세요.</aside>
@@ -153,7 +154,8 @@ footer .langs .list { top:auto; bottom:calc(100% + 8px); }
 <h2 id="desktop-phone-and-email-notifications"><a class="anchor" href="#desktop-phone-and-email-notifications" aria-hidden="true">#</a>데스크톱, 휴대폰, 이메일 알림</h2>
 <p><strong>사용자 설정 → 알림</strong>에서:</p>
 <ul><li><strong>데스크톱 알림 켜기</strong>를 켜면 새 메시지가 오면 알림이 떠요.</li><li><strong>이 브라우저에서 푸시 알림</strong>을 켜면 Parley 탭을 닫아도 알림이 계속 와요. 알림에서 바로 답장하거나 읽음으로 표시할 수 있어요.</li><li><strong>읽지 않은 메시지 배지 켜기</strong>는 탭이나 앱 아이콘에 개수를 표시해요. Windows에서는 작업 표시줄 단추에, macOS에서는 Dock에, iPhone에서는 앱 아이콘에 표시되고, 앱을 닫아 두어도 최신 상태로 유지돼요.</li><li><strong>누군가 내 메시지에 답장하면 알림 받기</strong>는 답장을 멘션처럼 다뤄요.</li><li><strong>휴대폰:</strong> Parley 앱을 설치하면 컴퓨터에서 활동하는 동안에는 휴대폰이 조용해요. <strong>내 휴대폰으로 테스트 알림 보내기</strong>로 잘 작동하는지 확인하세요.</li><li><strong>이메일 알림</strong>은 한 시간에 최대 한 통만, 오프라인일 때만 보내요.</li><li><strong>사운드:</strong> 어떤 소리를 얼마나 크게 낼지 고르세요.</li></ul>
-<p>이벤트 알림은 <strong>관심 있음</strong>으로 표시한 이벤트 시작 10분 전에 와요.</p>
+<p>볼 수 없는 채널의 메시지, 차단하거나 무시한 사람의 메시지, 수락하지 않은 메시지 요청은 절대 알려 주지 않아요.</p>
+<p>이벤트 알림은 <strong>관심 있음</strong>으로 표시한 이벤트 시작 10분 전에 와요. 단, 그 서버의 알림을 껐거나 이벤트 알림을 꺼 두었다면 오지 않아요.</p>
 <nav class="pager" aria-label="다른 주제"><a href="/ko/guide/voice-and-video/"><small>이전</small>음성 및 영상</a><a class="next" href="/ko/guide/profile/"><small>다음</small>내 프로필</a></nav></article>
 <nav class="toc" aria-label="이 페이지의 내용"><b>이 페이지의 내용</b><a href="#unread-messages">읽지 않은 메시지</a><a href="#choosing-what-notifies-you">알림 받을 것 고르기</a><a href="#your-inbox">받은 편지함</a><a href="#desktop-phone-and-email-notifications">데스크톱, 휴대폰, 이메일 알림</a></nav>
 </div>

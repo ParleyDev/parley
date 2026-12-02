@@ -155,10 +155,55 @@ pub async fn badge_count(db: &sqlx::PgPool, user: Uuid) -> i64 {
     let accepted: Vec<Uuid> = dms.iter().filter(|d| d.request_state == "accepted").map(|d| d.channel.id).collect();
     let requests = dms.iter().filter(|d| d.request_state == "pending").count() as i64;
     channels.extend(accepted.iter().copied());
+    // Muted channels, servers and DMs (and those set to Nothing) don't count towards the icon's number.
+    let quiet = silenced(db, user, &channels).await;
+    channels.retain(|c| !quiet.contains(c));
+    let accepted: Vec<Uuid> = accepted.into_iter().filter(|c| !quiet.contains(c)).collect();
     let mentions: i64 = crate::ws::handler::mention_counts(db, user, &channels, &accepted).await.into_iter().map(|(_, n)| n).sum();
     let friends: (i64,) = sqlx::query_as("SELECT COUNT(*) FROM relationships r JOIN users u ON u.id = r.target_id WHERE r.user_id = $1 AND r.kind = 'incoming' AND u.account_state = 'active'")
         .bind(user).fetch_one(db).await.unwrap_or((0,));
     mentions + friends.0 + requests
+}
+
+/// Which of `channels` (server channels, threads or DMs) `user` has silenced: muted (for now or for good) on the
+/// channel itself, any channel above it (a thread's channel, its category) or its server, or set to Nothing, the
+/// nearest setting deciding as the app does (lib/notify.ts `effective`). Nothing silenced there may alert them: no
+/// push, email, ring or app-icon number.
+pub async fn silenced(db: &sqlx::PgPool, user: Uuid, channels: &[Uuid]) -> std::collections::HashSet<Uuid> {
+    if channels.is_empty() { return Default::default(); }
+    // Each channel's settings up its parent chain (depth 0 = the channel), then its server's (depth 100).
+    let rows: Vec<(Uuid, i32, String, bool)> = sqlx::query_as(
+        "WITH RECURSIVE chain(start, id, parent, depth) AS (
+             SELECT c.id, c.id, c.parent_id, 0 FROM channels c WHERE c.id = ANY($2)
+             UNION ALL
+             SELECT ch.start, p.id, p.parent_id, ch.depth + 1 FROM chain ch JOIN channels p ON p.id = ch.parent WHERE ch.depth < 8
+         )
+         SELECT ch.start, ch.depth, n.level, COALESCE(n.muted_until > now(), false) FROM chain ch
+           JOIN notification_settings n ON n.user_id = $1 AND n.target_id = ch.id
+         UNION ALL
+         SELECT c.id, 100, n.level, COALESCE(n.muted_until > now(), false) FROM channels c
+           JOIN notification_settings n ON n.user_id = $1 AND n.target_id = c.guild_id
+          WHERE c.id = ANY($2)",
+    ).bind(user).bind(channels).fetch_all(db).await.unwrap_or_default();
+    let defaults: HashMap<Uuid, String> = sqlx::query_as("SELECT c.id, g.default_notifications FROM channels c JOIN guilds g ON g.id = c.guild_id WHERE c.id = ANY($1)")
+        .bind(channels).fetch_all(db).await.unwrap_or_default().into_iter().collect();
+    let mut by: HashMap<Uuid, Vec<(i32, String, bool)>> = HashMap::new();
+    for (start, depth, level, muted) in rows { by.entry(start).or_default().push((depth, level, muted)); }
+    channels.iter().copied().filter(|c| {
+        let mut list = by.remove(c).unwrap_or_default();
+        list.sort_by_key(|r| r.0);
+        if list.iter().any(|r| r.2) { return true; }
+        let level = list.iter().find(|r| r.1 != "default").map(|r| r.1.clone()).or_else(|| defaults.get(c).cloned()).unwrap_or_else(|| "all".into());
+        level == "nothing"
+    }).collect()
+}
+
+/// Whether `user` blocked or ignores `author`: nothing from them alerts.
+pub async fn shuns(db: &sqlx::PgPool, user: Uuid, author: Uuid) -> bool {
+    sqlx::query_as::<_, (bool,)>(
+        "SELECT EXISTS (SELECT 1 FROM relationships WHERE user_id = $1 AND target_id = $2 AND kind = 'blocked')
+             OR EXISTS (SELECT 1 FROM users WHERE id = $1 AND $2 = ANY(ignored_users))",
+    ).bind(user).bind(author).fetch_one(db).await.map(|r| r.0).unwrap_or(false)
 }
 
 /// The icon number last sent to each user's iPhones, so reading only pushes when it changed.
@@ -305,7 +350,8 @@ pub fn after_message(state: AppState, msg: crate::models::Message, channel: crat
         if !push_on && !mail_on { return; }
         let online = crate::ws::bus::online_users(&state.db).await;
         let candidates: Vec<Uuid> = if channel.guild_id.is_none() {
-            sqlx::query_as::<_, (Uuid,)>("SELECT user_id FROM channel_members WHERE channel_id = $1 AND user_id <> $2").bind(channel.id).bind(msg.author.id).fetch_all(&state.db).await.unwrap_or_default().into_iter().map(|r| r.0).collect()
+            // Message requests (and ones filed as spam) wait quietly until accepted, as in the app.
+            sqlx::query_as::<_, (Uuid,)>("SELECT user_id FROM channel_members WHERE channel_id = $1 AND user_id <> $2 AND request_state = 'accepted'").bind(channel.id).bind(msg.author.id).fetch_all(&state.db).await.unwrap_or_default().into_iter().map(|r| r.0).collect()
         } else {
             // Only people who can read the channel. A mention of someone who cannot view it, or who does not meet
             // its minimum age, must not hand them the message in a notification.
@@ -319,17 +365,20 @@ pub fn after_message(state: AppState, msg: crate::models::Message, channel: crat
         };
         let mut targets: Vec<Uuid> = Vec::new();   // push: offline, or online but idle past their timeout
         let mut mail_to: Vec<Uuid> = Vec::new();   // email: offline, opted in, not mailed in the last hour
+        // The channel and everything above it (a thread's channel, its category) and the server, for "mobile push off".
+        let above: Vec<Uuid> = sqlx::query_as::<_, (Uuid,)>(
+            "WITH RECURSIVE up(id, parent, guild, depth) AS (SELECT id, parent_id, guild_id, 0 FROM channels WHERE id = $1
+               UNION ALL SELECT p.id, p.parent_id, p.guild_id, up.depth + 1 FROM up JOIN channels p ON p.id = up.parent WHERE up.depth < 8)
+             SELECT id FROM up UNION SELECT guild FROM up WHERE guild IS NOT NULL",
+        ).bind(channel.id).fetch_all(&state.db).await.unwrap_or_default().into_iter().map(|r| r.0).collect();
         for u in candidates {
-            let muted: Option<(bool,)> = sqlx::query_as(
-                "SELECT true FROM notification_settings WHERE user_id = $1 AND target_id = ANY($2) AND (level = 'nothing' OR (muted_until IS NOT NULL AND muted_until > now())) LIMIT 1",
-            ).bind(u).bind(&[Some(channel.id), channel.parent_id, channel.guild_id].into_iter().flatten().collect::<Vec<Uuid>>()).fetch_optional(&state.db).await.unwrap_or(None);
-            if muted.is_some() { continue; }
-            // Ignoring the author: no push or email.
-            let ignored: Option<(bool,)> = sqlx::query_as("SELECT true FROM users WHERE id = $1 AND $2 = ANY(ignored_users)").bind(u).bind(msg.author.id).fetch_optional(&state.db).await.unwrap_or(None);
-            if ignored.is_some() { continue; }
+            // Muted here or anywhere above (a thread's channel, its category, the server), or set to Nothing.
+            if silenced(&state.db, u, &[channel.id]).await.contains(&channel.id) { continue; }
+            // Blocking or ignoring the author: no push or email.
+            if shuns(&state.db, u, msg.author.id).await { continue; }
             // Mobile push turned off for this server or channel: email may still go, push doesn't.
             let no_push: Option<(bool,)> = sqlx::query_as("SELECT true FROM notification_settings WHERE user_id = $1 AND target_id = ANY($2) AND NOT mobile_push LIMIT 1")
-                .bind(u).bind(&[Some(channel.id), channel.parent_id, channel.guild_id].into_iter().flatten().collect::<Vec<Uuid>>()).fetch_optional(&state.db).await.unwrap_or(None);
+                .bind(u).bind(&above).fetch_optional(&state.db).await.unwrap_or(None);
             if online.contains(&u) {
                 if no_push.is_some() { continue; }
                 // Online somewhere: push only once they have been idle longer than their inactive timeout.

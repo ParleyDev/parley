@@ -1082,12 +1082,24 @@ export function isUnread(s: Pick<State, 'readStates' | 'lastMessageId'>, channel
  *  decides what notifies you, not what is marked unread (as in Discord, and as the guide says). */
 export function showsUnread(s: Pick<State, 'readStates' | 'lastMessageId' | 'channels' | 'dms' | 'notifSettings'> & Partial<Pick<State, 'guilds'>>, channelId: string): boolean {
   if (!isUnread(s, channelId)) return false
-  return !effective(s.notifSettings, s.channels[channelId] ?? s.dms[channelId], s.guilds).muted
+  return !effective(s.notifSettings, s.channels[channelId] ?? s.dms[channelId], s.guilds, s.channels).muted
+}
+
+/** Muted (here, anywhere above it, or the server) or set to Nothing: nothing from it may alert you (sound,
+ *  notification, ring, the app icon's number). Mirrors the server's `push::silenced`. */
+export function silencedFor(s: Pick<State, 'channels' | 'dms' | 'notifSettings'> & Partial<Pick<State, 'guilds'>>, channelId: string): boolean {
+  const e = effective(s.notifSettings, s.channels[channelId] ?? s.dms[channelId], s.guilds, s.channels)
+  return e.muted || e.level === 'nothing'
+}
+
+/** Blocked or ignored: nothing from them alerts you. */
+export function shunned(s: Pick<State, 'relationships' | 'user'>, userId: string): boolean {
+  return s.relationships[userId]?.kind === 'blocked' || !!s.user?.ignored_users?.includes(userId)
 }
 
 /** Mention badges show unless the place is set to "nothing" (muted places still badge mentions, like Discord). */
 export function showsMentions(s: Pick<State, 'channels' | 'dms' | 'notifSettings'>, channelId: string): boolean {
-  return effective(s.notifSettings, s.channels[channelId] ?? s.dms[channelId]).level !== 'nothing'
+  return effective(s.notifSettings, s.channels[channelId] ?? s.dms[channelId], undefined, s.channels).level !== 'nothing'
 }
 
 export function guildUnread(s: Pick<State, 'readStates' | 'lastMessageId' | 'channels' | 'dms' | 'notifSettings'> & Partial<Pick<State, 'guilds' | 'hiddenChannels' | 'communities' | 'communityFollows'>>, guildId: string): boolean {
@@ -1171,7 +1183,7 @@ const ALL_PERMS = -1 >>> 0
 export function mentionsMe(s: Pick<State, 'user' | 'members' | 'notifSettings' | 'channels' | 'dms'>, m: Message): boolean {
   const me = s.user?.id
   if (!me) return false
-  const eff = effective(s.notifSettings, s.channels[m.channel_id] ?? s.dms[m.channel_id])
+  const eff = effective(s.notifSettings, s.channels[m.channel_id] ?? s.dms[m.channel_id], undefined, s.channels)
   if (m.mention_everyone && !eff.suppressEveryone) return true
   if (m.mentions?.includes(me)) return true
   if (m.referenced?.author.id === me && getNotifPrefs().replyMentions) return true

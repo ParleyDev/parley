@@ -33,12 +33,14 @@ In a channel with new messages, click the bar to go to the first one, or **Mark 
 
 Right-click a server, category, channel or DM (or use the server menu) for two choices:
 
-- **Mute**: for 15 minutes, 1 hour, 8 hours, 24 hours or **Until I turn it back on**. Muted places stop showing unread marks, but a direct mention of you still gets through.
+- **Mute**: for 15 minutes, 1 hour, 8 hours, 24 hours or **Until I turn it back on**. A muted place never alerts you: no sound, pop-up, phone notification, ringing call or number on the app icon. It stops showing unread marks too, though a mention of you still shows as a red number inside Parley so you can find it.
 - **Notification Settings**:
   - **All Messages**
   - **Only @mentions**
   - **Nothing**
   - **Use Server Default** (channels only)
+
+A mute covers everything inside the place you muted: a muted category silences its channels and their threads and forum posts. A notification setting covers everything inside it too, unless something inside has its own.
 
 For a whole server, open the server menu and choose **Notification Settings**. As well as the above, you can:
 
@@ -74,4 +76,6 @@ In **User Settings → Notifications**:
 - **Email notifications** send at most one email an hour, and only while you're offline.
 - **Sounds:** choose which sounds play, and how loud.
 
-Event reminders arrive 10 minutes before events you marked **Interested**.
+You're never notified about messages in channels you can't see, from people you've blocked or ignored, or in message requests you haven't accepted.
+
+Event reminders arrive 10 minutes before events you marked **Interested**, unless you muted that server or turned off its event alerts.

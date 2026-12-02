@@ -2,7 +2,7 @@
 title: Bildirimler ve gelen kutun
 section: Konuşmak
 summary: Neyin sana bildirim göndereceğini belirle; okunmamışlara, bahsetmelere, yer imlerine ve hatırlatıcılara yetiş.
-source: dc21d360df89
+source: 76a1a432fe28
 ---
 
 ## Okunmamış mesajlar
@@ -26,12 +26,14 @@ Yeni mesajların olduğu bir kanalda ilkine gitmek için çubuğa tıkla ya da e
 
 İki seçenek için bir sunucuya, kategoriye, kanala veya DM'ye sağ tıkla (ya da sunucu menüsünü kullan):
 
-- **Sustur**: 15 dakika, 1 saat, 8 saat, 24 saat veya **Ben tekrar açana kadar**. Sessize alınan yerler okunmamış işareti göstermez ama senden doğrudan bahsedilmesi yine de ulaşır.
+- **Sustur**: 15 dakika, 1 saat, 8 saat, 24 saat veya **Ben tekrar açana kadar**. Sessize alınan bir yer seni asla uyarmaz: ses, açılır pencere, telefon bildirimi, çalan arama ya da uygulama simgesinde sayı olmaz. Okunmamış işareti de göstermez, ama senden bahsedilen mesajlar bulabilmen için Parley içinde kırmızı bir sayı olarak görünmeye devam eder.
 - **Bildirim Ayarları**:
   - **Tüm Mesajlar**
   - **Yalnızca @bahsetmeler**
   - **Hiçbir şey**
   - **Sunucu Varsayılanını Kullan** (yalnızca kanallar)
+
+Susturma içindeki her şeyi kapsar: sessize alınan bir kategori, kanallarını ve onların ileti dizileriyle forum gönderilerini de susturur. Bildirim ayarı da içindeki her şeyi kapsar; kendi ayarı olanlar hariç.
 
 Tüm sunucu için sunucu menüsünü aç ve **Bildirim Ayarları**'nı seç. Yukarıdakilere ek olarak şunları yapabilirsin:
 
@@ -67,4 +69,6 @@ Sağ üstteki gelen kutusu düğmesi (<kbd>Ctrl</kbd>+<kbd>I</kbd>) seni bekleye
 - **E-posta bildirimleri** saatte en fazla bir e-posta gönderir ve yalnızca sen çevrimdışıyken.
 - **Sesler:** hangi seslerin ve ne kadar yüksek çalacağını seç.
 
-Etkinlik hatırlatıcıları, **İlgileniyor** olarak işaretlediğin etkinliklerden 10 dakika önce gelir.
+Göremediğin kanallardaki mesajlar, engellediğin ya da yok saydığın kişilerden gelenler ve kabul etmediğin mesaj istekleri için asla bildirim almazsın.
+
+Etkinlik hatırlatıcıları, **İlgileniyor** olarak işaretlediğin etkinliklerden 10 dakika önce gelir, o sunucuyu sessize almadıysan ya da etkinlik uyarılarını kapatmadıysan.

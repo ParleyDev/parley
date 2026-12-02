@@ -2,7 +2,7 @@
 title: Powiadomienia i skrzynka odbiorcza
 section: Rozmowy
 summary: Decyduj, co cię powiadamia, i nadrabiaj nieprzeczytane, wzmianki, zakładki i przypomnienia.
-source: dc21d360df89
+source: 76a1a432fe28
 ---
 
 ## Nieprzeczytane wiadomości
@@ -26,12 +26,14 @@ Na kanale z nowymi wiadomościami kliknij pasek, aby przejść do pierwszej z ni
 
 Kliknij prawym przyciskiem serwer, kategorię, kanał lub wiadomość prywatną (albo użyj menu serwera), aby zobaczyć dwie opcje:
 
-- **Wycisz**: na 15 minut, 1 godzinę, 8 godzin, 24 godziny lub **Dopóki nie włączę ponownie**. Wyciszone miejsca nie pokazują oznaczeń nieprzeczytanych, ale bezpośrednia wzmianka o tobie nadal dociera.
+- **Wycisz**: na 15 minut, 1 godzinę, 8 godzin, 24 godziny lub **Dopóki nie włączę ponownie**. Wyciszone miejsce nigdy cię nie powiadamia: żadnego dźwięku, okienka, powiadomienia na telefonie, dzwoniącego połączenia ani liczby na ikonie aplikacji. Nie pokazuje też oznaczeń nieprzeczytanych, ale wzmianka o tobie nadal widnieje w Parley jako czerwona liczba, żebyś mógł ją znaleźć.
 - **Ustawienia powiadomień**:
   - **Wszystkie wiadomości**
   - **Tylko @wzmianki**
   - **Nic**
   - **Użyj ustawień domyślnych serwera** (tylko kanały)
+
+Wyciszenie obejmuje wszystko w środku: wyciszona kategoria wycisza swoje kanały oraz ich wątki i posty na forum. Ustawienie powiadomień też obejmuje wszystko w środku, chyba że coś w środku ma własne.
 
 Dla całego serwera otwórz menu serwera i wybierz **Ustawienia powiadomień**. Oprócz powyższego możesz:
 
@@ -67,4 +69,6 @@ W **Ustawienia użytkownika → Powiadomienia**:
 - **Powiadomienia e-mail** to najwyżej jeden e-mail na godzinę i tylko wtedy, gdy jesteś offline.
 - **Dźwięki:** wybierz, które dźwięki są odtwarzane i jak głośno.
 
-Przypomnienia o wydarzeniach przychodzą 10 minut przed wydarzeniami oznaczonymi jako **Zainteresowany**.
+Nigdy nie dostajesz powiadomień o wiadomościach na kanałach, których nie widzisz, od osób, które zablokowałeś lub ignorujesz, ani w prośbach o wiadomość, których nie przyjąłeś.
+
+Przypomnienia o wydarzeniach przychodzą 10 minut przed wydarzeniami oznaczonymi jako **Zainteresowany**, chyba że wyciszyłeś ten serwer albo wyłączyłeś jego powiadomienia o wydarzeniach.

@@ -143,7 +143,8 @@ footer .langs .list { top:auto; bottom:calc(100% + 8px); }
 <p>新着メッセージのあるチャンネルでは、バーをクリックすると最初の新着に移動します。<strong>既読にする</strong> をクリックすると最新のメッセージに移動し、<strong>新規</strong> の線が消えます。<kbd>Shift</kbd>+<kbd>Page Up</kbd> で最も古い未読メッセージに移動します。</p>
 <h2 id="choosing-what-notifies-you"><a class="anchor" href="#choosing-what-notifies-you" aria-hidden="true">#</a>通知する内容を選ぶ</h2>
 <p>サーバー、カテゴリー、チャンネル、DMを右クリックする（またはサーバーメニューを使う）と、2つの選択肢があります。</p>
-<ul><li><strong>ミュート</strong>：15分、1時間、8時間、24時間、または <strong>再度オンにするまで</strong>。ミュートした場所には未読の印が付かなくなりますが、あなた宛ての直接のメンションは届きます。</li><li><strong>通知設定</strong>：<ul><li><strong>すべてのメッセージ</strong></li><li><strong>@メンションのみ</strong></li><li><strong>なし</strong></li><li><strong>サーバーのデフォルトを使用</strong>（チャンネルのみ）</li></ul></li></ul>
+<ul><li><strong>ミュート</strong>：15分、1時間、8時間、24時間、または <strong>再度オンにするまで</strong>。ミュートした場所から通知が来ることはありません。音、ポップアップ、スマホへの通知、着信音、アプリアイコンの数字のどれもありません。未読の印も付かなくなりますが、あなたへのメンションは Parley の中で赤い数字として表示されるので、見つけることができます。</li><li><strong>通知設定</strong>：<ul><li><strong>すべてのメッセージ</strong></li><li><strong>@メンションのみ</strong></li><li><strong>なし</strong></li><li><strong>サーバーのデフォルトを使用</strong>（チャンネルのみ）</li></ul></li></ul>
+<p>ミュートはその中のすべてに及びます。ミュートしたカテゴリーでは、そのチャンネルと、チャンネル内のスレッドやフォーラム投稿も静かになります。通知設定もその中のすべてに及びますが、中に独自の設定があるものは別です。</p>
 <p>サーバー全体の設定は、サーバーメニューを開いて <strong>通知設定</strong> を選びます。上記に加えて、次のこともできます。</p>
 <ul><li><code>@everyone</code>、<code>@here</code>、ロールへのメンションを無視する</li><li>ハイライトと新しいイベントのお知らせをオフにする</li><li>そのサーバーのプッシュ通知をスマートフォンで受け取るかどうかを選ぶ</li><li>特定のチャンネルに別のルールを設定する</li></ul>
 <aside class="callout tip"><b>ヒント</b> 盛り上がっているサーバーは、サーバーを <strong>@メンションのみ</strong> にしておき、本当に大事な1つか2つのチャンネルだけを <strong>すべてのメッセージ</strong> にするのがおすすめです。</aside>
@@ -153,7 +154,8 @@ footer .langs .list { top:auto; bottom:calc(100% + 8px); }
 <h2 id="desktop-phone-and-email-notifications"><a class="anchor" href="#desktop-phone-and-email-notifications" aria-hidden="true">#</a>デスクトップ、スマートフォン、メールの通知</h2>
 <p><strong>ユーザー設定 → 通知</strong> で：</p>
 <ul><li><strong>デスクトップ通知を有効にする</strong> と、新しいメッセージが来たときにお知らせが出ます。</li><li><strong>このブラウザのプッシュ通知</strong> をオンにすると、Parleyのタブを閉じていても通知が届きます。通知から返信したり既読にしたりできます。</li><li><strong>未読メッセージバッジを有効にする</strong> と、タブやアプリのアイコンに件数が表示されます。Windows ではタスクバーのボタン、macOS では Dock、iPhone ではアプリのアイコンに表示され、アプリを閉じていても最新の件数に保たれます。</li><li><strong>誰かが私のメッセージに返信したときに通知する</strong> を使うと、返信をメンションと同じように扱います。</li><li><strong>スマートフォン：</strong> Parleyアプリをインストールしていれば、パソコンで操作している間はスマートフォンが静かになります。<strong>スマートフォンにテスト通知を送信</strong> で動作を確認できます。</li><li><strong>メール通知</strong> は、オフラインのときだけ、最大で1時間に1通送られます。</li><li><strong>サウンド：</strong> どの音を鳴らすか、どれくらいの音量にするかを選べます。</li></ul>
-<p>イベントのリマインダーは、<strong>興味あり</strong> を付けたイベントの開始10分前に届きます。</p>
+<p>見ることができないチャンネルのメッセージ、ブロックまたは無視した人からのメッセージ、承認していないメッセージリクエストについて通知されることはありません。</p>
+<p>イベントのリマインダーは、<strong>興味あり</strong> を付けたイベントの開始10分前に届きます。ただし、そのサーバーをミュートしているか、そのイベント通知をオフにしている場合は届きません。</p>
 <nav class="pager" aria-label="ほかのトピック"><a href="/ja/guide/voice-and-video/"><small>前へ</small>ボイスとビデオ</a><a class="next" href="/ja/guide/profile/"><small>次へ</small>プロフィール</a></nav></article>
 <nav class="toc" aria-label="このページの内容"><b>このページの内容</b><a href="#unread-messages">未読メッセージ</a><a href="#choosing-what-notifies-you">通知する内容を選ぶ</a><a href="#your-inbox">受信トレイ</a><a href="#desktop-phone-and-email-notifications">デスクトップ、スマートフォン、メールの通知</a></nav>
 </div>

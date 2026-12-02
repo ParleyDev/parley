@@ -47,6 +47,7 @@ import type { Guild } from '../lib/types'
 import CommunityPage from '../components/CommunityPage'
 import { defaultChannel } from '../lib/channelOrder'
 import { NO_COMMUNITIES, NO_FOLLOWS, unfollowedCategoryIds } from '../lib/communities'
+import { mutedTarget } from '../lib/notify'
 
 /**
  * Two route trees share the URL: one picks the sidebar, one picks the main content.
@@ -347,7 +348,8 @@ function Shortcuts() {
     const tick = () => {
       const now = Date.now()
       for (const list of Object.values(events)) for (const e of list) {
-        if (!e.me_rsvp || useStore.getState().notifSettings[e.guild_id]?.mute_events) continue
+        const ns = useStore.getState().notifSettings
+        if (!e.me_rsvp || ns[e.guild_id]?.mute_events || mutedTarget(ns, e.guild_id)) continue
         const ms = new Date(e.starts_at).getTime() - now
         if (ms > 10 * 60 * 1000 || ms < -60 * 1000) continue
         const key = `parley.reminded.${e.id}`

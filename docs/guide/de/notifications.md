@@ -2,7 +2,7 @@
 title: Benachrichtigungen und dein Posteingang
 section: Reden
 summary: Lege fest, was dich anpingt, und hol Ungelesenes, Erwähnungen, Lesezeichen und Erinnerungen nach.
-source: dc21d360df89
+source: 76a1a432fe28
 ---
 
 ## Ungelesene Nachrichten
@@ -26,12 +26,14 @@ Klicke in einem Kanal mit neuen Nachrichten auf die Leiste, um zur ersten zu gel
 
 Klicke mit der rechten Maustaste auf einen Server, eine Kategorie, einen Kanal oder eine DM (oder nutze das Servermenü). Du hast zwei Möglichkeiten:
 
-- **Stummschalten**: für 15 Minuten, 1 Stunde, 8 Stunden, 24 Stunden oder **Bis ich es wieder aktiviere**. Stummgeschaltete Orte zeigen keine Ungelesen-Markierungen mehr, aber eine direkte Erwähnung von dir kommt trotzdem durch.
+- **Stummschalten**: für 15 Minuten, 1 Stunde, 8 Stunden, 24 Stunden oder **Bis ich es wieder aktiviere**. Ein stummgeschalteter Ort benachrichtigt dich nie: kein Ton, kein Pop-up, keine Benachrichtigung aufs Handy, kein klingelnder Anruf und keine Zahl auf dem App-Symbol. Er zeigt auch keine Ungelesen-Markierungen mehr, aber eine Erwähnung von dir erscheint in Parley weiterhin als rote Zahl, damit du sie findest.
 - **Benachrichtigungseinstellungen**:
   - **Alle Nachrichten**
   - **Nur @Erwähnungen**
   - **Nichts**
   - **Serverstandard verwenden** (nur Kanäle)
+
+Eine Stummschaltung gilt für alles darin: Eine stummgeschaltete Kategorie bringt ihre Kanäle samt deren Threads und Forenbeiträgen zum Schweigen. Eine Benachrichtigungseinstellung gilt ebenfalls für alles darin, außer etwas darin hat eine eigene.
 
 Für einen ganzen Server öffnest du das Servermenü und wählst **Benachrichtigungseinstellungen**. Zusätzlich zu den obigen Optionen kannst du:
 
@@ -67,4 +69,6 @@ Unter **Benutzereinstellungen → Benachrichtigungen**:
 - **E-Mail-Benachrichtigungen** schicken höchstens eine E-Mail pro Stunde und nur, solange du offline bist.
 - **Töne:** Wähle, welche Töne abgespielt werden und wie laut.
 
-Erinnerungen an Veranstaltungen kommen 10 Minuten vor Veranstaltungen, die du als **Interessiert** markiert hast.
+Du wirst nie über Nachrichten in Kanälen benachrichtigt, die du nicht sehen kannst, von Leuten, die du blockiert oder ignoriert hast, oder in Nachrichtenanfragen, die du nicht angenommen hast.
+
+Erinnerungen an Veranstaltungen kommen 10 Minuten vor Veranstaltungen, die du als **Interessiert** markiert hast, außer du hast diesen Server stummgeschaltet oder seine Veranstaltungsbenachrichtigungen ausgeschaltet.

@@ -217,10 +217,21 @@ async fn start(State(state): State<AppState>, AuthUser(uid): AuthUser, Path((id,
     let e = manageable(&state, id, eid, uid).await?;
     if e.status != "scheduled" { return Err(AppError::BadRequest("Only a scheduled event can start".into())) }
     sqlx::query("UPDATE guild_events SET status = 'active', started_at = now() WHERE id = $1").bind(eid).execute(&state.db).await?;
-    let going: Vec<(Uuid,)> = sqlx::query_as("SELECT r.user_id FROM event_rsvps r WHERE r.event_id = $1 AND NOT EXISTS (SELECT 1 FROM notification_settings n WHERE n.user_id = r.user_id AND n.target_id = $2 AND n.mute_events)")
+    // Those interested who are still in the server and haven't muted it or its events...
+    let going: Vec<(Uuid,)> = sqlx::query_as(
+        "SELECT r.user_id FROM event_rsvps r JOIN guild_members m ON m.user_id = r.user_id AND m.guild_id = $2 WHERE r.event_id = $1
+           AND NOT EXISTS (SELECT 1 FROM notification_settings n WHERE n.user_id = r.user_id AND n.target_id = $2 AND (n.mute_events OR n.muted_until > now()))")
         .bind(eid).bind(id).fetch_all(&state.db).await?;
+    // ...and, for an event in a channel, who can see that channel (the notice names it).
+    let can_see: Option<std::collections::HashSet<Uuid>> = match e.channel_id {
+        Some(cid) => {
+            let c = sqlx::query_as::<_, crate::models::Channel>(&format!("SELECT {} FROM channels WHERE id = $1", crate::routes::guilds::CHANNEL_COLS)).bind(cid).fetch_optional(&state.db).await?;
+            Some(match c { Some(c) => match perms::channel_listing_audience(&state.db, &c).await? { crate::ws::hub::Target::Users(v) => v.into_iter().collect(), _ => Default::default() }, None => Default::default() })
+        }
+        None => None,
+    };
     let ev = one(&state.db, eid, uid).await?;
-    state.hub.emit_users(going.into_iter().map(|r| r.0).filter(|u| *u != uid).collect(), "EVENT_START", json!(ev));
+    state.hub.emit_users(going.into_iter().map(|r| r.0).filter(|u| *u != uid && can_see.as_ref().is_none_or(|s| s.contains(u))).collect(), "EVENT_START", json!(ev));
     crate::audit::guild(&state, id, uid, "event.start", "event", Some(eid), &e.name, json!({})).await;
     push(&state, id).await;
     Ok(Json(ev))

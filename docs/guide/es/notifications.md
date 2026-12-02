@@ -2,7 +2,7 @@
 title: Notificaciones y tu bandeja de entrada
 section: Conversar
 summary: Controla qué te avisa y ponte al día con lo no leído, las menciones, los marcadores y los recordatorios.
-source: dc21d360df89
+source: 76a1a432fe28
 ---
 
 ## Mensajes no leídos
@@ -26,12 +26,14 @@ En un canal con mensajes nuevos, haz clic en la barra para ir al primero, o en *
 
 Haz clic derecho en un servidor, una categoría, un canal o un MD (o usa el menú del servidor) y tendrás dos opciones:
 
-- **Silenciar**: durante 15 minutos, 1 hora, 8 horas, 24 horas o **Hasta que lo vuelva a activar**. Los sitios silenciados dejan de mostrar marcas de no leído, pero una mención directa a ti sigue llegando.
+- **Silenciar**: durante 15 minutos, 1 hora, 8 horas, 24 horas o **Hasta que lo vuelva a activar**. Un sitio silenciado nunca te avisa: ni sonido, ni ventana emergente, ni notificación en el teléfono, ni llamada que suena, ni número en el icono de la app. Tampoco muestra marcas de no leído, aunque una mención a ti sigue apareciendo como un número rojo dentro de Parley para que la encuentres.
 - **Ajustes de notificaciones**:
   - **Todos los mensajes**
   - **Solo @menciones**
   - **Nada**
   - **Usar predeterminado del servidor** (solo canales)
+
+Silenciar abarca todo lo que hay dentro del sitio silenciado: una categoría silenciada silencia sus canales y los hilos y publicaciones de foro de estos. Un ajuste de notificaciones también abarca todo lo que hay dentro, salvo lo que tenga su propio ajuste.
 
 Para todo un servidor, abre el menú del servidor y elige **Ajustes de notificaciones**. Además de lo anterior, puedes:
 
@@ -67,4 +69,6 @@ En **Ajustes de usuario → Notificaciones**:
 - **Notificaciones por correo** envía como mucho un correo por hora, y solo mientras estás desconectado.
 - **Sonidos:** elige qué sonidos se reproducen y a qué volumen.
 
-Los recordatorios de eventos llegan 10 minutos antes de los eventos que marcaste como **Interesado**.
+Nunca recibes notificaciones de mensajes en canales que no puedes ver, de personas que has bloqueado o ignorado, ni de solicitudes de mensaje que no has aceptado.
+
+Los recordatorios de eventos llegan 10 minutos antes de los eventos que marcaste como **Interesado**, salvo que hayas silenciado ese servidor o desactivado sus avisos de eventos.

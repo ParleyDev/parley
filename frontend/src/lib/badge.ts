@@ -1,7 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core'
 import { desktop, desktopBridge } from './desktop'
 import { isNative } from './native'
-import { useStore, messageRequests, pendingCount } from '../store'
+import { useStore, messageRequests, pendingCount, silencedFor } from '../store'
 import { getNotifPrefs } from './notifPrefs'
 import { APP_NAME } from './brand'
 import { dmName, isGroup } from './dm'
@@ -18,7 +18,8 @@ function link(): HTMLLinkElement | null { return document.querySelector('link[re
 
 export function badgeCount(): number {
   const s = useStore.getState()
-  const mentions = Object.values(s.mentionCounts).reduce((a, b) => a + b, 0)
+  // Muted places (and those set to Nothing) don't count towards the icon's number, as on the server (push::badge_count).
+  const mentions = Object.entries(s.mentionCounts).reduce((a, [cid, n]) => (silencedFor(s, cid) ? a : a + n), 0)
   return mentions + pendingCount(s) + messageRequests(s).length
 }
 

@@ -8,16 +8,23 @@ const isMuted = (s?: NotifSetting) => !!s?.muted_until && new Date(s.muted_until
 
 /** Channel setting overrides its category's (or a thread's parent channel's), which overrides the server's, which
  *  falls back to the server's default for members (`guilds`, when given); DMs default to all messages. */
-export function effective(settings: Record<string, NotifSetting>, channel: (Pick<Channel | DmChannel, 'id' | 'guild_id'> & { parent_id?: string | null; kind?: string }) | undefined, guilds?: Record<string, Guild>): Effective {
+export function effective(settings: Record<string, NotifSetting>, channel: (Pick<Channel | DmChannel, 'id' | 'guild_id'> & { parent_id?: string | null; kind?: string }) | undefined, guilds?: Record<string, Guild>, channels?: Record<string, Pick<Channel, 'parent_id'>>): Effective {
   if (!channel) return { level: 'all', muted: false, suppressEveryone: false, suppressRoles: false }
-  // Without its own setting, a thread follows its parent channel and a channel its category; then the server.
-  const own = settings[channel.id]
-  const parent = channel.parent_id ? settings[channel.parent_id] : undefined
-  const ch = own?.level && own.level !== 'default' ? own : parent?.level && parent.level !== 'default' ? parent : own ?? parent
+  // The channel and everything above it, nearest first: a thread's channel, then that channel's category (`channels`
+  // looks further up than the parent). A setting of its own wins; without one, the nearest above it; then the server.
+  const chain: NotifSetting[] = []
+  const seen = new Set<string>()
+  for (let id: string | null | undefined = channel.id, next = channel.parent_id; id && !seen.has(id) && seen.size < 8; ) {
+    seen.add(id)
+    const s = settings[id]; if (s) chain.push(s)
+    id = next; next = id ? channels?.[id]?.parent_id : null
+  }
   const g = channel.guild_id ? settings[channel.guild_id] : undefined
   const serverDefault = (channel.guild_id && guilds?.[channel.guild_id]?.default_notifications) || 'all'
-  const level = (ch?.level && ch.level !== 'default' ? ch.level : g?.level && g.level !== 'default' ? g.level : serverDefault) as Effective['level']
-  return { level, muted: isMuted(own) || isMuted(parent) || isMuted(g), suppressEveryone: !!(own?.suppress_everyone || parent?.suppress_everyone || g?.suppress_everyone), suppressRoles: !!(own?.suppress_roles || parent?.suppress_roles || g?.suppress_roles) }
+  const set = chain.find((s) => s.level && s.level !== 'default')
+  const level = (set ? set.level : g?.level && g.level !== 'default' ? g.level : serverDefault) as Effective['level']
+  const all = g ? [...chain, g] : chain
+  return { level, muted: all.some(isMuted), suppressEveryone: all.some((s) => s.suppress_everyone), suppressRoles: all.some((s) => !!s.suppress_roles) }
 }
 
 export const mutedTarget = (settings: Record<string, NotifSetting>, id: string) => isMuted(settings[id])

@@ -1,7 +1,7 @@
 import { Phone, PhoneOff } from 'lucide-react'
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useStore } from '../store'
+import { silencedFor, shunned, useStore } from '../store'
 import { api } from '../lib/api'
 import { voice } from '../lib/voice'
 import { useNotifPrefs } from '../lib/notifPrefs'
@@ -27,7 +27,10 @@ export default function IncomingCall() {
   // Where I am from any session (another tab, the phone): answering there must silence this one too.
   const mineElsewhere = me ? voiceStates[me.id]?.channel_id ?? null : null
   // Every DM call ringing for me, one entry per call; the first is shown and the rest are counted.
-  const calls = Object.values(voiceStates).filter((v, i, all) => v.guild_id === null && v.channel_id && dms[v.channel_id] && v.user_id !== me?.id && myChannel !== v.channel_id && mineElsewhere !== v.channel_id && !ignored[v.channel_id] && all.findIndex((o) => o.channel_id === v.channel_id) === i)
+  // Not a conversation you muted (or set to Nothing), nor a caller you block or ignore.
+  useStore((s) => s.notifSettings); useStore((s) => s.relationships)  // re-check when either changes
+  const quiet = (cid: string, uid: string) => { const s = useStore.getState(); return silencedFor(s, cid) || shunned(s, uid) }
+  const calls = Object.values(voiceStates).filter((v, i, all) => v.guild_id === null && v.channel_id && dms[v.channel_id] && v.user_id !== me?.id && myChannel !== v.channel_id && mineElsewhere !== v.channel_id && !ignored[v.channel_id] && !quiet(v.channel_id, v.user_id) && all.findIndex((o) => o.channel_id === v.channel_id) === i)
   const ringing = calls[0]
   const waiting = calls.length - 1
   const modalOpen = useStore((s) => !!s.modal)
