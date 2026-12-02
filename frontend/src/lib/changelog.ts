@@ -8,6 +8,23 @@ export interface ChangelogEntry { id: string; date: string; title: string; items
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: '2026-12-02', date: '2026-12-02', title: 'Raise your hand, smarter invites and quieter notifications',
+    items: [
+      'Raise your hand in voice channels and calls: everyone sees who is next, and moderators can lower hands.',
+      'Invite people straight to a channel or voice channel, and choose where new members land in Server Settings → Overview.',
+      'Music files show their title, artist, album and cover art.',
+      'Notifications only come from places you can see and haven\'t muted: a muted category quiets its threads and forum posts, muted DMs don\'t ring, and blocked people and message requests stay quiet.',
+      'Muted places no longer add to the number on the app icon.',
+      'The unread count shows on the app icon on Windows and iPhone.',
+      'Messages from the official Parley account are clearly marked, and that chat says it will never ask for your password.',
+      'Save to Files in the iPhone app works.',
+      'Forwarded files keep their cover art, tags, previews and transcripts.',
+      'Lists in messages keep their numbering, and lines under a list item stay with it.',
+      'Roles below yours can be given to anyone, the server owner included.',
+      'Bots: reaction roles work in servers that require two-factor authentication, bots post in servers with rules to accept, and buttons can update private answers.',
+    ],
+  },
+  {
     id: '2026-11-23', date: '2026-11-23', title: 'Profile Style, safer servers and a steadier chat',
     items: [
       'Discover → Profile Style: browse every avatar decoration, nameplate, profile effect and frame, filter by colour, theme and tag, try whole sets on your profile and wear them in one click.',
