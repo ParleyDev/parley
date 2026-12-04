@@ -449,6 +449,65 @@ function buildLanding(lang, strings) {
 
 const OFFERS = offerTexts()
 
+// ---- legal pages ----
+// docs/legal/<slug>.md (front matter: title, summary, updated) → website/<slug>/index.html, in English only: the privacy
+// notice, terms and guidelines this instance publishes (runparley.com/privacy/ …). Links between them are full URLs.
+const LEGAL = join(ROOT, 'docs/legal')
+const LEGAL_ORDER = ['privacy', 'terms', 'guidelines']
+
+function buildLegal() {
+  const files = new Map()
+  if (!existsSync(LEGAL)) return { files, paths: [] }
+  const docs = readdirSync(LEGAL).filter((f) => f.endsWith('.md')).map((f) => {
+    const { meta, body } = parseFront(readFileSync(join(LEGAL, f), 'utf8'), `docs/legal/${f}`)
+    for (const k of ['title', 'summary', 'updated']) if (!meta[k]) problems.push(`docs/legal/${f}: front matter needs ${k}`)
+    return { slug: f.slice(0, -3), ...meta, body }
+  }).sort((a, b) => (LEGAL_ORDER.indexOf(a.slug) + 1 || 99) - (LEGAL_ORDER.indexOf(b.slug) + 1 || 99))
+  for (const d of docs) {
+    const ctx = { lang: 'en', slug: d.slug, file: `docs/legal/${d.slug}.md`, ids: new Set(), toc: [], text: [], links: [], shots: new Set(), headings: [] }
+    const html = render(d.body, ctx)
+    if (ctx.links.length) problems.push(`docs/legal/${d.slug}.md: write links as full URLs (https://runparley.com/…)`)
+    if (ctx.shots.size) problems.push(`docs/legal/${d.slug}.md: no screenshots on legal pages`)
+    const side = `<h4>Policies</h4>${docs.map((o) => `<a href="/${o.slug}/"${o.slug === d.slug ? ' aria-current="page"' : ''}>${esc(o.title)}</a>`).join('')}<h4>Parley</h4><a href="/guide/">User guide</a><a href="https://app.runparley.com/delete-account">Delete your account</a>`
+    const toc = ctx.toc.length > 1 ? `<nav class="toc" aria-label="On this page"><b>On this page</b>${ctx.toc.map((t) => `<a href="#${t.id}">${t.text.replace(/<[^>]+>/g, '')}</a>`).join('')}</nav>` : '<span></span>'
+    const updated = new Date(`${d.updated}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    files.set(`${d.slug}/index.html`, `<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(d.title)} · Parley</title>
+<meta name="description" content="${esc(d.summary)}">
+<meta name="theme-color" content="#07070c">
+<link rel="canonical" href="${SITE_ORIGIN}/${d.slug}/">
+<meta property="og:title" content="${esc(d.title)} · Parley"><meta property="og:description" content="${esc(d.summary)}"><meta property="og:image" content="${SITE_ORIGIN}/og.png">
+${ICON}
+${FONTS}
+<style>${CSS}</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="/"><span class="mark" aria-hidden="true">${MARK}</span>Parley</a>
+<button class="menu" aria-controls="side" aria-expanded="false">Policies</button>
+<div class="grow"></div>
+<a class="btn" href="https://app.runparley.com">Open Parley</a>
+</div></header>
+<div class="wrap layout">
+<nav class="side" id="side" aria-label="Policies">${side}</nav>
+<article><h1>${esc(d.title)}</h1><p class="lede">${esc(d.summary)} Last updated ${updated}.</p>
+${html}
+</article>
+${toc}
+</div>
+<footer><div class="wrap"><span>Parley policies</span><a href="/">runparley.com</a>${docs.map((o) => `<a href="/${o.slug}/">${esc(o.title)}</a>`).join('')}<a href="mailto:privacy@runparley.com">privacy@runparley.com</a></div></footer>
+<script>(() => { const m = document.querySelector('.menu'), s = document.querySelector('.side'); m?.addEventListener('click', () => { const o = s.classList.toggle('open'); m.setAttribute('aria-expanded', o) }) })()</script>
+</body>
+</html>
+`)
+  }
+  return { files, paths: docs.map((d) => `/${d.slug}/`) }
+}
+
 export function build() {
   const en = loadPages()
   const enHeadings = new Map()
@@ -467,7 +526,10 @@ export function build() {
   }
   // website/sitemap.xml: every page in every language, each listing its other languages.
   const paths = ['/', '/guide/', ...en.map((p) => `/guide/${p.slug}/`)]
-  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${paths.flatMap((path) => LANGS.map((l) => `  <url><loc>${SITE_ORIGIN}${pathIn(l, path)}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o.id}" href="${SITE_ORIGIN}${pathIn(o, path)}"/>`).join('')}</url>`)).join('\n')}\n</urlset>\n`)
+  // The legal pages are English only, so they have no alternates.
+  const legal = buildLegal()
+  for (const [k, v] of legal.files) files.set(k, v)
+  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...paths.flatMap((path) => LANGS.map((l) => `  <url><loc>${SITE_ORIGIN}${pathIn(l, path)}</loc>${LANGS.map((o) => `<xhtml:link rel="alternate" hreflang="${o.id}" href="${SITE_ORIGIN}${pathIn(o, path)}"/>`).join('')}</url>`)), ...legal.paths.map((path) => `  <url><loc>${SITE_ORIGIN}${path}</loc></url>`)].join('\n')}\n</urlset>\n`)
   return { pages: en, files, ids: enIds }
 }
 
