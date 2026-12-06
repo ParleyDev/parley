@@ -3998,6 +3998,8 @@
 "GUEST": "ゲスト",
 "Gain": "ゲイン",
 "Getting {name}…": "{name} を取得中…",
+"Raise your hand, smarter invites and quieter notifications": "挙手、より賢い招待、より静かな通知",
+"Couldn’t save {name}: {why}": "{name} を保存できませんでした: {why}",
 "Go there": "移動",
 "Go to": "移動",
 "Go to message": "メッセージへ移動",

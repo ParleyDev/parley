@@ -49,7 +49,11 @@ public class ParleySharePlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         let name = ParleySharePlugin.fileName(call.getString("name") ?? url.lastPathComponent)
-        SaveDownloads.shared.start(url, name: name) { outcome in
+        // The login for a file on this server (the web client sends it only for its own): the background download has
+        // none of the web view's cookies, and a file in an age-restricted channel opens to nothing else.
+        var request = URLRequest(url: url)
+        for (k, v) in call.getObject("headers") ?? [:] { if let v = v as? String { request.setValue(v, forHTTPHeaderField: k) } }
+        SaveDownloads.shared.start(request, name: name) { outcome in
             switch outcome {
             case .failed(let message): call.reject(message)
             case .saved(let dir, let file): ParleySharePlugin.whenActive { self.present(file, removing: dir, call) }
@@ -70,15 +74,33 @@ public class ParleySharePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    private func present(_ file: URL, removing dir: URL, _ call: CAPPluginCall) {
-        // From whatever is in front (a video playing full screen, say): presenting from the bridge's own view
-        // controller while it already presents something does nothing at all, and the call never ends.
-        guard var vc = bridge?.viewController else {
-            try? FileManager.default.removeItem(at: dir)
-            call.reject("No window to show it in")
-            return
+    /// What to present the sheet from: the top of the window in front. A video playing full screen has a window of its
+    /// own above the app's, and a sheet presented under it is never seen.
+    private func front() -> UIViewController? {
+        let windows = UIApplication.shared.connectedScenes
+            .filter { $0.activationState == .foregroundActive }
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap { $0.windows }
+            .filter { !$0.isHidden && $0.rootViewController != nil }
+        let window = windows.first(where: { $0.isKeyWindow }) ?? windows.max(by: { $0.windowLevel < $1.windowLevel })
+        guard var vc = window?.rootViewController ?? bridge?.viewController else { return nil }
+        while let top = vc.presentedViewController { vc = top }
+        return vc
+    }
+
+    /// Shows the sheet; while something is still opening or closing (a menu, the previous sheet, the photo viewer)
+    /// UIKit refuses a new one, so it tries again for a few seconds before giving up.
+    private func present(_ file: URL, removing dir: URL, _ call: CAPPluginCall, attempt: Int = 0) {
+        let retry = {
+            if attempt < 12 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { self.present(file, removing: dir, call, attempt: attempt + 1) }
+            } else {
+                try? FileManager.default.removeItem(at: dir)
+                call.reject("The save sheet could not be shown")
+            }
         }
-        while let top = vc.presentedViewController, !top.isBeingDismissed { vc = top }
+        guard let vc = front() else { retry(); return }
+        if vc.isBeingPresented || vc.isBeingDismissed || vc.transitionCoordinator != nil || UIApplication.shared.applicationState != .active { retry(); return }
         let sheet = UIActivityViewController(activityItems: [file], applicationActivities: nil)
         // The file stays put when the sheet closes: Save to Files closes the sheet first and only then shows its own
         // picker, which still needs the file (removing it here made that picker open and close at once). Earlier
@@ -94,8 +116,8 @@ public class ParleySharePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         vc.present(sheet, animated: true)
         if sheet.presentingViewController == nil {
-            try? FileManager.default.removeItem(at: dir)
-            call.reject("The save sheet could not be shown")
+            sheet.completionWithItemsHandler = nil
+            retry()
         }
     }
 
@@ -131,9 +153,9 @@ final class SaveDownloads: NSObject, URLSessionDownloadDelegate {
         return URLSession(configuration: config, delegate: self, delegateQueue: nil)
     }()
 
-    func start(_ url: URL, name: String, done: @escaping (Outcome) -> Void) {
+    func start(_ request: URLRequest, name: String, done: @escaping (Outcome) -> Void) {
         SaveDownloads.sweep()
-        let task = session.downloadTask(with: url)
+        let task = session.downloadTask(with: request)
         lock.lock(); waiting[task.taskIdentifier] = (name, done); lock.unlock()
         task.resume()
     }

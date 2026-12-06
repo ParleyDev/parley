@@ -2,7 +2,7 @@
 title: Nachrichten
 section: Reden
 summary: Nachrichten schreiben, formatieren, jemanden erwähnen, reagieren, antworten, Dateien anhängen, Umfragen starten, Nachrichten planen und als Lesezeichen speichern.
-source: 85c6661b220f
+source: ee48714c4ed0
 ---
 
 ![Eine Unterhaltung mit einer Antwort, Reaktionen und einer Umfrage](shot:messages)
@@ -91,6 +91,7 @@ Klicke auf **+** und **Datei hochladen**, zieh Dateien in den Chat oder füge si
 - Vor dem Senden kannst du **Als Spoiler markieren** oder **Alt-Text hinzufügen**: eine Beschreibung für Leute, die Screenreader nutzen.
 - Bilder öffnen sich beim Anklicken in voller Größe. Videos und Audio spielen direkt im Chat.
 - Musikdateien zeigen Titel, Interpret, Album und Cover des Songs, aus den Tags der Datei selbst.
+- Um eine Datei zu behalten, tippe darauf auf **Herunterladen** oder in ihrem Menü auf **Auf Gerät speichern**. In der iPhone-App kommt die Datei zuerst auf dein Telefon, dann öffnet sich das Teilen-Menü: Wähle **Bild sichern**, **Video sichern** oder **In Dateien sichern**. Klappt das Speichern nicht, sagt Parley dir, warum.
 - **Link kopieren** bei einer Datei gibt dir einen Link, der ein, zwei Tage funktioniert und dann nicht mehr, damit eine Datei aus einer privaten Unterhaltung nicht für alle offen bleibt, die den Link haben. Um eine Datei länger zu teilen, leite die Nachricht weiter oder sende die Datei noch einmal.
 
 ## Sprachnachrichten

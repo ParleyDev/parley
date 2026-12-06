@@ -124,6 +124,7 @@ Click **+** and **Upload a File**, drag files onto the chat, or paste them.
 - Before sending, you can **Mark as spoiler** or **Add alt text**: a description for people who use screen readers.
 - Pictures open full size when clicked. Videos and audio play right in the chat.
 - Music files show the song's title, artist, album and cover art, from the file's own tags.
+- To keep a file, use **Download** on it, or **Save to Device** in its menu. In the iPhone app the file comes down to your phone first, then the share sheet opens: choose **Save Image**, **Save Video** or **Save to Files**. If it can't be saved, Parley says why.
 - **Copy Link** on a file gives a link that works for a day or two, then stops, so a file from a private conversation doesn't stay open to anyone who has the link. To share a file for longer, forward the message or send the file again.
 
 ## Voice messages

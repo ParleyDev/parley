@@ -13,8 +13,9 @@ type NativeFile = { name: string; type: string; data: string }
 type NativePayload = { text?: string; url?: string; title?: string; files?: NativeFile[] }
 export const ParleyShare = registerPlugin<{
   take(): Promise<NativePayload>
-  /** iOS app: a file from a chat saved to the phone (downloaded natively, then the share sheet). Newer app builds only. */
-  save(o: { url: string; name: string }): Promise<{ done: boolean }>
+  /** iOS app: a file from a chat saved to the phone (downloaded natively, then the share sheet). Newer app builds only;
+   *  `headers` (the login, for a file on this server) only in builds from December 2026 on; older ones ignore it. */
+  save(o: { url: string; name: string; headers?: Record<string, string> }): Promise<{ done: boolean }>
   addListener(event: 'shared', fn: () => void): Promise<{ remove: () => Promise<void> }>
 }>('ParleyShare')
 

@@ -2,7 +2,7 @@
 title: Messages
 section: Discuter
 summary: Écrire, mettre en forme, mentionner, réagir, répondre, joindre des fichiers, lancer des sondages, programmer des messages et les ajouter aux favoris.
-source: 85c6661b220f
+source: ee48714c4ed0
 ---
 
 ![Une conversation avec une réponse, des réactions et un sondage](shot:messages)
@@ -91,6 +91,7 @@ Clique sur **+** puis **Importer un fichier**, fais glisser des fichiers dans la
 - Avant d'envoyer, tu peux **Marquer comme spoiler** ou **Ajouter un texte alternatif** : une description pour les personnes qui utilisent un lecteur d'écran.
 - Les images s'ouvrent en grand quand on clique dessus. Les vidéos et l'audio se lisent directement dans la discussion.
 - Les fichiers musicaux affichent le titre, l'artiste, l'album et la pochette du morceau, d'après les tags du fichier.
+- Pour garder un fichier, utilise **Télécharger** dessus, ou **Enregistrer sur l'appareil** dans son menu. Dans l'app iPhone, le fichier arrive d'abord sur ton téléphone, puis la feuille de partage s'ouvre : choisis **Enregistrer l'image**, **Enregistrer la vidéo** ou **Enregistrer dans Fichiers**. Si l'enregistrement échoue, Parley te dit pourquoi.
 - **Copier le lien** sur un fichier donne un lien qui marche un jour ou deux, puis s'arrête, pour qu'un fichier venu d'une conversation privée ne reste pas ouvert à tous ceux qui ont le lien. Pour partager un fichier plus longtemps, transfère le message ou renvoie le fichier.
 
 ## Messages vocaux

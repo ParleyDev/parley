@@ -2,7 +2,7 @@
 title: Mensagens
 section: Conversando
 summary: Escreva, formate, mencione, reaja, responda, anexe arquivos, crie enquetes, agende e salve mensagens.
-source: 85c6661b220f
+source: ee48714c4ed0
 ---
 
 ![Uma conversa com uma resposta, reações e uma enquete](shot:messages)
@@ -91,6 +91,7 @@ Clique em **+** e em **Enviar um arquivo**, arraste arquivos para o chat ou cole
 - Antes de enviar, você pode usar **Marcar como spoiler** ou **Adicionar texto alternativo**: uma descrição para quem usa leitor de tela.
 - As imagens abrem em tamanho real ao clicar. Vídeos e áudios tocam direto no chat.
 - Arquivos de música mostram o título, o artista, o álbum e a capa da música, a partir das tags do próprio arquivo.
+- Para guardar um arquivo, use **Baixar** nele, ou **Salvar no dispositivo** no menu dele. No app para iPhone o arquivo é baixado primeiro para o seu telefone e depois a folha de compartilhamento abre: escolha **Salvar Imagem**, **Salvar Vídeo** ou **Salvar em Arquivos**. Se não for possível salvar, o Parley diz o motivo.
 - **Copiar link** em um arquivo gera um link que funciona por um ou dois dias e depois para, para que um arquivo de uma conversa privada não fique aberto a qualquer pessoa que tenha o link. Para compartilhar um arquivo por mais tempo, encaminhe a mensagem ou envie o arquivo de novo.
 
 ## Mensagens de voz

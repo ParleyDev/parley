@@ -2,7 +2,7 @@
 title: Berichten
 section: Praten
 summary: Berichten schrijven, opmaken, iemand vermelden, reageren, antwoorden, bestanden toevoegen, peilingen houden, berichten inplannen en als bladwijzer opslaan.
-source: 85c6661b220f
+source: ee48714c4ed0
 ---
 
 ![Een gesprek met een antwoord, reacties en een peiling](shot:messages)
@@ -91,6 +91,7 @@ Klik op **+** en **Bestand uploaden**, sleep bestanden naar de chat, of plak ze.
 - Voor het versturen kun je **Als spoiler markeren** of **Alt-tekst toevoegen**: een beschrijving voor mensen die een schermlezer gebruiken.
 - Afbeeldingen openen op ware grootte als je erop klikt. Video's en audio spelen direct in de chat af.
 - Muziekbestanden tonen de titel, artiest, het album en de hoes van het nummer, uit de tags van het bestand zelf.
+- Om een bestand te bewaren, gebruik je **Downloaden** erop, of **Opslaan op apparaat** in het menu ervan. In de iPhone-app komt het bestand eerst op je telefoon, daarna opent het deelvenster: kies **Bewaar afbeelding**, **Bewaar video** of **Bewaar in Bestanden**. Lukt het opslaan niet, dan vertelt Parley waarom.
 - **Link kopiëren** bij een bestand geeft een link die een dag of twee werkt en daarna niet meer, zodat een bestand uit een privégesprek niet open blijft voor iedereen die de link heeft. Wil je een bestand langer delen, stuur dan het bericht door of verstuur het bestand opnieuw.
 
 ## Spraakberichten

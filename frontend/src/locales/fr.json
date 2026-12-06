@@ -3998,6 +3998,8 @@
 "GUEST": "INVITÉ",
 "Gain": "Gain",
 "Getting {name}…": "Récupération de {name}…",
+"Raise your hand, smarter invites and quieter notifications": "Lever la main, des invitations plus malignes et des notifications plus calmes",
+"Couldn’t save {name}: {why}": "Impossible d’enregistrer {name} : {why}",
 "Go there": "Y aller",
 "Go to": "Aller à",
 "Go to message": "Aller au message",

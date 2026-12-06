@@ -2,7 +2,7 @@
 title: Wiadomości
 section: Rozmowy
 summary: Pisz, formatuj, wzmiankuj, reaguj, odpowiadaj, dołączaj pliki, twórz ankiety, planuj wiadomości i dodawaj je do zakładek.
-source: 85c6661b220f
+source: ee48714c4ed0
 ---
 
 ![Rozmowa z odpowiedzią, reakcjami i ankietą](shot:messages)
@@ -91,6 +91,7 @@ Kliknij **+** i **Prześlij plik**, przeciągnij pliki na czat albo je wklej.
 - Przed wysłaniem możesz użyć opcji **Oznacz jako spoiler** lub **Dodaj tekst alternatywny**: opis dla osób korzystających z czytników ekranu.
 - Obrazy po kliknięciu otwierają się w pełnym rozmiarze. Filmy i dźwięk odtwarzają się bezpośrednio na czacie.
 - Pliki muzyczne pokazują tytuł utworu, wykonawcę, album i okładkę, odczytane z tagów samego pliku.
+- Aby zachować plik, użyj na nim **Pobierz** albo **Zapisz na urządzeniu** w jego menu. W aplikacji na iPhone'a plik najpierw trafia na telefon, a potem otwiera się arkusz udostępniania: wybierz **Zachowaj obrazek**, **Zachowaj wideo** lub **Zachowaj w Plikach**. Jeśli nie da się go zapisać, Parley powie dlaczego.
 - **Kopiuj link** przy pliku daje link, który działa dzień lub dwa, a potem przestaje, żeby plik z prywatnej rozmowy nie pozostawał dostępny dla każdego, kto ma link. Aby udostępnić plik na dłużej, przekaż wiadomość dalej albo wyślij plik jeszcze raz.
 
 ## Wiadomości głosowe

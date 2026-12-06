@@ -2,7 +2,7 @@
 title: Mesajlar
 section: Konuşmak
 summary: Mesaj yaz, biçimlendir, birinden bahset, tepki ver, yanıtla, dosya ekle, anket yap, mesajları zamanla ve yer imlerine ekle.
-source: 85c6661b220f
+source: ee48714c4ed0
 ---
 
 ![Yanıt, tepkiler ve anket içeren bir sohbet](shot:messages)
@@ -91,6 +91,7 @@ Bir mesaja sağ tıkla, **⋯** düğmesine tıkla ya da telefonda basılı tut.
 - Göndermeden önce **Spoiler olarak işaretle** ya da **Alternatif metin ekle** diyebilirsin: ekran okuyucu kullananlar için bir açıklama.
 - Resimler tıklandığında tam boyutta açılır. Videolar ve sesler doğrudan sohbette oynar.
 - Müzik dosyaları, dosyanın kendi etiketlerinden şarkının adını, sanatçısını, albümünü ve kapak resmini gösterir.
+- Bir dosyayı saklamak için üzerindeki **İndir**'i ya da menüsündeki **Cihaza Kaydet**'i kullan. iPhone uygulamasında dosya önce telefonuna iner, ardından paylaşım sayfası açılır: **Görüntüyü Kaydet**, **Videoyu Kaydet** ya da **Dosyalar'a Kaydet**'i seç. Kaydedilemezse Parley nedenini söyler.
 - Bir dosyadaki **Bağlantıyı Kopyala**, bir iki gün çalışıp sonra çalışmayan bir bağlantı verir; böylece özel bir sohbetteki dosya, bağlantıya sahip herkese açık kalmaz. Bir dosyayı daha uzun süre paylaşmak için mesajı ilet ya da dosyayı yeniden gönder.
 
 ## Sesli mesajlar

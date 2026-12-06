@@ -7,6 +7,8 @@ import { ParleyShare } from './shareIn'
 import { t } from './i18n'
 import { desktop, desktopBridge } from './desktop'
 import { useStore } from '../store'
+import { api, getToken } from './api'
+import { linkExpiry } from './attachmentLinks'
 
 /** The attachment URL that asks the server for a download (Content-Disposition: attachment). */
 export const downloadUrl = (url: string) => { const u = new URL(url, location.href); u.searchParams.set('download', '1'); return u.href }
@@ -50,10 +52,35 @@ const shareable = (f: File) => !!navigator.share && !!navigator.canShare?.({ fil
  * when it arrives (a fresh tap); one too big to hold opens.
  */
 export async function saveFile(url: string, name: string) {
+  // Buttons call this without waiting on it: a failure says so here, rather than vanishing.
+  try { await saveFileNow(url, name) } catch (e) {
+    useStore.getState().pushToast(t('Couldn’t save {name}: {why}', { name: name || t('File'), why: (e as Error)?.message || t('That didn’t work') }), 'error')
+  }
+}
+
+/** The file's address for the phone's own downloader, which has none of the web view's cookies: a link signed long
+ *  enough ago to have run out is swapped for a fresh one, and a file on this server goes with the login (a file in an
+ *  age-restricted channel opens to nothing else). */
+async function forDownload(url: string): Promise<{ url: string; headers: Record<string, string> }> {
+  const at = new URL(absoluteUrl(url))
+  // On this server, as the path the store holds it (`/api/attachments/…`).
+  let u = at.origin === location.origin ? at.pathname + at.search : at.href
+  const ex = linkExpiry(u)
+  const id = /^\/api\/attachments\/([0-9a-f-]{36})\//.exec(u)?.[1]
+  if (id && ex && ex - Date.now() < 3600_000) {
+    try { const [f] = await api.post<{ id: string; url: string }[]>('/attachments/urls', { ids: [id] }); if (f?.url) u = f.url } catch { /* try the old one */ }
+  }
+  const abs = absoluteUrl(u)
+  const token = getToken()
+  const own = new URL(abs).origin === location.origin && new URL(abs).pathname.startsWith('/api/')
+  return { url: abs, headers: own && token ? { Authorization: `Bearer ${token}` } : {} }
+}
+
+async function saveFileNow(url: string, name: string) {
   if (isNative() && nativePlatform() === 'ios') {
     // The sheet opens once the whole file is on the phone, which for a video takes a while: say it has started.
     useStore.getState().pushToast(t('Getting {name}…', { name: name || t('File') }))
-    try { await ParleyShare.save({ url: absoluteUrl(url), name: name || 'file' }); return } catch (e) {
+    try { await ParleyShare.save({ ...(await forDownload(url)), name: name || 'file' }); return } catch (e) {
       // An app build from before `save`: as in Safari, below.
       if ((e as { code?: string }).code !== 'UNIMPLEMENTED') throw e
     }
