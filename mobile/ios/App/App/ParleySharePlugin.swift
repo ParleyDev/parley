@@ -88,24 +88,30 @@ public class ParleySharePlugin: CAPPlugin, CAPBridgedPlugin {
         return vc
     }
 
-    /// Shows the sheet; while something is still opening or closing (a menu, the previous sheet, the photo viewer)
-    /// UIKit refuses a new one, so it tries again for a few seconds before giving up.
+    /// Shows the sheet. While something is still opening or closing (a menu, the previous sheet, the photo viewer) it
+    /// waits, for a few seconds at most. It asks UIKit only once: a sheet asked for during an animation can be queued
+    /// and shown later rather than refused, so asking again showed it several times.
     private func present(_ file: URL, removing dir: URL, _ call: CAPPluginCall, attempt: Int = 0) {
-        let retry = {
+        guard let vc = front(), !vc.isBeingPresented, !vc.isBeingDismissed, vc.transitionCoordinator == nil,
+              UIApplication.shared.applicationState == .active else {
             if attempt < 12 {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { self.present(file, removing: dir, call, attempt: attempt + 1) }
             } else {
                 try? FileManager.default.removeItem(at: dir)
                 call.reject("The save sheet could not be shown")
             }
+            return
         }
-        guard let vc = front() else { retry(); return }
-        if vc.isBeingPresented || vc.isBeingDismissed || vc.transitionCoordinator != nil || UIApplication.shared.applicationState != .active { retry(); return }
         let sheet = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+        // The call ends once: when the sheet closes, or if it still hasn't appeared after a few seconds.
+        var settled = false
+        var shown = false
         // The file stays put when the sheet closes: Save to Files closes the sheet first and only then shows its own
         // picker, which still needs the file (removing it here made that picker open and close at once). Earlier
         // saves are cleared out by the next one (SaveDownloads.sweep).
         sheet.completionWithItemsHandler = { _, completed, _, _ in
+            if settled { return }
+            settled = true
             call.resolve(["done": completed])
         }
         // iPad: the sheet is a popover, from the middle of the screen.
@@ -114,10 +120,11 @@ public class ParleySharePlugin: CAPPlugin, CAPBridgedPlugin {
             pop.sourceRect = CGRect(x: vc.view.bounds.midX, y: vc.view.bounds.midY, width: 0, height: 0)
             pop.permittedArrowDirections = []
         }
-        vc.present(sheet, animated: true)
-        if sheet.presentingViewController == nil {
-            sheet.completionWithItemsHandler = nil
-            retry()
+        vc.present(sheet, animated: true) { shown = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+            if settled || shown || sheet.presentingViewController != nil { return }
+            settled = true
+            call.reject("The save sheet could not be shown")
         }
     }
 

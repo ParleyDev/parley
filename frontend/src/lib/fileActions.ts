@@ -52,11 +52,17 @@ const shareable = (f: File) => !!navigator.share && !!navigator.canShare?.({ fil
  * when it arrives (a fresh tap); one too big to hold opens.
  */
 export async function saveFile(url: string, name: string) {
+  // A big file takes a while to come down before anything shows: another tap meanwhile is the same save, not a second
+  // download and a second sheet.
+  const key = absoluteUrl(url).replace(/[?#].*$/, '')
+  if (saving.has(key)) return
+  saving.add(key)
   // Buttons call this without waiting on it: a failure says so here, rather than vanishing.
   try { await saveFileNow(url, name) } catch (e) {
     useStore.getState().pushToast(t('Couldn’t save {name}: {why}', { name: name || t('File'), why: (e as Error)?.message || t('That didn’t work') }), 'error')
-  }
+  } finally { saving.delete(key) }
 }
+const saving = new Set<string>()
 
 /** The file's address for the phone's own downloader, which has none of the web view's cookies: a link signed long
  *  enough ago to have run out is swapped for a fresh one, and a file on this server goes with the login (a file in an
