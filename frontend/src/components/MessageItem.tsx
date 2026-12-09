@@ -102,6 +102,14 @@ export default function MessageItem({ message: m, grouped, isOwn, onReply, reply
   const setTappedMessage = useStore((s) => s.setTappedMessage)
   // Avatars and decorations play while the message is hovered, focused, tapped (phones) or flashed after a jump.
   const [hovering, motionBind] = useHoverMotion()
+  // The hover toolbar sits above the message (over the gap and the one before), not on its text; at the top of the
+  // scrolled list there's no room above, so there it drops inside.
+  const [toolsInside, setToolsInside] = useState(false)
+  const placeTools = (row: HTMLElement) => {
+    let box: HTMLElement | null = row.parentElement
+    while (box && !/(auto|scroll)/.test(getComputedStyle(box).overflowY)) box = box.parentElement
+    setToolsInside(row.getBoundingClientRect().top - (box?.getBoundingClientRect().top ?? 0) < 40)
+  }
   const [flash, setFlash] = useState(false)
   const rowRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -419,7 +427,7 @@ export default function MessageItem({ message: m, grouped, isOwn, onReply, reply
   }
   return (
     <AvatarMotion.Provider value={motion}>
-    <div ref={rowRef} {...motionBind} tabIndex={-1} aria-label={`${authorName}: ${previewText(m.content, m.channel_id).slice(0, 200)}`} onPointerDown={longPress.bind.onPointerDown} onPointerMove={longPress.bind.onPointerMove} onPointerCancel={longPress.bind.onPointerCancel} onPointerUp={(e) => { longPress.bind.onPointerUp(); onTap(e) }} data-msg-id={m.id} data-local={m.local} data-can-moderate={guildId !== undefined && has(perms, P.MANAGE_MESSAGES) ? '1' : '0'} onContextMenu={(e) => { if (m.local || m.ephemeral || longPress.isTouch()) { e.preventDefault(); return } if (!(e.target as HTMLElement).closest('a, textarea, input, [data-msg-avatar], [data-msg-author]')) ctx.open(e, contextItems(e)) }} onClick={(e) => { if (longPress.fired()) { e.preventDefault(); return } if (!(e.target as HTMLElement).closest('button, a, textarea, .uemoji, img.emoji')) setTappedMessage(tapped ? null : m.id) }} className={`group relative px-4 phone:px-3 hover:bg-bg-0/30 ${mentioned ? 'msg-mentioned' : ''} ${tapped ? 'phone:bg-bg-0/30' : ''} ${grouped || compact ? 'py-0.5' : 'msg-group-start py-0.5'} ${m.reply_to ? 'pt-1' : ''}`}>
+    <div ref={rowRef} {...motionBind} onPointerEnter={(e) => { if (e.pointerType === 'mouse') placeTools(e.currentTarget) }} tabIndex={-1} aria-label={`${authorName}: ${previewText(m.content, m.channel_id).slice(0, 200)}`} onPointerDown={longPress.bind.onPointerDown} onPointerMove={longPress.bind.onPointerMove} onPointerCancel={longPress.bind.onPointerCancel} onPointerUp={(e) => { longPress.bind.onPointerUp(); onTap(e) }} data-msg-id={m.id} data-local={m.local} data-can-moderate={guildId !== undefined && has(perms, P.MANAGE_MESSAGES) ? '1' : '0'} onContextMenu={(e) => { if (m.local || m.ephemeral || longPress.isTouch()) { e.preventDefault(); return } if (!(e.target as HTMLElement).closest('a, textarea, input, [data-msg-avatar], [data-msg-author]')) ctx.open(e, contextItems(e)) }} onClick={(e) => { if (longPress.fired()) { e.preventDefault(); return } if (!(e.target as HTMLElement).closest('button, a, textarea, .uemoji, img.emoji')) setTappedMessage(tapped ? null : m.id) }} className={`group relative px-4 phone:px-3 hover:bg-bg-0/30 ${mentioned ? 'msg-mentioned' : ''} ${tapped ? 'phone:bg-bg-0/30' : ''} ${grouped || compact ? 'py-0.5' : 'msg-group-start py-0.5'} ${m.reply_to ? 'pt-1' : ''}`}>
       <span className="pointer-events-none absolute top-1/2 z-10 -translate-y-1/2 h-8 w-8 items-center justify-center rounded-full bg-bg-4 text-text-0 shadow" style={{ right: 'calc(10px + var(--swipe-x, 0px))', opacity: 'var(--swipe-o, 0)' }} aria-hidden data-swipe-reply><Reply size={16} /></span>
       {m.interaction && (
         <div className="ml-14 mb-0.5 flex items-center gap-1.5 text-xs text-text-2 before:content-[''] before:absolute before:left-9 before:top-2 before:h-3 before:w-6 before:rounded-tl-md before:border-l-2 before:border-t-2 before:border-bg-4" data-interaction-header={m.interaction.name}>
@@ -537,7 +545,7 @@ export default function MessageItem({ message: m, grouped, isOwn, onReply, reply
       {emojiHover.tip}
       {!editing && m.local === 'failed' && <FailedActions m={m} tapped={tapped} />}
       {!editing && !m.local && !m.ephemeral && (
-        <div className={`absolute -top-3 right-4 phone:right-2 hidden group-hover:flex ${tapped ? 'phone:flex' : ''} items-center rounded-lg bg-bg-1 border border-line shadow-lg overflow-visible`}>
+        <div className={`absolute ${toolsInside ? 'top-1' : '-top-8'} phone:-top-3 right-4 phone:right-2 z-10 hidden group-hover:flex ${tapped ? 'phone:flex' : ''} items-center rounded-lg bg-bg-1 border border-line shadow-lg overflow-visible`} data-msg-tools={toolsInside ? 'inside' : 'above'}>
           {m.pinned_at && <span className="h-8 px-1.5 flex items-center text-text-2" title={t('Pinned')}><Pin size={13} /></span>}
           {canReact && frequent.map((e) => <button key={e} title={t('React with {emoji}', { emoji: e })} onClick={() => react(e, !!m.reactions.find((r) => r.emoji === e && r.me))} className="h-8 w-8 flex items-center justify-center text-base hover:bg-bg-3 first:rounded-l-lg" data-quick-react><Emoji value={e} size={20} /></button>)}
           {canReact && <div className="relative" ref={pickerAnchor}>
