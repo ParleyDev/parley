@@ -31,7 +31,7 @@ import type { Activity, Attachment, Poll, ThreadInfo, TypingIndicator } from './
 import type { Ban, Channel, CommunitySlim, DmChannel, Draft, Emoji, Guild, GuildEvent, LayoutItem, Member, Message, PeerStatus, PrivateUser, ReadState, Relationship, RemoteMedia, Role, Sound, Sticker, StudioSession, User, UserNote, VoiceState } from './lib/types'
 import { reconcile } from './lib/layout'
 import { effective, mutedTarget, type NotifSetting } from './lib/notify'
-import { channelPerms, guildPerms } from './lib/perms'
+import { bor, channelPerms, guildPerms, P } from './lib/perms'
 import { t } from './lib/i18n'
 
 /** A picture in the image viewer's gallery (the pictures of one message). */
@@ -119,6 +119,8 @@ export interface ReadyPayload {
   community_follows?: { guild_id: string; community_ids: string[] }[]
   voice_states: VoiceState[]
   ice_servers: RTCIceServer[]
+  /** Servers this instance admin is viewing read-only without being a member (lib/observe.ts). */
+  observing?: { guild_id: string; expires_at: string }[]
 }
 
 interface State {
@@ -244,6 +246,10 @@ interface State {
   bumpAge: () => void
   // voice
   voiceStates: Record<string, VoiceState>
+  /** Servers I'm observing as an instance admin (not a member): guild id -> when the session runs out. */
+  observing: Record<string, string>
+  setObserving: (guildId: string, expiresAt: string | null) => void
+  mergeVoiceStates: (list: VoiceState[]) => void
   iceServers: RTCIceServer[]
   myVoiceChannelId: string | null
   voiceConnecting: boolean
@@ -477,6 +483,9 @@ export const useStore = create<State>((set, get) => ({
   bumpAge: () => set((s) => ({ ageTick: s.ageTick + 1 })),
   dmProfileOpen: (() => { try { return localStorage.getItem(STORAGE_PREFIX + 'dmProfile') !== '0' } catch { return true } })(),
   voiceStates: {},
+  observing: {},
+  setObserving: (guildId, expiresAt) => set((s) => { const observing = { ...s.observing }; if (expiresAt) observing[guildId] = expiresAt; else delete observing[guildId]; return { observing } }),
+  mergeVoiceStates: (list) => set((s) => { const voiceStates = { ...s.voiceStates }; list.forEach((v) => (voiceStates[v.user_id] = v)); return { voiceStates } }),
   iceServers: [],
   myVoiceChannelId: null,
   voiceConnecting: false,
@@ -515,7 +524,7 @@ export const useStore = create<State>((set, get) => ({
     set({
       token: null, user: null, ready: false, connected: false, guilds: {}, guildOrder: [], guildLayout: [], channels: {}, dms: {}, relationships: {},
       members: {}, membersLoaded: {}, bans: {}, bansLoaded: {}, roles: {}, emojis: {}, stickers: {}, bookmarks: {}, mentionCounts: {}, notifSettings: {}, messages: {}, hasMore: {}, online: {}, idle: {}, users: {}, typing: {}, typingStyles: {}, readStates: {}, lastMessageId: {}, modal: null,
-      voiceStates: {}, myVoiceChannelId: null, voiceConnecting: false, callStatus: CALL_IDLE, micLost: false, deviceOffer: null, speaking: {}, peerStatus: {}, localCamera: null, localScreen: null, remoteMedia: {}, watching: {},
+      voiceStates: {}, observing: {}, myVoiceChannelId: null, voiceConnecting: false, callStatus: CALL_IDLE, micLost: false, deviceOffer: null, speaking: {}, peerStatus: {}, localCamera: null, localScreen: null, remoteMedia: {}, watching: {},
     })
   },
 
@@ -1049,6 +1058,9 @@ export const useStore = create<State>((set, get) => ({
   },
   markRead: async (channelId) => {
     const s = get()
+    // Observing never leaves a trace in the server: no read state, so no read receipts.
+    const gid = s.channels[channelId]?.guild_id
+    if (gid && s.observing[gid]) return
     const last = s.lastMessageId[channelId], read = s.readStates[channelId]
     // Only ever forward: a device that missed newer messages must not move the pointer (and others' "seen") back.
     if (!last || (read && read >= last)) return
@@ -1148,7 +1160,11 @@ export function voiceParticipants(s: Pick<State, 'voiceStates'>, channelId: stri
   return Object.values(s.voiceStates).filter((v) => v.channel_id === channelId)
 }
 
-type PermState = Pick<State, 'guilds' | 'roles' | 'members' | 'user' | 'channels'> & Partial<Pick<State, 'viewAs'>>
+type PermState = Pick<State, 'guilds' | 'roles' | 'members' | 'user' | 'channels'> & Partial<Pick<State, 'viewAs' | 'observing'>>
+
+/** What an observing admin may do in every channel (mirrors perms::OBSERVE_PERMS): look, never act. */
+export const OBSERVE_PERMS = bor(P.VIEW_CHANNEL, P.READ_MESSAGE_HISTORY)
+const observingOnly = (s: PermState, guildId: string) => !!s.observing?.[guildId] && !!s.user && !s.members[guildId]?.[s.user.id]
 
 /** Permission context for me in a server, honouring View Server as Role (not owner, only those roles, no timeout). */
 function myCtx(s: PermState, guildId: string) {
@@ -1162,6 +1178,7 @@ function myCtx(s: PermState, guildId: string) {
 
 /** My guild-wide permissions (0 when not a member or not loaded). */
 export function myGuildPerms(s: PermState, guildId: string): number {
+  if (observingOnly(s, guildId)) return OBSERVE_PERMS
   const ctx = myCtx(s, guildId)
   if (!ctx || !s.user) return 0
   return guildPerms(ctx, s.user.id)
@@ -1172,6 +1189,7 @@ export function myChannelPerms(s: PermState, channelId: string): number {
   const c = s.channels[channelId]
   if (!c) return s.user ? ALL_PERMS : 0
   if (!c.guild_id) return ALL_PERMS
+  if (observingOnly(s, c.guild_id)) return OBSERVE_PERMS
   const ctx = myCtx(s, c.guild_id)
   if (!ctx || !s.user) return 0
   return channelPerms(ctx, s.user.id, c)

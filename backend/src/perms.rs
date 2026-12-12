@@ -150,6 +150,20 @@ pub struct GuildCtx {
     pub mfa_missing: HashSet<Uuid>,
     /// Guest accounts among the members (they get GUEST_STRIP'd base permissions).
     pub guests: HashSet<Uuid>,
+    /// Instance admins observing this server right now (`admin_observations`). Never members: `base` is None for them.
+    /// They only receive content events (`audience`) and read through `observer_read`-gated handlers.
+    pub observers: HashSet<Uuid>,
+}
+
+/// What an observing admin may do in every channel of the server, private ones included: look, never act.
+pub const OBSERVE_PERMS: u64 = VIEW_CHANNEL | READ_MESSAGE_HISTORY;
+
+/// SQL: admins observing a server now (`$1` = guild id).
+const LIVE_OBSERVERS: &str = "SELECT admin_id FROM admin_observations WHERE guild_id = $1 AND ended_at IS NULL AND expires_at > now()";
+
+/// Is `user` observing this server right now?
+pub async fn is_observing(db: &PgPool, guild_id: Uuid, user: Uuid) -> AppResult<bool> {
+    Ok(sqlx::query_as::<_, (bool,)>(&format!("SELECT EXISTS ({LIVE_OBSERVERS} AND admin_id = $2)")).bind(guild_id).bind(user).fetch_one(db).await?.0)
 }
 
 /// Powers that need two-factor authentication when a server requires it (Discord's list, as far as Parley has them).
@@ -198,7 +212,9 @@ impl GuildCtx {
             sqlx::query_as::<_, (Uuid,)>(&format!("SELECT m.user_id FROM guild_members m JOIN users u ON u.id = m.user_id WHERE m.guild_id = $1 AND NOT {MFA_SATISFIED}"))
                 .bind(guild_id).fetch_all(db).await?.into_iter().map(|r| r.0).collect()
         } else { HashSet::new() };
-        Ok(Self { guild, roles, member_roles, members, timed_out, mfa_missing, guests })
+        let observers: HashSet<Uuid> = sqlx::query_as::<_, (Uuid,)>(LIVE_OBSERVERS).bind(guild_id).fetch_all(db).await?
+            .into_iter().map(|r| r.0).filter(|u| !members.contains(u)).collect();
+        Ok(Self { guild, roles, member_roles, members, timed_out, mfa_missing, guests, observers })
     }
 
     pub fn is_member(&self, user: Uuid) -> bool {
@@ -384,12 +400,13 @@ pub async fn channel_perms(db: &PgPool, channel: &Channel, user: Uuid) -> AppRes
     Ok((ctx, p))
 }
 
-/// Every member who can see this guild channel.
+/// Every member who can see this guild channel, plus any admin observing the server (who sees every channel).
 pub fn audience(ctx: &GuildCtx, channel: &Channel) -> Vec<Uuid> {
     ctx.members
         .iter()
         .copied()
         .filter(|u| ctx.base(*u).map(|b| has(ctx.in_channel(*u, b, &channel.overwrites), VIEW_CHANNEL)).unwrap_or(false))
+        .chain(ctx.observers.iter().copied())
         .collect()
 }
 
@@ -666,6 +683,7 @@ mod tests {
             widget_invite: String::new(),
             invite_splash_url: None,
             theme: None,
+            landing_channel_id: None,
         };
         let mut everyone = role(gid, 0, DEFAULT_EVERYONE);
         everyone.id = gid; // @everyone shares the guild id
@@ -674,7 +692,7 @@ mod tests {
         let admin_role = role(gid, 3, ADMINISTRATOR);
         let (m, v, a) = (mod_role.id, vip_role.id, admin_role.id);
         let roles = [everyone, mod_role, vip_role, admin_role].into_iter().map(|r| (r.id, r)).collect();
-        let ctx = GuildCtx { guild, roles, member_roles: HashMap::new(), members: HashSet::from([owner]), timed_out: HashSet::new(), mfa_missing: HashSet::new(), guests: HashSet::new() };
+        let ctx = GuildCtx { guild, roles, member_roles: HashMap::new(), members: HashSet::from([owner]), timed_out: HashSet::new(), mfa_missing: HashSet::new(), guests: HashSet::new(), observers: HashSet::new() };
         Fx { ctx, owner, mod_role: m, vip_role: v, admin_role: a }
     }
 
@@ -700,6 +718,18 @@ mod tests {
         let fx = fixture();
         assert_eq!(fx.ctx.base(Uuid::now_v7()), None);
         assert!(!fx.ctx.is_member(Uuid::now_v7()));
+    }
+
+    #[test]
+    fn observer_is_never_a_member() {
+        // An observing admin reads through dedicated handlers only: every permission check that goes through `base`
+        // (posting, reacting, voice, acks, moderation) must still see a stranger.
+        let mut fx = fixture();
+        let admin = Uuid::now_v7();
+        fx.ctx.observers.insert(admin);
+        assert_eq!(fx.ctx.base(admin), None);
+        assert!(!fx.ctx.is_member(admin));
+        assert_eq!(OBSERVE_PERMS & !(VIEW_CHANNEL | READ_MESSAGE_HISTORY), 0);
     }
 
     #[test]

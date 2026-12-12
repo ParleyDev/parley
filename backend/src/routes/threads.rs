@@ -7,7 +7,7 @@ use crate::{
     error::{AppError, AppResult},
     models::{Channel, Message, ThreadRef},
     perms::{self, has},
-    routes::{channels::{fetch_message, require_channel_perms, target_for}, guilds::CHANNEL_COLS},
+    routes::{channels::{fetch_message, require_channel_perms, require_channel_read, target_for}, guilds::CHANNEL_COLS},
     state::AppState,
 };
 use axum::{
@@ -268,7 +268,7 @@ struct ListQuery {
 /// Threads of a text/forum channel: active by default, `?archived=true` for the archive; pinned posts first,
 /// then newest activity (or newest created with `sort=created`); `tag=` filters forum posts.
 async fn list(State(state): State<AppState>, AuthUser(uid): AuthUser, Path(id): Path<Uuid>, Query(q): Query<ListQuery>) -> AppResult<Json<Vec<ThreadInfo>>> {
-    require_channel_perms(&state.db, id, uid).await?;
+    require_channel_read(&state.db, id, uid).await?;
     let order = if q.sort == "created" { "c.created_at DESC" } else { "COALESCE((SELECT MAX(m.created_at) FROM messages m WHERE m.channel_id = c.id), c.created_at) DESC" };
     Ok(Json(
         sqlx::query_as::<_, ThreadInfo>(&format!("{THREAD_SELECT} WHERE c.parent_id = $1 AND (t.archived_at IS NOT NULL) = $2 AND ($3::uuid IS NULL OR EXISTS (SELECT 1 FROM thread_tags tt WHERE tt.thread_id = c.id AND tt.tag_id = $3))
@@ -284,7 +284,7 @@ async fn list(State(state): State<AppState>, AuthUser(uid): AuthUser, Path(id): 
 
 /// One thread with its root message (hydrated), for the thread panel header.
 async fn show(State(state): State<AppState>, AuthUser(uid): AuthUser, Path((id, tid)): Path<(Uuid, Uuid)>) -> AppResult<Json<Value>> {
-    let (t, _) = require_channel_perms(&state.db, tid, uid).await?;
+    let (t, _) = require_channel_read(&state.db, tid, uid).await?;
     if t.kind != "thread" || t.parent_id != Some(id) {
         return Err(AppError::NotFound("Thread not found".into()));
     }
@@ -475,7 +475,7 @@ fn clean_tag(name: &str) -> AppResult<String> {
 }
 
 async fn list_tags(State(state): State<AppState>, AuthUser(uid): AuthUser, Path(id): Path<Uuid>) -> AppResult<Json<Vec<ForumTag>>> {
-    require_channel_perms(&state.db, id, uid).await?;
+    require_channel_read(&state.db, id, uid).await?;
     Ok(Json(sqlx::query_as::<_, ForumTag>("SELECT id, channel_id, name, emoji, position FROM forum_tags WHERE channel_id = $1 ORDER BY position, name").bind(id).fetch_all(&state.db).await?))
 }
 

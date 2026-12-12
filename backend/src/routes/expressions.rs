@@ -120,7 +120,7 @@ async fn broadcast_stickers(state: &AppState, guild_id: Uuid) -> AppResult<()> {
 // ---------- emoji ----------
 
 async fn list_emojis(State(state): State<AppState>, AuthUser(uid): AuthUser, Path(id): Path<Uuid>) -> AppResult<Json<Vec<Emoji>>> {
-    require_member(&state.db, id, uid).await?;
+    crate::routes::guilds::require_member_or_observer(&state.db, id, uid).await?;
     Ok(Json(emojis_for_guilds(&state.db, &[id]).await?))
 }
 
@@ -228,7 +228,7 @@ fn clean_sticker(name: &str, description: &str, tags: &str) -> AppResult<(String
 }
 
 async fn list_stickers(State(state): State<AppState>, AuthUser(uid): AuthUser, Path(id): Path<Uuid>) -> AppResult<Json<Vec<Sticker>>> {
-    require_member(&state.db, id, uid).await?;
+    crate::routes::guilds::require_member_or_observer(&state.db, id, uid).await?;
     Ok(Json(stickers_for_guilds(&state.db, &[id]).await?))
 }
 

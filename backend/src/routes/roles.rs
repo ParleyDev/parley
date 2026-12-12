@@ -33,7 +33,7 @@ async fn catalogue() -> Json<serde_json::Value> {
 }
 
 async fn list_roles(State(state): State<AppState>, AuthUser(uid): AuthUser, Path(id): Path<Uuid>) -> AppResult<Json<Vec<Role>>> {
-    perms::guild_perms(&state.db, id, uid).await?;
+    crate::routes::guilds::require_member_or_observer(&state.db, id, uid).await?;
     Ok(Json(perms::list_roles(&state.db, id).await?))
 }
 
@@ -172,7 +172,7 @@ async fn duplicate_role(State(state): State<AppState>, AuthUser(uid): AuthUser, 
 
 /// How many members hold each role (for Server Settings › Roles).
 async fn role_counts(State(state): State<AppState>, AuthUser(uid): AuthUser, Path(id): Path<Uuid>) -> AppResult<Json<std::collections::HashMap<Uuid, i64>>> {
-    perms::guild_perms(&state.db, id, uid).await?;
+    crate::routes::guilds::require_member_or_observer(&state.db, id, uid).await?;
     let rows: Vec<(Uuid, i64)> = sqlx::query_as("SELECT role_id, COUNT(*) FROM member_roles WHERE guild_id = $1 GROUP BY role_id").bind(id).fetch_all(&state.db).await?;
     Ok(Json(rows.into_iter().collect()))
 }

@@ -64,6 +64,20 @@ pub async fn require_member(db: &PgPool, guild_id: Uuid, user_id: Uuid) -> AppRe
     match g { Some(g) => Ok(g), None => Err(crate::routes::server_deletion::unavailable(db, guild_id).await) }
 }
 
+/// Read-only server access for GET handlers an observing instance admin may also use (`admin_observe`): members, and
+/// admins observing it right now. Returns the server and whether the caller is observing (not a member).
+pub async fn require_member_or_observer(db: &PgPool, guild_id: Uuid, user_id: Uuid) -> AppResult<(Guild, bool)> {
+    match require_member(db, guild_id, user_id).await {
+        Ok(g) => Ok((g, false)),
+        Err(e) => {
+            if !perms::is_observing(db, guild_id, user_id).await? { return Err(e) }
+            let g = sqlx::query_as::<_, Guild>(&format!("SELECT {GUILD_COLS} FROM guilds WHERE id = $1 AND state = 'active'"))
+                .bind(guild_id).fetch_optional(db).await?;
+            g.map(|g| (g, true)).ok_or(e)
+        }
+    }
+}
+
 pub async fn require_owner(db: &PgPool, guild_id: Uuid, user_id: Uuid) -> AppResult<Guild> {
     let g = require_member(db, guild_id, user_id).await?;
     if g.owner_id != user_id {
@@ -187,7 +201,7 @@ async fn get_guild(
     AuthUser(uid): AuthUser,
     Path(id): Path<Uuid>,
 ) -> AppResult<Json<Guild>> {
-    Ok(Json(require_member(&state.db, id, uid).await?))
+    Ok(Json(require_member_or_observer(&state.db, id, uid).await?.0))
 }
 
 #[derive(Deserialize)]
@@ -471,8 +485,8 @@ async fn list_channels(
     AuthUser(uid): AuthUser,
     Path(id): Path<Uuid>,
 ) -> AppResult<Json<Vec<Channel>>> {
-    require_member(&state.db, id, uid).await?;
-    Ok(Json(perms::visible_channels(&state.db, id, uid).await?))
+    let (_, observing) = require_member_or_observer(&state.db, id, uid).await?;
+    Ok(Json(if observing { perms::guild_channels(&state.db, id).await? } else { perms::visible_channels(&state.db, id, uid).await? }))
 }
 
 #[derive(Deserialize)]
@@ -577,7 +591,7 @@ async fn list_members(
     AuthUser(uid): AuthUser,
     Path(id): Path<Uuid>,
 ) -> AppResult<Json<Vec<Member>>> {
-    require_member(&state.db, id, uid).await?;
+    require_member_or_observer(&state.db, id, uid).await?;
     let mut ms = sqlx::query_as::<_, Member>(
         "SELECT m.guild_id, m.user_id, m.nickname, m.joined_at, u.username, u.display_name, u.avatar_url, u.status, u.custom_status, m.timeout_until, m.rules_accepted_at, m.mute, m.deaf, u.avatar_decoration, u.clan_tag, u.name_primary, u.name_accent, u.name_style, u.nameplate, m.quarantined, m.flags, m.guild_avatar, m.guild_banner, m.guild_bio, m.guild_pronouns
          FROM guild_members m JOIN users u ON u.id = m.user_id WHERE m.guild_id = $1 AND u.account_state = 'active' ORDER BY u.display_name",

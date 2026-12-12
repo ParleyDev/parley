@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '../store'
 import { api, ApiError } from '../lib/api'
+import { loadObserved } from '../lib/observe'
 import GuildBar from '../components/GuildBar'
 import ChannelSidebar from '../components/ChannelSidebar'
 import DmSidebar from '../components/DmSidebar'
@@ -253,7 +254,15 @@ function MissingGuild({ guildId }: { guildId: string }) {
   const [gone, setGone] = useState<boolean | null>(null)
   useEffect(() => {
     if (!guildId || guildId === '@me') { setGone(false); return }
-    api.get(`/guilds/${guildId}`).then(() => setGone(false)).catch((e) => setGone(e instanceof ApiError && e.code === 'server_unavailable'))
+    api.get(`/guilds/${guildId}`).then(async () => {
+      // Reachable but not in my list: a server I'm observing as an admin (lib/observe.ts) that hasn't loaded yet.
+      if (useStore.getState().user?.is_admin) {
+        const live = await api.get<{ guild_id: string; expires_at: string }[]>('/admin/observations').catch(() => [])
+        const mine = live.filter((o) => o.guild_id === guildId)
+        if (mine.length) { await loadObserved(mine); return }
+      }
+      setGone(false)
+    }).catch((e) => setGone(e instanceof ApiError && e.code === 'server_unavailable'))
   }, [guildId])
   if (gone === null) return <div className="flex-1" />
   if (!gone) return <Navigate to="/channels/@me" replace />

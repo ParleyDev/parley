@@ -1,10 +1,11 @@
 import { LogoMark } from './Logo'
 import CropImg from './CropImg'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Compass, Copy, Folder, FolderInput, FolderMinus, FolderPlus, LogOut, MailCheck, Plus, Settings, Trash2, UserPlus } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Compass, Copy, Folder, FolderInput, Eye, FolderMinus, FolderPlus, LogOut, MailCheck, Plus, Settings, Trash2, UserPlus } from 'lucide-react'
 import { useState, type DragEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink, useMatch, useNavigate } from 'react-router-dom'
 import { guildMentions, guildUnread, isUnread, messageRequests, myGuildPerms, pendingCount, unreadDms, useStore } from '../store'
+import { stopObserving } from '../lib/observe'
 import Avatar from './Avatar'
 import GroupIcon from './GroupIcon'
 import { dmName, isGroup } from '../lib/dm'
@@ -43,6 +44,7 @@ export default function GuildBar() {
   const lastMessageId = useStore((s) => s.lastMessageId)
   const dms = useStore((s) => s.dms)
   const notifSettings = useStore((s) => s.notifSettings)
+  const observing = useStore((s) => s.observing)
   const hiddenChannels = useStore((s) => s.hiddenChannels)
   const communities = useStore((s) => s.communities)
   const communityFollows = useStore((s) => s.communityFollows)
@@ -123,13 +125,14 @@ export default function GuildBar() {
         {ind === 'top' && <span className="absolute -top-1.5 left-2 right-2 h-0.5 rounded bg-white" data-drop-line="before" />}
         {ind === 'bottom' && <span className="absolute -bottom-1.5 left-2 right-2 h-0.5 rounded bg-white" data-drop-line="after" />}
         <NavLink to={`/channels/${g.id}`} className={`group relative block ${drag === g.id ? 'opacity-40' : ''}`} draggable onDragStart={startDrag(g.id)} onDragEnd={endDrag}
-          onContextMenu={(e) => ctx.open(e, [...guildMenu(g.id).slice(0, 2), ...notifEntries(g.id, 'Server', notifSettings, { suppress: true, fallback: g.default_notifications }), ...guildMenu(g.id).slice(2), ...layoutMenu(g.id)])} data-guild-icon={g.id} data-in-folder={inFolder ? 'true' : undefined} data-muted={mutedOf(g.id) ? 'true' : undefined}>
+          onContextMenu={(e) => observing[g.id] ? ctx.open(e, [{ label: t('Stop observing'), icon: <Eye size={16} />, onClick: () => void stopObserving(g.id).catch(() => {}) }]) : ctx.open(e, [...guildMenu(g.id).slice(0, 2), ...notifEntries(g.id, 'Server', notifSettings, { suppress: true, fallback: g.default_notifications }), ...guildMenu(g.id).slice(2), ...layoutMenu(g.id)])} data-guild-icon={g.id} data-in-folder={inFolder ? 'true' : undefined} data-muted={mutedOf(g.id) ? 'true' : undefined}>
           <GuildPill guild={g} active={active} unread={unreadOf(g.id)} mentions={mentionsOf(g.id)}>
             <div className={`${inFolder ? 'h-10 w-10 text-sm rounded-xl' : 'h-12 w-12 rounded-2xl'} overflow-hidden flex items-center justify-center text-white font-semibold transition-all duration-200 ${active ? '' : 'group-hover:rounded-xl'} ${!active && !unreadOf(g.id) ? 'opacity-80 group-hover:opacity-100' : ''} ${mutedOf(g.id) ? 'opacity-50' : ''} ${ind === 'mid' && !inFolder ? 'ring-2 ring-success' : ''}`}
               style={{ background: g.icon_url ? undefined : colorFor(g.id) }}>
               {g.icon_url ? <CropImg src={g.icon_url} alt="" className="h-full w-full object-cover" draggable={false} /> : initials(g.name)}
             </div>
             {mentionsOf(g.id) > 0 && <Badge n={mentionsOf(g.id)} data-guild-mentions={String(mentionsOf(g.id))} />}
+            {observing[g.id] && <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-bg-0 bg-bg-4 text-text-0" title={t('Observing')} data-guild-observing><Eye size={11} /></span>}
           </GuildPill>
         </NavLink>
       </div>

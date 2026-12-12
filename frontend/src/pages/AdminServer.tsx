@@ -1,4 +1,6 @@
-import { Network } from 'lucide-react'
+import { Eye, Network } from 'lucide-react'
+import { startObserving } from '../lib/observe'
+import { useStore } from '../store'
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
@@ -44,6 +46,13 @@ export default function ServerDetailPane() {
   const [err, setErr] = useState<string | null>(null)
   const [tab, setTab] = useState<'members' | 'overlap'>('members')
   const [filter, setFilter] = useState('')
+  const [observing, setObserving] = useState(false)
+  const pushToast = useStore((st) => st.pushToast)
+  const observe = () => {
+    if (!id) return
+    setObserving(true)
+    startObserving(id).then((cid) => navigate(cid ? `/channels/${id}/${cid}` : `/channels/${id}`)).catch((e: Error) => pushToast(e.message, 'error')).finally(() => setObserving(false))
+  }
   useEffect(() => { setO(null); setErr(null); setFilter(''); api.get<ServerOverview>(`/admin/guilds/${id}/overview`).then(setO).catch((e: Error) => setErr(e.message)) }, [id])
   if (err) return <p className="text-sm text-danger">{err}</p>
   if (!o) return <p className="text-sm text-text-2">{t('Loading…')}</p>
@@ -69,6 +78,7 @@ export default function ServerDetailPane() {
             {s.state === 'pending_deletion' && <span className="rounded bg-warn/20 px-1.5 py-0.5 text-[10px] font-bold text-warn" data-badge="pending-deletion">{t('DELETING {date}', { date: s.deletion_scheduled_for ? new Date(s.deletion_scheduled_for).toLocaleDateString() : '' })}</span>}
           </div>
         </div>
+        {s.state === 'active' && <button type="button" onClick={observe} disabled={observing} className="btn-ghost inline-flex items-center gap-1.5 py-1 text-xs" title={t('Open this server read-only without joining. Members are not told; every session and channel you open is logged.')} data-admin-observe={s.id}><Eye size={14} /> {t('Observe')}</button>}
         {net && <NetworkButton id={s.id} label={t('View in Network')} />}
       </div>
 

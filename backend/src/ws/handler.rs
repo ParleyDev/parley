@@ -121,7 +121,8 @@ async fn handle_socket(socket: WebSocket, state: AppState, user_id: Uuid, sessio
                 .into_iter()
                 .map(|r| r.0)
                 .collect();
-            let my_guilds: HashSet<Uuid> = guild_ids.into_iter().collect();
+            let mut my_guilds: HashSet<Uuid> = guild_ids.into_iter().collect();
+            my_guilds.extend(crate::routes::admin_observe::live_for(&state.db, user_id).await.into_iter().map(|r| r.0));
             let relevant: Vec<_> = missed.into_iter().filter(|ev| matches_target(&ev.target, user_id, session_id, &my_guilds)).collect();
             let last = relevant.last().map(|e| e.seq).unwrap_or(after).max(after);
             let first = crate::ws::bus::connect(&state, user_id, &platform, idle).await;
@@ -172,7 +173,10 @@ async fn handle_socket(socket: WebSocket, state: AppState, user_id: Uuid, sessio
     .unwrap_or_default();
 
     let guild_ids: Vec<Uuid> = guilds.iter().map(|g| g.id).collect();
-    let my_guilds: HashSet<Uuid> = guild_ids.iter().copied().collect();
+    let mut my_guilds: HashSet<Uuid> = guild_ids.iter().copied().collect();
+    // Servers this admin is observing (admin_observe): their events, never membership. The client loads them itself.
+    let observing = if user.is_admin { crate::routes::admin_observe::live_for(&state.db, user_id).await } else { Vec::new() };
+    my_guilds.extend(observing.iter().map(|r| r.0));
 
     // Only channels this user may view, plus every guild's roles and the user's own member rows.
     let mut channels: Vec<Channel> = Vec::new();
@@ -276,6 +280,7 @@ async fn handle_socket(socket: WebSocket, state: AppState, user_id: Uuid, sessio
             "hidden_channels": hidden.iter().map(|(g, ids)| json!({"guild_id": g, "channel_ids": ids})).collect::<Vec<_>>(),
             "last_message_ids": last_ids.iter().map(|(c, m)| json!({"channel_id": c, "message_id": m})).collect::<Vec<_>>(),
             "voice_states": voice_states,
+            "observing": observing.iter().map(|(g, e)| json!({"guild_id": g, "expires_at": e})).collect::<Vec<_>>(),
             "ice_servers": crate::routes::turn::ice_servers(&state).await,
         }
     });
@@ -445,6 +450,8 @@ fn track_membership(payload: &Value, me: Uuid, my_guilds: &mut HashSet<Uuid>) {
     let uuid = |k: &str| d.get(k).and_then(|v| v.as_str()).and_then(|s| Uuid::parse_str(s).ok());
     match t {
         "GUILD_CREATE" => { if let Some(id) = uuid("id") { my_guilds.insert(id); } }
+        "OBSERVE_START" => { if let Some(g) = uuid("guild_id") { my_guilds.insert(g); } }
+        "OBSERVE_END" => { if let Some(g) = uuid("guild_id") { my_guilds.remove(&g); } }
         "GUILD_DELETE" => { if let Some(id) = uuid("id") { my_guilds.remove(&id); } }
         "GUILD_MEMBER_REMOVE" => {
             if uuid("user_id") == Some(me) {

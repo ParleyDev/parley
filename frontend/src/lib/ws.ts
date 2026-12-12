@@ -21,6 +21,7 @@ import { onComments as onDawComments, onPresence as onDawPresence, onReconnect a
 import { isNative, registerPush } from './native'
 import { clearChannelNotifications, refreshPush } from './webpush'
 import { markJoined } from './welcome'
+import { dropObserved, loadObserved } from './observe'
 import { receive as receiveSettings } from './settingsSync'
 import { builtinUrl } from './builtinSounds'
 import { desktopNotify, notifyMessage } from './desktopNotify'
@@ -54,6 +55,8 @@ type Ev = { s?: number; i?: string } & (
   | { t: 'AGE_UPDATE'; d: object }
   | { t: 'STANDING_UPDATE'; d: object }
   | { t: 'USER_SETTINGS_UPDATE'; d: Partial<PrivateUser> }
+  | { t: 'OBSERVE_START'; d: { guild_id: string; expires_at: string } }
+  | { t: 'OBSERVE_END'; d: { guild_id: string } }
   | { t: 'GUILD_CREATE'; d: Guild & { channels: Channel[]; roles: Role[]; communities?: CommunitySlim[]; community_follows?: string[] } }
   | { t: 'GUILD_MEMBER_UPDATE'; d: Member }
   | { t: 'ROLE_UPDATE'; d: { guild_id: string; role: Role } }
@@ -246,7 +249,7 @@ function studioReconnect() {
 function handle(ev: Ev) {
   const s = useStore.getState()
   switch (ev.t) {
-    case 'READY': wsStats.ready++; if (typeof ev.s === 'number') lastSeq = ev.s; s.applyReady(ev.d); void loadThemes(); void loadCosmetics(); void loadCustomBadges(); void s.loadNotes(); void s.loadMyThreads(); void s.loadLiveEvents(); void useScheduled.getState().load(); receiveSettings(ev.d.user.client_settings); void registerPush(); void refreshPush(); voice.onReconnect(); studioReconnect(); break
+    case 'READY': wsStats.ready++; if (typeof ev.s === 'number') lastSeq = ev.s; s.applyReady(ev.d); syncObserved(ev.d.observing ?? []); void loadThemes(); void loadCosmetics(); void loadCustomBadges(); void s.loadNotes(); void s.loadMyThreads(); void s.loadLiveEvents(); void useScheduled.getState().load(); receiveSettings(ev.d.user.client_settings); void registerPush(); void refreshPush(); voice.onReconnect(); studioReconnect(); break
     // The server replayed everything we missed; state is already current, no need to rebuild it.
     case 'RESUMED': wsStats.resumed++; wsStats.replayed += ev.d.replayed; s.setConnected(true); voice.onReconnect(); retryDawSync(); break
     case 'RESYNC': lastSeq = 0; instanceId = null; socket?.close(); break
@@ -261,6 +264,7 @@ function handle(ev: Ev) {
         const ch = s.channels[ev.d.message.channel_id] ?? s.dms[ev.d.message.channel_id]
         const dmReq = s.dms[ev.d.message.channel_id]?.request_state
         if (dmReq && dmReq !== 'accepted') break // message requests wait quietly
+        if (ev.d.guild_id && s.observing[ev.d.guild_id]) break // servers I only observe never notify
         const mentioned = mentionsMe(s, ev.d.message)
         const hidden = document.visibilityState !== 'visible'
         // A community I don't follow stays quiet unless the message mentions me or replies to me.
@@ -325,6 +329,8 @@ function handle(ev: Ev) {
     // A server we weren't in yet (joined from any device or link): its welcome screen is owed.
     case 'GUILD_CREATE': if (!s.guilds[ev.d.id] && ev.d.owner_id !== s.user?.id) markJoined(ev.d.id); s.upsertGuild(ev.d); break
     case 'GUILD_UPDATE': s.upsertGuild(ev.d); break
+    case 'OBSERVE_START': void loadObserved([ev.d]); break
+    case 'OBSERVE_END': dropObserved(ev.d.guild_id); break
     case 'GUILD_EMOJIS_UPDATE': s.setGuildEmojis(ev.d.guild_id, ev.d.emojis); break
     case 'INSTANCE_UPDATE': s.setInstance(ev.d); break
     case 'THEMES_UPDATE': setThemes(ev.d.themes); break
@@ -536,3 +542,10 @@ setInterval(() => useStore.getState().pruneTyping(), 2000)
 
 declare global { interface Window { __parleyWs?: typeof wsStats; __parleyTts?: string[] } }
 if (typeof window !== 'undefined') window.__parleyWs = wsStats
+
+/** READY lists the servers this admin is still observing: drop the rest, load those. */
+function syncObserved(list: { guild_id: string; expires_at: string }[]) {
+  const live = new Set(list.map((o) => o.guild_id))
+  for (const g of Object.keys(useStore.getState().observing)) if (!live.has(g)) useStore.getState().setObserving(g, null)
+  void loadObserved(list)
+}

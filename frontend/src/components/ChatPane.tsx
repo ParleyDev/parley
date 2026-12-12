@@ -1,8 +1,10 @@
-import { ArrowDown, CheckCheck, CornerUpLeft, Hash, RotateCw, ShieldCheck, Volume2 } from 'lucide-react'
+import { ArrowDown, CheckCheck, CornerUpLeft, Eye, Hash, RotateCw, ShieldCheck, Volume2 } from 'lucide-react'
+import { startObserving, stopObserving } from '../lib/observe'
 import { openGuide } from '../lib/guide'
 import { previewText } from '../lib/desktopNotify'
 import { usePhone } from '../lib/swipe'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store'
 import { api } from '../lib/api'
 import { isLooking } from '../lib/ws'
@@ -60,6 +62,7 @@ export default function ChatPane({ channel, readOnly: lockedNote }: { channel: C
   const other = channel.guild_id === null && (channel as DmChannel).kind === 'dm' ? (channel as DmChannel).recipients?.[0] : undefined
   const readOnly = lockedNote ?? (other?.deleted ? tr("You can't send messages to this user.") : undefined)
   const official = !lockedNote && !!other?.system
+  const observedUntil = useStore((s) => (channel.guild_id ? s.observing[channel.guild_id] : undefined))
   const t = useT()
   const messages = useStore((s) => s.messages[channel.id])
   // App commands here (the / menu and the Apps menus on messages and people).
@@ -561,7 +564,7 @@ export default function ChatPane({ channel, readOnly: lockedNote }: { channel: C
       ))}
       </div>
       <div className="relative shrink-0" data-chat-bottom>
-      {official ? <OfficialBar /> : readOnly ? <div className="mx-4 mb-4 rounded-lg bg-bg-3 px-4 py-3 text-sm text-text-2" data-readonly-note>{readOnly}</div> : channel.guild_id === null && isRequest(channel as DmChannel) ? <RequestBanner dm={channel as DmChannel} /> : <Composer channel={channel} reply={reply} onCancelReply={() => setReply(null)} onSent={scrollToBottom} onResize={keepPinned} />}
+      {observedUntil ? <ObserverBar guildId={channel.guild_id!} until={observedUntil} /> : official ? <OfficialBar /> : readOnly ? <div className="mx-4 mb-4 rounded-lg bg-bg-3 px-4 py-3 text-sm text-text-2" data-readonly-note>{readOnly}</div> : channel.guild_id === null && isRequest(channel as DmChannel) ? <RequestBanner dm={channel as DmChannel} /> : <Composer channel={channel} reply={reply} onCancelReply={() => setReply(null)} onSent={scrollToBottom} onResize={keepPinned} />}
       </div>
       </div>
     </>
@@ -634,6 +637,26 @@ function ChannelIntro({ channel }: { channel: Channel | DmChannel }) {
           <p className="text-text-2">{t('This is the start of the #{name} channel.', { name: channel.name })}{channel.topic ? ` ${channel.topic}` : ''}</p>
         </>
       )}
+    </div>
+  )
+}
+
+/** In place of the message box in a server an instance admin is observing (lib/observe.ts). Only that admin sees it. */
+function ObserverBar({ guildId, until }: { guildId: string; until: string }) {
+  const t = useT()
+  const navigate = useNavigate()
+  const pushToast = useStore((s) => s.pushToast)
+  const [busy, setBusy] = useState(false)
+  const run = (f: () => Promise<unknown>) => { setBusy(true); f().catch((e: Error) => pushToast(e.message, 'error')).finally(() => setBusy(false)) }
+  return (
+    <div className="mx-4 mb-4 flex items-center gap-3 rounded-lg border border-line bg-bg-3 px-3 py-2.5 phone:flex-wrap" data-readonly-note data-observer-bar>
+      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg-4 text-text-1" aria-hidden><Eye size={20} /></span>
+      <div className="min-w-0 flex-1 phone:basis-[calc(100%-3rem)]">
+        <p className="text-sm font-semibold text-text-0">{t('Observing — read-only, not visible to this server')}</p>
+        <p className="text-xs text-text-2">{t('Ends at {time}. Every channel you open is logged.', { time: new Date(until).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) })}</p>
+      </div>
+      <button type="button" disabled={busy} onClick={() => run(() => startObserving(guildId))} className="shrink-0 rounded-md bg-bg-4 px-3 py-1.5 text-sm font-medium text-text-0 hover:brightness-110 disabled:opacity-50" data-observe-extend>{t('Extend')}</button>
+      <button type="button" disabled={busy} onClick={() => run(async () => { await stopObserving(guildId); navigate(`/admin/servers/${guildId}`) })} className="shrink-0 rounded-md bg-danger px-3 py-1.5 text-sm font-medium text-white hover:brightness-110 disabled:opacity-50" data-observe-stop>{t('Stop')}</button>
     </div>
   )
 }

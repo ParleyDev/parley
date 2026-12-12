@@ -58,6 +58,32 @@ pub async fn require_channel_perms(db: &PgPool, channel_id: Uuid, user_id: Uuid)
     Ok((c, p))
 }
 
+/// Read-only access for GET handlers that an observing instance admin may also use (`admin_observe`): the caller's own
+/// permissions when they can read the channel; otherwise, for a guild channel whose server they are observing right
+/// now, `perms::OBSERVE_PERMS` (every channel, private ones included, no age gate). Never use this for anything that
+/// writes, reacts, acks or announces the caller: those keep `require_channel*`, which observers fail.
+pub async fn require_channel_read(db: &PgPool, channel_id: Uuid, user_id: Uuid) -> AppResult<(Channel, u64)> {
+    require_channel_read_as(db, channel_id, user_id).await.map(|(c, p, _)| (c, p))
+}
+
+/// `require_channel_read`, and whether the access is an observation (not membership), for handlers that log it.
+pub async fn require_channel_read_as(db: &PgPool, channel_id: Uuid, user_id: Uuid) -> AppResult<(Channel, u64, bool)> {
+    match require_channel_perms(db, channel_id, user_id).await {
+        Err(AppError::NotFound(m)) => {
+            let mut c = sqlx::query_as::<_, Channel>(&format!("SELECT {CHANNEL_COLS} FROM channels WHERE id = $1"))
+                .bind(channel_id).fetch_optional(db).await?;
+            match c.as_mut().and_then(|c| c.guild_id.map(|g| (g, c))) {
+                Some((g, c)) if perms::is_observing(db, g, user_id).await? => {
+                    perms::attach_overwrites(db, std::slice::from_mut(c)).await?;
+                    Ok((c.clone(), perms::OBSERVE_PERMS, true))
+                }
+                _ => Err(AppError::NotFound(m)),
+            }
+        }
+        r => r.map(|(c, p)| (c, p, false)),
+    }
+}
+
 /// The channel as it appears in the channel list, WITHOUT the age check. See `require_channel_perms_listed`.
 pub async fn require_channel_listed(db: &PgPool, channel_id: Uuid, user_id: Uuid) -> AppResult<Channel> {
     Ok(require_channel_perms_listed(db, channel_id, user_id).await?.0)
@@ -479,7 +505,7 @@ pub async fn guild_system_message(state: &AppState, guild_id: Uuid, actor: Uuid,
 
 /// `GET /channels/:id/messages/:mid`: one message (message link previews).
 async fn get_message(State(state): State<AppState>, AuthUser(uid): AuthUser, Path((id, mid)): Path<(Uuid, Uuid)>) -> AppResult<Json<Message>> {
-    require_channel(&state.db, id, uid).await?;
+    require_channel_read(&state.db, id, uid).await?;
     let m = fetch_message(&state.db, mid, uid).await?;
     if m.channel_id != id {
         return Err(AppError::NotFound("Message not found".into()));
@@ -502,9 +528,10 @@ async fn list_messages(
     Path(id): Path<Uuid>,
     Query(p): Query<Pagination>,
 ) -> AppResult<Json<Vec<Message>>> {
-    let (c, perm) = require_channel_perms(&state.db, id, uid).await?;
+    let (c, perm, observing) = require_channel_read_as(&state.db, id, uid).await?;
     // Without Read Message History you only see what arrives while you're looking.
     if c.guild_id.is_some() && !has(perm, perms::READ_MESSAGE_HISTORY) { return Ok(Json(Vec::new())) }
+    if observing { crate::routes::admin_observe::log_read(&state, uid, &c).await; }
     let limit = p.limit.unwrap_or(50).clamp(1, 100);
     if let Some(anchor) = p.around {
         let half = limit / 2;
@@ -1157,7 +1184,7 @@ async fn list_reactors(
     Path((id, mid, emoji)): Path<(Uuid, Uuid, String)>,
     Query(q): Query<BurstQ>,
 ) -> AppResult<Json<Vec<serde_json::Value>>> {
-    require_channel(&state.db, id, uid).await?;
+    require_channel_read(&state.db, id, uid).await?;
     let rows: Vec<(Uuid, String, Option<String>)> = sqlx::query_as(
         "SELECT u.id, u.display_name, u.avatar_url FROM reactions r JOIN users u ON u.id = r.user_id
          WHERE r.message_id = $1 AND r.emoji = $2 AND r.burst = $3 ORDER BY r.created_at LIMIT 100",
@@ -1461,7 +1488,7 @@ async fn list_pins(
     AuthUser(uid): AuthUser,
     Path(id): Path<Uuid>,
 ) -> AppResult<Json<Vec<Message>>> {
-    require_channel(&state.db, id, uid).await?;
+    require_channel_read(&state.db, id, uid).await?;
     let rows = sqlx::query_as::<_, MessageRow>(&format!(
         "{MESSAGE_SELECT} WHERE m.channel_id = $1 AND m.pinned_at IS NOT NULL ORDER BY m.pinned_at DESC LIMIT 50"
     ))
