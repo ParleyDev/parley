@@ -280,7 +280,7 @@ async fn handle_socket(socket: WebSocket, state: AppState, user_id: Uuid, sessio
             "hidden_channels": hidden.iter().map(|(g, ids)| json!({"guild_id": g, "channel_ids": ids})).collect::<Vec<_>>(),
             "last_message_ids": last_ids.iter().map(|(c, m)| json!({"channel_id": c, "message_id": m})).collect::<Vec<_>>(),
             "voice_states": voice_states,
-            "observing": observing.iter().map(|(g, e)| json!({"guild_id": g, "expires_at": e})).collect::<Vec<_>>(),
+            "observing": if user.is_admin { crate::routes::admin_observe::entries(&state.db, user_id).await } else { Vec::new() },
             "ice_servers": crate::routes::turn::ice_servers(&state).await,
         }
     });

@@ -5032,5 +5032,8 @@
 "This deletes all {n} messages {name} sent in {where}. Everyone else's messages stay. This cannot be undone.": "这将删除 {name} 在 {where} 中发送的全部 {n} 条消息。其他人的消息会保留。此操作无法撤销。",
 "This deletes the 1 message you've sent in {where}. Everyone else's messages stay. This cannot be undone.": "这将删除你在 {where} 中发送的那 1 条消息。其他人的消息会保留。此操作无法撤销。",
 "You haven't sent any messages in {where}": "你没有在 {where} 中发送过任何消息",
-"where they wrote": "发言位置"
+"where they wrote": "发言位置",
+"Ends at {time}. Opening this conversation is logged.": "将于 {time} 结束。打开此对话会被记录。",
+"Observing — read-only, not visible to anyone here": "查看中 — 只读，这里的任何人都看不到",
+"Open this conversation read-only without joining. Nobody in it is told; every session is logged.": "无需加入即可以只读方式打开此对话。不会通知任何人；每次会话都会被记录。"
 }

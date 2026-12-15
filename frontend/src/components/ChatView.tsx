@@ -2,7 +2,7 @@ import { nameplateClass } from '../lib/cosmetics'
 import { previewText } from '../lib/desktopNotify'
 import { isAssetNameplate, NameplateVideo } from './Nameplate'
 import SummariesButton from './Summaries'
-import { AlarmClock, Disc3, Eraser, Megaphone, Bookmark, EyeOff, BookmarkMinus, CalendarDays, ChevronRight, CircleUserRound, Crown, Hash, Info, Lock, LockOpen, LogOut, MessageSquareText, MessagesSquare, MoreVertical, Phone, Pin, PinOff, Search, UserPlus, Users, Video, X } from 'lucide-react'
+import { AlarmClock, Disc3, Eraser, Eye, Megaphone, Bookmark, EyeOff, BookmarkMinus, CalendarDays, ChevronRight, CircleUserRound, Crown, Hash, Info, Lock, LockOpen, LogOut, MessageSquareText, MessagesSquare, MoreVertical, Phone, Pin, PinOff, Search, UserPlus, Users, Video, X } from 'lucide-react'
 import ContextMenu, { useContextMenu, type MenuEntry } from './ContextMenu'
 import GroupIcon from './GroupIcon'
 import { dmName, isGroup, nameOf } from '../lib/dm'
@@ -109,6 +109,8 @@ export default function ChatView({ channel, members }: { channel: Channel | DmCh
   const myVoice = useStore((s) => s.myVoiceChannelId)
   const pushToast = useStore((s) => s.pushToast)
   const group = isDm && isGroup(channel as DmChannel)
+  // A DM or group chat this instance admin is only observing (lib/observe.ts): a plain header, nothing to act on.
+  const observed = useStore((s) => isDm && !!s.observing[channel.id])
   const recipient = isDm && !group ? (channel as DmChannel).recipients[0] : null
   const other = recipient ? { ...recipient, ...users[recipient.id] } : null
   const myAge = useStore((s) => (s.user as PrivateUser | null)?.age_group)
@@ -189,7 +191,13 @@ export default function ChatView({ channel, members }: { channel: Channel | DmCh
   const headerBar = (
         <header className={`h-12 shrink-0 px-4 phone:px-2 flex items-center gap-2 border-b border-line shadow-sm ${spans ? "bg-bg-2" : ""}`}>
           <MobileBack />
-          {group ? (
+          {observed ? (
+            <>
+              <Eye size={20} className="text-text-2 shrink-0" />
+              <span className="font-bold truncate" data-observed-header>{dmName(channel as DmChannel, users, notes)}</span>
+              {group && <span className="text-xs text-text-2 whitespace-nowrap phone:hidden">{t('{n} members', { n: (channel as DmChannel).recipients.length })}</span>}
+            </>
+          ) : group ? (
             <>
               <button type="button" title={t('Change group icon')} className="rounded-full hover:opacity-80" onClick={() => iconRef.current?.click()} data-group-icon-btn><GroupIcon dm={channel as DmChannel} size={24} /></button>
               <input ref={iconRef} type="file" accept="image/*" className="hidden" data-group-icon-input onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; try { const img = await uploadImage('icon', f); await api.patch(`/channels/${channel.id}`, { icon_url: img.url }) } catch (err) { pushToast((err as Error).message, 'error') } }} />
@@ -219,7 +227,7 @@ export default function ChatView({ channel, members }: { channel: Channel | DmCh
           <span className="ml-auto flex items-center gap-0.5">
             {!isDm && <SummariesButton channel={channel} />}
             <InboxButton />
-            {isDm && !official && (
+            {isDm && !official && !observed && (
               <>
                 <button onClick={() => startCall(false)} title={t('Start Voice Call')} className={btn(myVoice === channel.id)} data-start-call><Phone size={20} /></button>
                 <button onClick={() => startCall(true)} title={t('Start Video Call')} className={btn(false)} data-start-video><Video size={20} /></button>
@@ -429,9 +437,10 @@ function GroupMembersPanel({ dm }: { dm: DmChannel }) {
   const pushToast = useStore((s) => s.pushToast)
   const t = useT()
   const isOwner = dm.owner_id === me?.id
+  const observed = useStore((s) => !!s.observing[dm.id])
   // Like the server member list: nameplates behind members who show as online, not those who appear offline.
   const plateOf = (u: { id: string; nameplate?: string | null; status?: string }) => (online[u.id] && u.status !== 'invisible' ? u.nameplate ?? null : null)
-  const members = [...(me ? [me as unknown as typeof dm.recipients[number]] : []), ...dm.recipients].map((u) => users[u.id] ?? u)
+  const members = [...(me && !observed ? [me as unknown as typeof dm.recipients[number]] : []), ...dm.recipients].map((u) => users[u.id] ?? u)
   const remove = (u: { id: string; display_name: string }) => openModal({ kind: 'confirm', title: t('Remove {name}', { name: nameOf(u, notes) }), body: t('Remove {name} from the group? They can be added back later.', { name: nameOf(u, notes) }), danger: true, confirmLabel: t('Remove'),
     action: async () => { try { await api.delete(`/channels/${dm.id}/recipients/${u.id}`) } catch (e) { pushToast((e as Error).message, 'error') } } })
   const transfer = (u: { id: string; display_name: string }) => openModal({ kind: 'confirm', title: t('Transfer ownership to {name}', { name: nameOf(u, notes) }), body: t('{name} will be able to rename the group, change its icon and remove members. You stay in the group as a member.', { name: nameOf(u, notes) }), confirmLabel: t('Transfer'),
@@ -455,11 +464,11 @@ function GroupMembersPanel({ dm }: { dm: DmChannel }) {
           </div>
         ))}
       </div>
-      <div className="mt-auto p-2 space-y-1">
+      {!observed && <div className="mt-auto p-2 space-y-1">
         <button onClick={() => openModal({ kind: 'groupMembers', channelId: dm.id })} className="w-full btn-ghost justify-center"><UserPlus size={16} /> {t('Add Friends')}</button>
         <button onClick={() => void deleteMyMessages({ channel_id: dm.id }, dmName(dm, users, notes))} className="w-full btn-ghost justify-center text-danger" data-delete-my-messages><Eraser size={16} /> {t('Delete My Messages')}</button>
         <button onClick={leave} className="w-full btn-ghost justify-center text-danger" data-leave-group><LogOut size={16} /> {t('Leave Group')}</button>
-      </div>
+      </div>}
     </aside>
   )
 }

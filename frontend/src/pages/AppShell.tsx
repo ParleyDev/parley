@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '../store'
 import { api, ApiError } from '../lib/api'
-import { loadObserved } from '../lib/observe'
+import { loadObserved, type Observation } from '../lib/observe'
 import GuildBar from '../components/GuildBar'
 import ChannelSidebar from '../components/ChannelSidebar'
 import DmSidebar from '../components/DmSidebar'
@@ -172,8 +172,24 @@ function DmChat() {
   // DM object changes with every message, and a phone that went back to the DM list keeps the DM's URL.
   const exists = !!dm
   useEffect(() => { if (exists) setMobilePane('content') }, [channelId, exists, setMobilePane])
-  if (!dm) return <Navigate to="/channels/@me" replace />
+  if (!dm) return <MissingDm channelId={channelId} />
   return <ChatView channel={dm} />
+}
+
+/** A DM link that isn't in my list: for an admin, a conversation being observed (lib/observe.ts) that hasn't loaded yet; else home. */
+function MissingDm({ channelId }: { channelId: string }) {
+  const [gone, setGone] = useState(false)
+  useEffect(() => {
+    setGone(false)
+    if (!useStore.getState().user?.is_admin) { setGone(true); return }
+    void api.get<Observation[]>('/admin/observations').catch(() => [] as Observation[]).then(async (live) => {
+      const mine = live.filter((o) => o.channel_id === channelId)
+      if (mine.length) await loadObserved(mine)
+      if (!useStore.getState().dms[channelId]) setGone(true)
+    })
+  }, [channelId])
+  if (gone) return <Navigate to="/channels/@me" replace />
+  return <div className="flex-1" />
 }
 
 /** `/channels/:guildId` lands on the channel you last had open in that server, else its first text channel. */

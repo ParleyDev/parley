@@ -14,7 +14,7 @@ use crate::{
     error::{AppError, AppResult},
     models::{Attachment, AttachmentJson},
     perms,
-    routes::channels::{require_channel, require_channel_perms},
+    routes::channels::require_channel_perms,
     state::AppState,
 };
 use crate::ratelimit::rl_uploads;
@@ -307,7 +307,8 @@ async fn allow(state: &AppState, id: Uuid, channel_id: Uuid, uploader_id: Uuid, 
         // signed-in session (the media cookie, or a login header) whose account meets the age.
         None if restricted => Err(AppError::ForbiddenWith("This file is in an age-restricted channel. Open it from the conversation, signed in.".into())),
         Some(uid) if uid == uploader_id && !restricted => Ok(()),
-        Some(uid) => require_channel(&state.db, channel_id, uid).await.map(|_| ()).map_err(|_| AppError::Forbidden),
+        // Observing admins (admin_observe) read like members.
+        Some(uid) => crate::routes::channels::require_channel_read(&state.db, channel_id, uid).await.map(|_| ()).map_err(|_| AppError::Forbidden),
         None if link.sig.is_some() => Err(AppError::ForbiddenWith("This link has expired. Open the file from the conversation it was posted in.".into())),
         None => Err(AppError::Unauthorized),
     }
@@ -430,7 +431,7 @@ async fn fresh_urls(State(state): State<AppState>, AuthUser(uid): AuthUser, Json
     let mut out = Vec::with_capacity(atts.len());
     for a in atts {
         let ok = if a.uploader_id == uid && !a.restricted { true } else {
-            match seen.get(&a.channel_id) { Some(v) => *v, None => { let v = require_channel(&state.db, a.channel_id, uid).await.is_ok(); seen.insert(a.channel_id, v); v } }
+            match seen.get(&a.channel_id) { Some(v) => *v, None => { let v = crate::routes::channels::require_channel_read(&state.db, a.channel_id, uid).await.is_ok(); seen.insert(a.channel_id, v); v } }
         };
         if !ok { continue }
         let j = AttachmentJson::from(a);

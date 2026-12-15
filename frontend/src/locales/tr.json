@@ -5032,5 +5032,8 @@
 "This deletes all {n} messages {name} sent in {where}. Everyone else's messages stay. This cannot be undone.": "Bu işlem {name} kullanıcısının {where} içinde gönderdiği {n} mesajın tamamını siler. Diğerlerinin mesajları kalır. Bu işlem geri alınamaz.",
 "This deletes the 1 message you've sent in {where}. Everyone else's messages stay. This cannot be undone.": "Bu işlem {where} içinde gönderdiğin tek mesajı siler. Diğerlerinin mesajları kalır. Bu işlem geri alınamaz.",
 "You haven't sent any messages in {where}": "{where} içinde hiç mesaj göndermedin",
-"where they wrote": "nerede yazdı"
+"where they wrote": "nerede yazdı",
+"Ends at {time}. Opening this conversation is logged.": "{time} saatinde biter. Bu sohbeti açman kaydedilir.",
+"Observing — read-only, not visible to anyone here": "Gözlemleniyor — salt okunur, buradaki kimseye görünmez",
+"Open this conversation read-only without joining. Nobody in it is told; every session is logged.": "Bu sohbeti katılmadan salt okunur olarak aç. Kimseye haber verilmez; her oturum kaydedilir."
 }

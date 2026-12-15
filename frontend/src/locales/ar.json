@@ -5032,5 +5032,8 @@
 "This deletes all {n} messages {name} sent in {where}. Everyone else's messages stay. This cannot be undone.": "سيؤدي هذا إلى حذف جميع الرسائل ({n}) التي أرسلها {name} في {where}. تبقى رسائل الآخرين. لا يمكن التراجع عن ذلك.",
 "This deletes the 1 message you've sent in {where}. Everyone else's messages stay. This cannot be undone.": "سيؤدي هذا إلى حذف الرسالة الوحيدة التي أرسلتها في {where}. تبقى رسائل الآخرين. لا يمكن التراجع عن ذلك.",
 "You haven't sent any messages in {where}": "لم ترسل أي رسائل في {where}",
-"where they wrote": "أين كتب"
+"where they wrote": "أين كتب",
+"Ends at {time}. Opening this conversation is logged.": "تنتهي في {time}. يُسجَّل فتح هذه المحادثة.",
+"Observing — read-only, not visible to anyone here": "جارٍ المراقبة — للقراءة فقط، غير مرئية لأي أحد هنا",
+"Open this conversation read-only without joining. Nobody in it is told; every session is logged.": "افتح هذه المحادثة للقراءة فقط دون الانضمام. لا يُبلَّغ أحد؛ تُسجَّل كل جلسة."
 }

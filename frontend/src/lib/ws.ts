@@ -21,7 +21,7 @@ import { onComments as onDawComments, onPresence as onDawPresence, onReconnect a
 import { isNative, registerPush } from './native'
 import { clearChannelNotifications, refreshPush } from './webpush'
 import { markJoined } from './welcome'
-import { dropObserved, loadObserved } from './observe'
+import { dropObserved, loadObserved, observationId, type Observation } from './observe'
 import { receive as receiveSettings } from './settingsSync'
 import { builtinUrl } from './builtinSounds'
 import { desktopNotify, notifyMessage } from './desktopNotify'
@@ -55,8 +55,8 @@ type Ev = { s?: number; i?: string } & (
   | { t: 'AGE_UPDATE'; d: object }
   | { t: 'STANDING_UPDATE'; d: object }
   | { t: 'USER_SETTINGS_UPDATE'; d: Partial<PrivateUser> }
-  | { t: 'OBSERVE_START'; d: { guild_id: string; expires_at: string } }
-  | { t: 'OBSERVE_END'; d: { guild_id: string } }
+  | { t: 'OBSERVE_START'; d: Observation }
+  | { t: 'OBSERVE_END'; d: { guild_id?: string; channel_id?: string } }
   | { t: 'GUILD_CREATE'; d: Guild & { channels: Channel[]; roles: Role[]; communities?: CommunitySlim[]; community_follows?: string[] } }
   | { t: 'GUILD_MEMBER_UPDATE'; d: Member }
   | { t: 'ROLE_UPDATE'; d: { guild_id: string; role: Role } }
@@ -264,7 +264,7 @@ function handle(ev: Ev) {
         const ch = s.channels[ev.d.message.channel_id] ?? s.dms[ev.d.message.channel_id]
         const dmReq = s.dms[ev.d.message.channel_id]?.request_state
         if (dmReq && dmReq !== 'accepted') break // message requests wait quietly
-        if (ev.d.guild_id && s.observing[ev.d.guild_id]) break // servers I only observe never notify
+        if ((ev.d.guild_id && s.observing[ev.d.guild_id]) || s.observing[ev.d.message.channel_id]) break // what I only observe never notifies
         const mentioned = mentionsMe(s, ev.d.message)
         const hidden = document.visibilityState !== 'visible'
         // A community I don't follow stays quiet unless the message mentions me or replies to me.
@@ -330,7 +330,7 @@ function handle(ev: Ev) {
     case 'GUILD_CREATE': if (!s.guilds[ev.d.id] && ev.d.owner_id !== s.user?.id) markJoined(ev.d.id); s.upsertGuild(ev.d); break
     case 'GUILD_UPDATE': s.upsertGuild(ev.d); break
     case 'OBSERVE_START': void loadObserved([ev.d]); break
-    case 'OBSERVE_END': dropObserved(ev.d.guild_id); break
+    case 'OBSERVE_END': dropObserved((ev.d.guild_id ?? ev.d.channel_id)!); break
     case 'GUILD_EMOJIS_UPDATE': s.setGuildEmojis(ev.d.guild_id, ev.d.emojis); break
     case 'INSTANCE_UPDATE': s.setInstance(ev.d); break
     case 'THEMES_UPDATE': setThemes(ev.d.themes); break
@@ -543,9 +543,9 @@ setInterval(() => useStore.getState().pruneTyping(), 2000)
 declare global { interface Window { __parleyWs?: typeof wsStats; __parleyTts?: string[] } }
 if (typeof window !== 'undefined') window.__parleyWs = wsStats
 
-/** READY lists the servers this admin is still observing: drop the rest, load those. */
-function syncObserved(list: { guild_id: string; expires_at: string }[]) {
-  const live = new Set(list.map((o) => o.guild_id))
+/** READY lists what this admin is still observing: drop the rest, load those. */
+function syncObserved(list: Observation[]) {
+  const live = new Set(list.map(observationId))
   for (const g of Object.keys(useStore.getState().observing)) if (!live.has(g)) useStore.getState().setObserving(g, null)
   void loadObserved(list)
 }

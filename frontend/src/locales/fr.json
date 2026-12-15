@@ -5032,5 +5032,8 @@
 "This deletes all {n} messages {name} sent in {where}. Everyone else's messages stay. This cannot be undone.": "Cela supprime les {n} messages que {name} a envoyés dans {where}. Les messages des autres restent. Cette action est irréversible.",
 "This deletes the 1 message you've sent in {where}. Everyone else's messages stay. This cannot be undone.": "Cela supprime le message que tu as envoyé dans {where}. Les messages des autres restent. Cette action est irréversible.",
 "You haven't sent any messages in {where}": "Tu n'as envoyé aucun message dans {where}",
-"where they wrote": "où il a écrit"
+"where they wrote": "où il a écrit",
+"Ends at {time}. Opening this conversation is logged.": "Se termine à {time}. L'ouverture de cette conversation est consignée.",
+"Observing — read-only, not visible to anyone here": "Observation — lecture seule, invisible pour tous ici",
+"Open this conversation read-only without joining. Nobody in it is told; every session is logged.": "Ouvre cette conversation en lecture seule sans la rejoindre. Personne n'est prévenu ; chaque session est consignée."
 }

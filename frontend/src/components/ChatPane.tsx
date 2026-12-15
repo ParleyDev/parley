@@ -1,5 +1,5 @@
 import { ArrowDown, CheckCheck, CornerUpLeft, Eye, Hash, RotateCw, ShieldCheck, Volume2 } from 'lucide-react'
-import { startObserving, stopObserving } from '../lib/observe'
+import { startObserving, startObservingDm, stopObserving, stopObservingDm } from '../lib/observe'
 import { openGuide } from '../lib/guide'
 import { previewText } from '../lib/desktopNotify'
 import { usePhone } from '../lib/swipe'
@@ -62,7 +62,7 @@ export default function ChatPane({ channel, readOnly: lockedNote }: { channel: C
   const other = channel.guild_id === null && (channel as DmChannel).kind === 'dm' ? (channel as DmChannel).recipients?.[0] : undefined
   const readOnly = lockedNote ?? (other?.deleted ? tr("You can't send messages to this user.") : undefined)
   const official = !lockedNote && !!other?.system
-  const observedUntil = useStore((s) => (channel.guild_id ? s.observing[channel.guild_id] : undefined))
+  const observedUntil = useStore((s) => (channel.guild_id ? s.observing[channel.guild_id] : s.observing[channel.id]))
   const t = useT()
   const messages = useStore((s) => s.messages[channel.id])
   // App commands here (the / menu and the Apps menus on messages and people).
@@ -564,7 +564,7 @@ export default function ChatPane({ channel, readOnly: lockedNote }: { channel: C
       ))}
       </div>
       <div className="relative shrink-0" data-chat-bottom>
-      {observedUntil ? <ObserverBar guildId={channel.guild_id!} until={observedUntil} /> : official ? <OfficialBar /> : readOnly ? <div className="mx-4 mb-4 rounded-lg bg-bg-3 px-4 py-3 text-sm text-text-2" data-readonly-note>{readOnly}</div> : channel.guild_id === null && isRequest(channel as DmChannel) ? <RequestBanner dm={channel as DmChannel} /> : <Composer channel={channel} reply={reply} onCancelReply={() => setReply(null)} onSent={scrollToBottom} onResize={keepPinned} />}
+      {observedUntil ? <ObserverBar guildId={channel.guild_id} channelId={channel.id} until={observedUntil} /> : official ? <OfficialBar /> : readOnly ? <div className="mx-4 mb-4 rounded-lg bg-bg-3 px-4 py-3 text-sm text-text-2" data-readonly-note>{readOnly}</div> : channel.guild_id === null && isRequest(channel as DmChannel) ? <RequestBanner dm={channel as DmChannel} /> : <Composer channel={channel} reply={reply} onCancelReply={() => setReply(null)} onSent={scrollToBottom} onResize={keepPinned} />}
       </div>
       </div>
     </>
@@ -641,8 +641,8 @@ function ChannelIntro({ channel }: { channel: Channel | DmChannel }) {
   )
 }
 
-/** In place of the message box in a server an instance admin is observing (lib/observe.ts). Only that admin sees it. */
-function ObserverBar({ guildId, until }: { guildId: string; until: string }) {
+/** In place of the message box in a server, DM or group chat an instance admin is observing (lib/observe.ts). Only that admin sees it. */
+function ObserverBar({ guildId, channelId, until }: { guildId: string | null; channelId: string; until: string }) {
   const t = useT()
   const navigate = useNavigate()
   const pushToast = useStore((s) => s.pushToast)
@@ -652,11 +652,11 @@ function ObserverBar({ guildId, until }: { guildId: string; until: string }) {
     <div className="mx-4 mb-4 flex items-center gap-3 rounded-lg border border-line bg-bg-3 px-3 py-2.5 phone:flex-wrap" data-readonly-note data-observer-bar>
       <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bg-4 text-text-1" aria-hidden><Eye size={20} /></span>
       <div className="min-w-0 flex-1 phone:basis-[calc(100%-3rem)]">
-        <p className="text-sm font-semibold text-text-0">{t('Observing — read-only, not visible to this server')}</p>
-        <p className="text-xs text-text-2">{t('Ends at {time}. Every channel you open is logged.', { time: new Date(until).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) })}</p>
+        <p className="text-sm font-semibold text-text-0">{guildId ? t('Observing — read-only, not visible to this server') : t('Observing — read-only, not visible to anyone here')}</p>
+        <p className="text-xs text-text-2">{guildId ? t('Ends at {time}. Every channel you open is logged.', { time: new Date(until).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }) : t('Ends at {time}. Opening this conversation is logged.', { time: new Date(until).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) })}</p>
       </div>
-      <button type="button" disabled={busy} onClick={() => run(() => startObserving(guildId))} className="shrink-0 rounded-md bg-bg-4 px-3 py-1.5 text-sm font-medium text-text-0 hover:brightness-110 disabled:opacity-50" data-observe-extend>{t('Extend')}</button>
-      <button type="button" disabled={busy} onClick={() => run(async () => { await stopObserving(guildId); navigate(`/admin/servers/${guildId}`) })} className="shrink-0 rounded-md bg-danger px-3 py-1.5 text-sm font-medium text-white hover:brightness-110 disabled:opacity-50" data-observe-stop>{t('Stop')}</button>
+      <button type="button" disabled={busy} onClick={() => run(() => (guildId ? startObserving(guildId) : startObservingDm(channelId)))} className="shrink-0 rounded-md bg-bg-4 px-3 py-1.5 text-sm font-medium text-text-0 hover:brightness-110 disabled:opacity-50" data-observe-extend>{t('Extend')}</button>
+      <button type="button" disabled={busy} onClick={() => run(async () => { if (guildId) { await stopObserving(guildId); navigate(`/admin/servers/${guildId}`) } else { await stopObservingDm(channelId); navigate('/channels/@me') } })} className="shrink-0 rounded-md bg-danger px-3 py-1.5 text-sm font-medium text-white hover:brightness-110 disabled:opacity-50" data-observe-stop>{t('Stop')}</button>
     </div>
   )
 }

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Trash2 } from 'lucide-react'
+import { Eye, Trash2 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { startObservingDm } from '../lib/observe'
 import { api } from '../lib/api'
 import { useStore } from '../store'
 import { useT } from '../lib/i18n'
@@ -18,10 +20,14 @@ interface Places {
  */
 export default function MessagePlaces({ user, onChange }: { user: { id: string; username: string; display_name: string }; onChange?: () => void }) {
   const userId = user.id
+  const me = useStore((s) => s.user?.id)
   const t = useT()
   const openModal = useStore((s) => s.openModal)
   const pushToast = useStore((s) => s.pushToast)
   const [data, setData] = useState<Places | null>(null)
+  const navigate = useNavigate()
+  // Read a conversation without joining it (lib/observe.ts): nobody in it is told; the session is logged.
+  const observe = async (channelId: string) => { try { await startObservingDm(channelId); navigate(`/channels/@me/${channelId}`) } catch (e) { pushToast((e as Error).message, 'error') } }
   const load = async () => { try { setData(await api.get<Places>(`/admin/users/${userId}/message-places`)) } catch (e) { pushToast((e as Error).message, 'error'); setData({ servers: [], conversations: [] }) } }
   useEffect(() => { setData(null); load() }, [userId]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -61,7 +67,10 @@ export default function MessagePlaces({ user, onChange }: { user: { id: string; 
         {data.conversations.length === 0 && <p className="p-4 text-sm text-text-2">{t('No DMs or group chats.')}</p>}
         {data.conversations.map((c) => (
           <div key={c.id} className="px-3 py-2 border-t border-line first:border-t-0 text-sm" data-admin-place-conversation={c.id}>
-            <div className="font-semibold truncate">{convName(c)}</div>
+            <div className="flex items-center gap-3">
+              <span className="font-semibold truncate flex-1">{convName(c)}</span>
+              {!c.participants.some((p) => p.id === me) && <button type="button" className="btn-ghost py-1 text-xs" onClick={() => void observe(c.id)} title={t('Open this conversation read-only without joining. Nobody in it is told; every session is logged.')} data-admin-observe-dm={c.id}><Eye size={14} /> {t('Observe')}</button>}
+            </div>
             {c.participants.map((p) => (
               <div key={p.id} className="flex items-center gap-3 pl-3 py-0.5" data-admin-place-person={p.id}>
                 <span className="truncate flex-1">{globalName(p)} <span className="text-text-2">@{p.username}</span></span>

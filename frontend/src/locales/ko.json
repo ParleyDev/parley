@@ -5032,5 +5032,8 @@
 "This deletes all {n} messages {name} sent in {where}. Everyone else's messages stay. This cannot be undone.": "{name} 님이 {where}에서 보낸 메시지 {n}개를 모두 삭제해요. 다른 사람의 메시지는 남아요. 이 작업은 되돌릴 수 없어요.",
 "This deletes the 1 message you've sent in {where}. Everyone else's messages stay. This cannot be undone.": "{where}에서 보낸 메시지 1개를 삭제해요. 다른 사람의 메시지는 남아요. 이 작업은 되돌릴 수 없어요.",
 "You haven't sent any messages in {where}": "{where}에서 보낸 메시지가 없어요",
-"where they wrote": "작성한 곳"
+"where they wrote": "작성한 곳",
+"Ends at {time}. Opening this conversation is logged.": "{time}에 종료돼요. 이 대화를 연 기록이 남아요.",
+"Observing — read-only, not visible to anyone here": "관찰 중 — 읽기 전용, 여기 있는 누구에게도 보이지 않음",
+"Open this conversation read-only without joining. Nobody in it is told; every session is logged.": "참여하지 않고 이 대화를 읽기 전용으로 열어요. 아무에게도 알리지 않으며, 모든 세션이 기록돼요."
 }

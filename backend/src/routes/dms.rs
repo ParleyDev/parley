@@ -215,7 +215,8 @@ pub async fn system_message(state: &AppState, channel_id: Uuid, actor: Uuid, kin
 
 /// Send every member their own view as CHANNEL_UPDATE (recipient lists differ per member).
 pub async fn broadcast_group(state: &AppState, channel_id: Uuid) -> AppResult<()> {
-    for m in member_ids(&state.db, channel_id).await? {
+    // Observing admins (admin_observe) too, so a rename or a new member shows for them.
+    for m in member_ids(&state.db, channel_id).await?.into_iter().chain(crate::routes::admin_observe::dm_observers(&state.db, channel_id).await) {
         let view = dm_view(&state.db, channel_id, m).await?;
         state.hub.emit_users(vec![m], "CHANNEL_UPDATE", json!(view));
     }

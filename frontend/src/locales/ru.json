@@ -5032,5 +5032,8 @@
 "This deletes all {n} messages {name} sent in {where}. Everyone else's messages stay. This cannot be undone.": "Будут удалены все сообщения ({n}), которые {name} отправил(а) в {where}. Сообщения остальных останутся. Это действие нельзя отменить.",
 "This deletes the 1 message you've sent in {where}. Everyone else's messages stay. This cannot be undone.": "Будет удалено единственное сообщение, которое вы отправили в {where}. Сообщения остальных останутся. Это действие нельзя отменить.",
 "You haven't sent any messages in {where}": "Вы не отправляли сообщений в {where}",
-"where they wrote": "где писал(а)"
+"where they wrote": "где писал(а)",
+"Ends at {time}. Opening this conversation is logged.": "Закончится в {time}. Открытие этого разговора записывается в журнал.",
+"Observing — read-only, not visible to anyone here": "Наблюдение — только чтение, никто здесь этого не видит",
+"Open this conversation read-only without joining. Nobody in it is told; every session is logged.": "Открыть этот разговор только для чтения, не вступая в него. Никто не получает уведомлений; каждый сеанс записывается в журнал."
 }

@@ -72,11 +72,14 @@ pub async fn require_channel_read_as(db: &PgPool, channel_id: Uuid, user_id: Uui
         Err(AppError::NotFound(m)) => {
             let mut c = sqlx::query_as::<_, Channel>(&format!("SELECT {CHANNEL_COLS} FROM channels WHERE id = $1"))
                 .bind(channel_id).fetch_optional(db).await?;
-            match c.as_mut().and_then(|c| c.guild_id.map(|g| (g, c))) {
-                Some((g, c)) if perms::is_observing(db, g, user_id).await? => {
+            let Some(c) = c.as_mut() else { return Err(AppError::NotFound(m)) };
+            match c.guild_id {
+                Some(g) if perms::is_observing(db, g, user_id).await? => {
                     perms::attach_overwrites(db, std::slice::from_mut(c)).await?;
                     Ok((c.clone(), perms::OBSERVE_PERMS, true))
                 }
+                // A DM or group chat this admin is observing.
+                None if crate::routes::admin_observe::is_observing_dm(db, c.id, user_id).await? => Ok((c.clone(), perms::OBSERVE_PERMS, true)),
                 _ => Err(AppError::NotFound(m)),
             }
         }
@@ -130,7 +133,8 @@ pub async fn require_channel_perms_listed(db: &PgPool, channel_id: Uuid, user_id
 pub async fn listing_target_for(db: &PgPool, c: &Channel) -> AppResult<Target> {
     match c.guild_id {
         Some(_) => perms::channel_listing_audience(db, c).await,
-        None => target_for(db, c).await,
+        // Members only: an observing admin gets the conversation's content, not its list events.
+        None => Ok(Target::Users(sqlx::query_as::<_, (Uuid,)>("SELECT user_id FROM channel_members WHERE channel_id = $1").bind(c.id).fetch_all(db).await?.into_iter().map(|r| r.0).collect())),
     }
 }
 
@@ -143,7 +147,10 @@ pub async fn target_for(db: &PgPool, c: &Channel) -> AppResult<Target> {
                 .bind(c.id)
                 .fetch_all(db)
                 .await?;
-            Ok(Target::Users(rows.into_iter().map(|r| r.0).collect()))
+            // Plus any instance admin observing the conversation (admin_observe), who is never a member.
+            let mut users: Vec<Uuid> = rows.into_iter().map(|r| r.0).collect();
+            for o in crate::routes::admin_observe::dm_observers(db, c.id).await { if !users.contains(&o) { users.push(o) } }
+            Ok(Target::Users(users))
         }
     }
 }

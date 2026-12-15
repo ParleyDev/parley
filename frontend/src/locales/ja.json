@@ -5032,5 +5032,8 @@
 "This deletes all {n} messages {name} sent in {where}. Everyone else's messages stay. This cannot be undone.": "{name}が{where}で送信した{n}件のメッセージをすべて削除します。他の人のメッセージは残ります。この操作は取り消せません。",
 "This deletes the 1 message you've sent in {where}. Everyone else's messages stay. This cannot be undone.": "{where}で送信した1件のメッセージを削除します。他の人のメッセージは残ります。この操作は取り消せません。",
 "You haven't sent any messages in {where}": "{where}ではメッセージを送信していません",
-"where they wrote": "書き込み場所"
+"where they wrote": "書き込み場所",
+"Ends at {time}. Opening this conversation is logged.": "{time}に終了します。この会話を開いたことは記録されます。",
+"Observing — read-only, not visible to anyone here": "閲覧中 — 読み取り専用、ここにいる誰にも表示されません",
+"Open this conversation read-only without joining. Nobody in it is told; every session is logged.": "参加せずにこの会話を読み取り専用で開きます。誰にも通知されません。すべてのセッションは記録されます。"
 }

@@ -9,7 +9,8 @@ export const nameOf = (u: Pick<User, 'id' | 'display_name'> & Partial<Pick<User,
 /** Display name for a DM row/header: the other person, or the group's name (custom or the members' names). Friend nicknames apply. */
 export function dmName(d: DmChannel, users: Record<string, User>, notes?: Record<string, UserNote>): string {
   const rec = d.recipients.map((r) => users[r.id] ?? r)
-  if (!isGroup(d)) return rec[0] ? nameOf(rec[0], notes) : 'Unknown'
+  // An observed DM (lib/observe.ts) lists both people, since the viewer is neither.
+  if (!isGroup(d)) return rec.length > 1 ? rec.map((r) => nameOf(r, notes)).join(' & ') : rec[0] ? nameOf(rec[0], notes) : 'Unknown'
   if (d.name) return d.name
   return rec.length ? rec.map((r) => nameOf(r, notes)).join(', ') : 'Unnamed Group'
 }

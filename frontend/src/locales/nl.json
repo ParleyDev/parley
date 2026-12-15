@@ -5032,5 +5032,8 @@
 "This deletes all {n} messages {name} sent in {where}. Everyone else's messages stay. This cannot be undone.": "Hiermee worden alle {n} berichten verwijderd die {name} in {where} heeft gestuurd. De berichten van anderen blijven staan. Dit kan niet ongedaan worden gemaakt.",
 "This deletes the 1 message you've sent in {where}. Everyone else's messages stay. This cannot be undone.": "Hiermee wordt het ene bericht verwijderd dat je in {where} hebt gestuurd. De berichten van anderen blijven staan. Dit kan niet ongedaan worden gemaakt.",
 "You haven't sent any messages in {where}": "Je hebt geen berichten gestuurd in {where}",
-"where they wrote": "waar geschreven"
+"where they wrote": "waar geschreven",
+"Ends at {time}. Opening this conversation is logged.": "Eindigt om {time}. Het openen van dit gesprek wordt vastgelegd.",
+"Observing — read-only, not visible to anyone here": "Observeren — alleen-lezen, voor niemand hier zichtbaar",
+"Open this conversation read-only without joining. Nobody in it is told; every session is logged.": "Open dit gesprek alleen-lezen zonder deel te nemen. Niemand krijgt een melding; elke sessie wordt vastgelegd."
 }

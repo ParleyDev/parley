@@ -119,8 +119,8 @@ export interface ReadyPayload {
   community_follows?: { guild_id: string; community_ids: string[] }[]
   voice_states: VoiceState[]
   ice_servers: RTCIceServer[]
-  /** Servers this instance admin is viewing read-only without being a member (lib/observe.ts). */
-  observing?: { guild_id: string; expires_at: string }[]
+  /** Servers, DMs and group chats this instance admin is viewing read-only without being a member (lib/observe.ts). */
+  observing?: { guild_id?: string; channel_id?: string; expires_at: string }[]
 }
 
 interface State {
@@ -246,7 +246,7 @@ interface State {
   bumpAge: () => void
   // voice
   voiceStates: Record<string, VoiceState>
-  /** Servers I'm observing as an instance admin (not a member): guild id -> when the session runs out. */
+  /** Servers, DMs and group chats I'm observing as an instance admin (not a member): guild or channel id -> when the session runs out. */
   observing: Record<string, string>
   setObserving: (guildId: string, expiresAt: string | null) => void
   mergeVoiceStates: (list: VoiceState[]) => void
@@ -1060,7 +1060,7 @@ export const useStore = create<State>((set, get) => ({
     const s = get()
     // Observing never leaves a trace in the server: no read state, so no read receipts.
     const gid = s.channels[channelId]?.guild_id
-    if (gid && s.observing[gid]) return
+    if ((gid && s.observing[gid]) || s.observing[channelId]) return
     const last = s.lastMessageId[channelId], read = s.readStates[channelId]
     // Only ever forward: a device that missed newer messages must not move the pointer (and others' "seen") back.
     if (!last || (read && read >= last)) return
@@ -1129,9 +1129,9 @@ export function dmUnreadCount(s: Pick<State, 'readStates' | 'lastMessageId' | 'd
 }
 
 /** Accepted, unmuted DMs with unread messages (and their count), newest first: shown under Home in the server bar. */
-export function unreadDms(s: Pick<State, 'mentionCounts' | 'readStates' | 'lastMessageId' | 'dms' | 'channels' | 'notifSettings'>): { dm: DmChannel; count: number }[] {
+export function unreadDms(s: Pick<State, 'mentionCounts' | 'readStates' | 'lastMessageId' | 'dms' | 'channels' | 'notifSettings'> & Partial<Pick<State, 'observing'>>): { dm: DmChannel; count: number }[] {
   return Object.values(s.dms)
-    .filter((d) => !isRequest(d) && showsUnread(s, d.id) && (s.mentionCounts[d.id] ?? 0) > 0)
+    .filter((d) => !isRequest(d) && !s.observing?.[d.id] && showsUnread(s, d.id) && (s.mentionCounts[d.id] ?? 0) > 0)
     .sort((a, b) => (s.lastMessageId[b.id] ?? '').localeCompare(s.lastMessageId[a.id] ?? ''))
     .map((dm) => ({ dm, count: s.mentionCounts[dm.id] }))
 }
@@ -1184,8 +1184,9 @@ export function myGuildPerms(s: PermState, guildId: string): number {
   return guildPerms(ctx, s.user.id)
 }
 
-/** My permissions inside a channel. DMs grant everything. */
+/** My permissions inside a channel. DMs grant everything, except one I'm only observing. */
 export function myChannelPerms(s: PermState, channelId: string): number {
+  if (s.observing?.[channelId]) return OBSERVE_PERMS
   const c = s.channels[channelId]
   if (!c) return s.user ? ALL_PERMS : 0
   if (!c.guild_id) return ALL_PERMS

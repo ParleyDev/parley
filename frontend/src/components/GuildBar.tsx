@@ -66,7 +66,7 @@ export default function GuildBar() {
   const [over, setOver] = useState<{ key: string; zone: 'top' | 'mid' | 'bottom' } | null>(null)
   const unreadOf = (id: string) => guildId !== id && guildUnread({ readStates, lastMessageId, channels, dms, notifSettings, guilds, hiddenChannels, communities, communityFollows }, id)
   const mentionCounts = useStore((s) => s.mentionCounts)
-  const dmList = unreadDms({ mentionCounts, readStates, lastMessageId, dms, channels, notifSettings })
+  const dmList = unreadDms({ mentionCounts, readStates, lastMessageId, dms, channels, notifSettings, observing })
   const mentionsOf = (id: string) => guildMentions({ mentionCounts, channels, dms, notifSettings }, id)
   const mutedOf = (id: string) => mutedTarget(notifSettings, id)
 

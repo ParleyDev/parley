@@ -1,5 +1,5 @@
 import { isAssetNameplate, NameplateVideo } from './Nameplate'
-import { Eraser, Inbox, LogOut, MailCheck, Pin, PinOff, Plus, Users, X } from 'lucide-react'
+import { Eraser, Eye, Inbox, LogOut, MailCheck, Pin, PinOff, Plus, Users, X } from 'lucide-react'
 import GroupIcon from './GroupIcon'
 import { dmName, isGroup } from '../lib/dm'
 import { api } from '../lib/api'
@@ -18,6 +18,7 @@ import StyledName from './StyledName'
 import { useT } from '../lib/i18n'
 import { globalName } from '../lib/names'
 import { deleteMyMessages } from '../lib/deleteMine'
+import { stopObservingDm } from '../lib/observe'
 
 export default function DmSidebar() {
   const t = useT()
@@ -38,6 +39,7 @@ export default function DmSidebar() {
   const userMenu = useUserMenu(null)
   const pushToast = useStore((s) => s.pushToast)
   const me = useStore((s) => s.user)
+  const observing = useStore((s) => s.observing)
   const leave = (id: string, name: string) => openModal({ kind: 'confirm', title: t("Leave '{name}'", { name }), body: t('You will stop receiving messages from this group unless someone adds you back.'), danger: true, confirmLabel: t('Leave Group'),
     action: async () => { try { await api.delete(`/channels/${id}/recipients/${me?.id}`) } catch (e) { pushToast((e as Error).message, 'error') } } })
   const activeId = useStore((s) => s.activeChannelId)
@@ -107,6 +109,18 @@ export default function DmSidebar() {
   )
 
   function row(d: DmChannel) {
+    // A conversation this instance admin is only observing (lib/observe.ts): its people, an eye, and Stop.
+    if (observing[d.id]) return (
+      <NavLink key={d.id} to={`/channels/@me/${d.id}`} onClick={() => setMobilePane('content')} data-observed-row={d.id}
+        onContextMenu={(e) => ctx.open(e, [{ label: t('Stop observing'), icon: <Eye size={16} />, onClick: () => { void stopObservingDm(d.id).catch(() => {}); if (activeId === d.id) navigate('/channels/@me') } }])}
+        className={({ isActive }) => `flex items-center gap-3 rounded-md px-2 py-1.5 ${isActive ? 'bg-bg-4 text-text-0' : 'text-text-2 hover:bg-bg-3 hover:text-text-1'}`}>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bg-4 text-text-0"><Eye size={16} /></span>
+        <span className="min-w-0 flex-1 leading-tight">
+          <span className="block truncate text-[15px]">{dmName(d, users, notes)}</span>
+          <span className="block truncate text-xs text-text-2">{t('Observing')}</span>
+        </span>
+      </NavLink>
+    )
     const group = isGroup(d)
     const other = !group && d.recipients[0] ? { ...d.recipients[0], ...users[d.recipients[0].id] } : undefined
     const unread = showsUnread({ readStates, lastMessageId, channels, dms, notifSettings }, d.id)

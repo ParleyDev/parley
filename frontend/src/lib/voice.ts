@@ -265,7 +265,7 @@ class VoiceManager {
   /** `listenOnly`: join even when no microphone can be opened (the call then says there is none, and picks one up when it appears). */
   async join(channelId: string, listenOnly = false) {
     // A server I only observe: who's in voice shows, but joining would announce me.
-    { const st = useStore.getState(); const g = st.channels[channelId]?.guild_id; if (g && st.observing[g]) { st.pushToast(t('Observing is read-only.'), 'error'); return } }
+    { const st = useStore.getState(); const g = st.channels[channelId]?.guild_id; if ((g && st.observing[g]) || st.observing[channelId]) { st.pushToast(t('Observing is read-only.'), 'error'); return } }
     keepAwake(true)
     if (this.joining) return
     const s = useStore.getState()
