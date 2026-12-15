@@ -2,7 +2,7 @@
 title: Wiadomości
 section: Rozmowy
 summary: Pisz, formatuj, wzmiankuj, reaguj, odpowiadaj, dołączaj pliki, twórz ankiety, planuj wiadomości i dodawaj je do zakładek.
-source: ee48714c4ed0
+source: 117a2ef12bd9
 ---
 
 ![Rozmowa z odpowiedzią, reakcjami i ankietą](shot:messages)
@@ -66,6 +66,8 @@ Kliknij reakcję pod wiadomością, aby dodać swoją, i kliknij ponownie, aby j
 - **Odpowiedz** cytuje oryginał nad twoją wiadomością i powiadamia jego autora. Naciśnij <kbd>Esc</kbd>, aby anulować.
 - **Edytuj wiadomość** zmienia to, co napisałeś. Edytowane wiadomości mają dopisek **(edytowano)**. Kliknij go, aby zobaczyć wcześniejsze wersje.
 - **Usuń wiadomość** usuwa ją dla wszystkich.
+
+Aby wyczyścić wszystko, co wysłano w jednym miejscu, użyj **Usuń moje wiadomości**. Na serwerze znajdziesz to w menu pod nazwą serwera (lub po kliknięciu prawym przyciskiem jego ikony); obejmuje każdy kanał, wątek i post. W przypadku DM lub czatu grupowego kliknij go prawym przyciskiem na liście. Wiadomości innych osób pozostaną, a tej operacji nie można cofnąć.
 
 Kliknij cytowany wiersz nad odpowiedzią, aby zobaczyć wiadomość, na którą odpowiada. **Wstecz** na pasku u dołu albo <kbd>Esc</kbd> wraca tam, gdzie byłeś.
 

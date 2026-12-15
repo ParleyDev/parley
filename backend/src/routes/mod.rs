@@ -7,6 +7,7 @@ pub mod guests;
 pub mod admin_user;
 pub mod admin_network;
 pub mod admin_observe;
+pub mod message_cleanup;
 pub mod turn;
 pub mod scheduled;
 pub mod asset_admin;
@@ -102,6 +103,7 @@ pub fn api_router() -> Router<AppState> {
         .merge(admin_user::router())
         .merge(admin_network::router())
         .merge(admin_observe::router())
+        .merge(message_cleanup::router())
         .merge(turn::router())
         .merge(asset_admin::router())
         .merge(users::router())

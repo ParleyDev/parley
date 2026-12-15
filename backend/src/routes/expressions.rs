@@ -6,7 +6,7 @@ use crate::{
     auth::AuthUser,
     error::{AppError, AppResult},
     perms,
-    routes::{guilds::require_member, images::{delete_image, image_url, store_image, MAX_EMOJI, MAX_STICKER}},
+    routes::{images::{delete_image, image_url, store_image, MAX_EMOJI, MAX_STICKER}},
     state::AppState,
 };
 use crate::ratelimit::rl_uploads;

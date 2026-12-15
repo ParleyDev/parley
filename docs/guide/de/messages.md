@@ -2,7 +2,7 @@
 title: Nachrichten
 section: Reden
 summary: Nachrichten schreiben, formatieren, jemanden erwähnen, reagieren, antworten, Dateien anhängen, Umfragen starten, Nachrichten planen und als Lesezeichen speichern.
-source: ee48714c4ed0
+source: 117a2ef12bd9
 ---
 
 ![Eine Unterhaltung mit einer Antwort, Reaktionen und einer Umfrage](shot:messages)
@@ -66,6 +66,8 @@ Klicke auf eine Reaktion unter einer Nachricht, um deine hinzuzufügen, und noch
 - **Antworten** zitiert das Original über deiner Nachricht und benachrichtigt den Autor. Mit <kbd>Esc</kbd> brichst du ab.
 - **Nachricht bearbeiten** ändert, was du geschrieben hast. Bearbeitete Nachrichten zeigen **(bearbeitet)**. Klicke darauf, um frühere Versionen zu sehen.
 - **Nachricht löschen** entfernt sie für alle.
+
+Um alles zu entfernen, was du an einem Ort gesendet hast, nutze **Meine Nachrichten löschen**. In einem Server findest du es im Menü unter dem Servernamen (oder per Rechtsklick auf das Server-Symbol); es gilt für jeden Kanal, jeden Thread und jeden Beitrag dort. Für eine DM oder einen Gruppenchat klickst du ihn in deiner Liste mit der rechten Maustaste an. Die Nachrichten aller anderen bleiben erhalten, und das kann nicht rückgängig gemacht werden.
 
 Klicke auf die zitierte Zeile über einer Antwort, um die Nachricht zu sehen, auf die sie antwortet. **Zurück** in der Leiste unten oder <kbd>Esc</kbd> bringt dich dorthin zurück, wo du warst.
 

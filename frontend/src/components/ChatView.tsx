@@ -2,7 +2,7 @@ import { nameplateClass } from '../lib/cosmetics'
 import { previewText } from '../lib/desktopNotify'
 import { isAssetNameplate, NameplateVideo } from './Nameplate'
 import SummariesButton from './Summaries'
-import { AlarmClock, Disc3, Megaphone, Bookmark, EyeOff, BookmarkMinus, CalendarDays, ChevronRight, CircleUserRound, Crown, Hash, Info, Lock, LockOpen, LogOut, MessageSquareText, MessagesSquare, MoreVertical, Phone, Pin, PinOff, Search, UserPlus, Users, Video, X } from 'lucide-react'
+import { AlarmClock, Disc3, Eraser, Megaphone, Bookmark, EyeOff, BookmarkMinus, CalendarDays, ChevronRight, CircleUserRound, Crown, Hash, Info, Lock, LockOpen, LogOut, MessageSquareText, MessagesSquare, MoreVertical, Phone, Pin, PinOff, Search, UserPlus, Users, Video, X } from 'lucide-react'
 import ContextMenu, { useContextMenu, type MenuEntry } from './ContextMenu'
 import GroupIcon from './GroupIcon'
 import { dmName, isGroup, nameOf } from '../lib/dm'
@@ -41,6 +41,7 @@ import StudioView from './StudioView'
 import { confirmSkipped } from './modals/Confirm'
 import Dropdown from './Dropdown'
 import { globalName, nameIn } from '../lib/names'
+import { deleteMyMessages } from '../lib/deleteMine'
 
 /** Scroll a loaded message into view and flash it. Returns false when it is not in the DOM. */
 export function jumpToMessage(id: string): boolean {
@@ -456,6 +457,7 @@ function GroupMembersPanel({ dm }: { dm: DmChannel }) {
       </div>
       <div className="mt-auto p-2 space-y-1">
         <button onClick={() => openModal({ kind: 'groupMembers', channelId: dm.id })} className="w-full btn-ghost justify-center"><UserPlus size={16} /> {t('Add Friends')}</button>
+        <button onClick={() => void deleteMyMessages({ channel_id: dm.id }, dmName(dm, users, notes))} className="w-full btn-ghost justify-center text-danger" data-delete-my-messages><Eraser size={16} /> {t('Delete My Messages')}</button>
         <button onClick={leave} className="w-full btn-ghost justify-center text-danger" data-leave-group><LogOut size={16} /> {t('Leave Group')}</button>
       </div>
     </aside>

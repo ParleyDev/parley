@@ -2,7 +2,7 @@
 title: Mensagens
 section: Conversando
 summary: Escreva, formate, mencione, reaja, responda, anexe arquivos, crie enquetes, agende e salve mensagens.
-source: ee48714c4ed0
+source: 117a2ef12bd9
 ---
 
 ![Uma conversa com uma resposta, reações e uma enquete](shot:messages)
@@ -66,6 +66,8 @@ Clique em uma reação embaixo de uma mensagem para adicionar a sua, e clique de
 - **Responder** cita a mensagem original acima da sua e notifica quem a escreveu. Pressione <kbd>Esc</kbd> para cancelar.
 - **Editar mensagem** muda o que você escreveu. Mensagens editadas mostram **(editado)**. Clique ali para ver as versões anteriores.
 - **Excluir mensagem** remove a mensagem para todos.
+
+Para apagar tudo o que você enviou em um lugar, use **Excluir minhas mensagens**. Em um servidor, fica no menu sob o nome do servidor (ou clique com o botão direito no ícone dele) e abrange todos os canais, tópicos e publicações. Para uma DM ou conversa em grupo, clique com o botão direito nela na sua lista. As mensagens dos outros continuam, e isso não pode ser desfeito.
 
 Clique na linha citada acima de uma resposta para ver a mensagem que ela responde. **Voltar** na barra de baixo, ou <kbd>Esc</kbd>, leva você de volta para onde estava.
 

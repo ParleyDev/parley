@@ -13,6 +13,7 @@ import AppsPane from './AdminApps'
 import UserDetailPane from './AdminUser'
 import NetworkPane from './AdminNetwork'
 import ServerDetailPane from './AdminServer'
+import MessagePlaces from './AdminMessagePlaces'
 import CosmeticsPane from './AdminCosmetics'
 import ReviewQueue from './AdminDiscovery'
 import { Ban, Bot, Compass, Eraser, FileSearch, Flag, FolderOpen, Gavel, KeyRound, LayoutDashboard, LogOut, Mail, RefreshCw, ScrollText, Megaphone, Eye, UserCog, Briefcase, Server, Share2, ShieldAlert, ShieldCheck, ShieldOff, Trash2, UserCheck, Users, UserX, HardDrive, Upload, Palette, Sparkles, Bell, Medal } from 'lucide-react'
@@ -967,7 +968,7 @@ function UserContentPane() {
   const openModal = useStore((s) => s.openModal)
   const pushToast = useStore((s) => s.pushToast)
   const [data, setData] = useState<UserContent | null>(null)
-  const [tab, setTab] = useState<'uploads' | 'sessions'>('uploads')
+  const [tab, setTab] = useState<'uploads' | 'sessions' | 'places'>('uploads')
   const [sessions, setSessions] = useState<AdminSession[] | null>(null)
   const loadSessions = async () => { try { setSessions(await api.get<AdminSession[]>(`/admin/users/${id}/sessions`)) } catch { setSessions([]) } }
   const load = async () => { try { setData(await api.get<UserContent>(`/admin/users/${id}/content`)); loadSessions() } catch (e) { pushToast((e as Error).message, 'error') } }
@@ -1006,9 +1007,9 @@ function UserContentPane() {
         <button type="button" className="btn-danger py-1 text-xs" onClick={purgeUploads} disabled={totals.attachments === 0 && totals.images === 0} data-admin-purge-uploads>{t('Purge uploads')}</button>
       </div>}
       <div className="mt-5 flex gap-1.5">
-        {(['uploads', 'sessions'] as const).map((k) => <button key={k} type="button" onClick={() => setTab(k)} className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${tab === k ? 'bg-accent text-white' : 'bg-bg-3 text-text-1 hover:text-text-0'}`} data-admin-content-tab={k}>{{ uploads: t('uploads'), sessions: t('sessions') }[k]}</button>)}
+        {(['uploads', 'sessions', 'places'] as const).map((k) => <button key={k} type="button" onClick={() => setTab(k)} className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${tab === k ? 'bg-accent text-white' : 'bg-bg-3 text-text-1 hover:text-text-0'}`} data-admin-content-tab={k}>{{ uploads: t('uploads'), sessions: t('sessions'), places: t('where they wrote') }[k]}</button>)}
       </div>
-      {tab === 'sessions' ? (
+      {tab === 'places' ? <MessagePlaces user={user} onChange={load} /> : tab === 'sessions' ? (
         <div className="mt-3 rounded-xl border border-line bg-bg-1 overflow-hidden" data-admin-sessions>
           <div className="flex items-center justify-between px-3 py-2 border-b border-line text-xs text-text-2">
             <span>{sessions ? (sessions.length === 1 ? t('1 active device (last 30 days)') : t('{n} active devices (last 30 days)', { n: sessions.length })) : t('Loading…')}</span>

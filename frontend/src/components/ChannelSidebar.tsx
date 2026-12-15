@@ -15,7 +15,8 @@ import { mutedTarget } from '../lib/notify'
 import { takeWelcome } from '../lib/welcome'
 import { VoiceTimer } from './CallExtras'
 import { StudioActiveMark, useStudioActive } from './StudioNow'
-import { AudioLines, Hand, Bell, BellOff, BookOpenCheck, ListChecks, Tags, DoorOpen, Flag, EyeOff, Pin, PinOff, Check } from 'lucide-react'
+import { deleteMyMessages } from '../lib/deleteMine'
+import { AudioLines, Eraser, Hand, Bell, BellOff, BookOpenCheck, ListChecks, Tags, DoorOpen, Flag, EyeOff, Pin, PinOff, Check } from 'lucide-react'
 import { togglePinned } from '../lib/pins'
 
 const NO_PINS: string[] = []
@@ -333,6 +334,7 @@ export default function ChannelSidebar({ guildId }: { guildId: string }) {
               {!isOwner && <MenuItem icon={<Flag size={16} />} onClick={() => openModal({ kind: 'report', userId: guild.owner_id, name: guild.name, guildId, server: true })} danger>{t('Report Server')}</MenuItem>}
               {/* Like Discord: deleting a server lives in Server Settings (Overview), behind typing its name; the quick menu
                   only offers leaving, to everyone but the owner. */}
+              <MenuItem icon={<Eraser size={16} />} onClick={() => void deleteMyMessages({ guild_id: guildId }, guild.name)} danger><span data-delete-my-messages>{t('Delete My Messages')}</span></MenuItem>
               {!isOwner && <MenuItem icon={<LogOut size={16} />} onClick={leave} danger>{t('Leave Server')}</MenuItem>}
               {getPrefs().developerMode && <><div className="h-px bg-line my-1" /><MenuItem icon={<Copy size={16} />} onClick={() => void copyText(t('Server ID'), guildId)}>{t('Copy Server ID')}</MenuItem></>}
             </div>

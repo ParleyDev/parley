@@ -2,7 +2,7 @@
 title: Mesajlar
 section: Konuşmak
 summary: Mesaj yaz, biçimlendir, birinden bahset, tepki ver, yanıtla, dosya ekle, anket yap, mesajları zamanla ve yer imlerine ekle.
-source: ee48714c4ed0
+source: 117a2ef12bd9
 ---
 
 ![Yanıt, tepkiler ve anket içeren bir sohbet](shot:messages)
@@ -66,6 +66,8 @@ Seninkini eklemek için mesajın altındaki bir tepkiye tıkla, geri almak için
 - **Yanıtla**, orijinal mesajı seninkinin üstünde alıntılar ve yazarına bildirim gönderir. İptal etmek için <kbd>Esc</kbd>'ye bas.
 - **Mesajı Düzenle** yazdığını değiştirir. Düzenlenen mesajlarda **(düzenlendi)** yazar. Önceki sürümleri görmek için ona tıkla.
 - **Mesajı Sil** mesajı herkes için kaldırır.
+
+Bir yerde gönderdiğin her şeyi temizlemek için **Mesajlarımı Sil** seçeneğini kullan. Bir sunucuda, sunucu adının altındaki menüde bulunur (ya da sunucunun simgesine sağ tıkla) ve oradaki her kanalı, alt başlığı ve gönderiyi kapsar. Bir DM veya grup sohbeti için listende ona sağ tıkla. Diğerlerinin mesajları kalır ve bu işlem geri alınamaz.
 
 Yanıtladığı mesajı görmek için bir yanıtın üstündeki alıntı satırına tıkla. Alttaki çubukta **Geri** ya da <kbd>Esc</kbd> seni bulunduğun yere geri götürür.
 

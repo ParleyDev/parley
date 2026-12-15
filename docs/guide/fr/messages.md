@@ -2,7 +2,7 @@
 title: Messages
 section: Discuter
 summary: Écrire, mettre en forme, mentionner, réagir, répondre, joindre des fichiers, lancer des sondages, programmer des messages et les ajouter aux favoris.
-source: ee48714c4ed0
+source: 117a2ef12bd9
 ---
 
 ![Une conversation avec une réponse, des réactions et un sondage](shot:messages)
@@ -66,6 +66,8 @@ Clique sur une réaction sous un message pour ajouter la tienne, et clique à no
 - **Répondre** cite l'original au-dessus de ton message et prévient son auteur. Appuie sur <kbd>Esc</kbd> pour annuler.
 - **Modifier le message** change ce que tu as écrit. Les messages modifiés indiquent **(modifié)**. Clique dessus pour voir les versions précédentes.
 - **Supprimer le message** le supprime pour tout le monde.
+
+Pour effacer tout ce que tu as envoyé à un endroit, utilise **Supprimer mes messages**. Sur un serveur, c'est dans le menu sous le nom du serveur (ou fais un clic droit sur son icône), et cela couvre chaque salon, fil et publication. Pour un MP ou une discussion de groupe, fais un clic droit dessus dans ta liste. Les messages des autres restent, et c'est irréversible.
 
 Cliquez sur la ligne citée au-dessus d’une réponse pour voir le message auquel elle répond. **Retour** dans la barre du bas, ou <kbd>Esc</kbd>, vous ramène là où vous étiez.
 

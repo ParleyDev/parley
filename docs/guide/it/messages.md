@@ -2,7 +2,7 @@
 title: Messaggi
 section: Conversare
 summary: Scrivi, formatta, menziona, reagisci, rispondi, allega file, crea sondaggi, programma messaggi e salvali nei segnalibri.
-source: ee48714c4ed0
+source: 117a2ef12bd9
 ---
 
 ![Una conversazione con una risposta, delle reazioni e un sondaggio](shot:messages)
@@ -66,6 +66,8 @@ Fai clic su una reazione sotto un messaggio per aggiungere la tua, e di nuovo pe
 - **Rispondi** cita l'originale sopra il tuo messaggio e avvisa chi l'ha scritto. Premi <kbd>Esc</kbd> per annullare.
 - **Modifica messaggio** cambia quello che hai scritto. I messaggi modificati riportano **(modificato)**. Facci clic per vedere le versioni precedenti.
 - **Elimina messaggio** lo rimuove per tutti.
+
+Per cancellare tutto ciò che hai inviato in un posto, usa **Elimina i miei messaggi**. In un server si trova nel menu sotto il nome del server (oppure fai clic destro sulla sua icona) e riguarda ogni canale, thread e post. Per un DM o una chat di gruppo, fai clic destro su di essa nel tuo elenco. I messaggi degli altri restano, e non si può annullare.
 
 Fai clic sulla riga citata sopra una risposta per vedere il messaggio a cui risponde. **Indietro** nella barra in basso, oppure <kbd>Esc</kbd>, ti riporta dov’eri.
 

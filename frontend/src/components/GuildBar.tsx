@@ -1,11 +1,12 @@
 import { LogoMark } from './Logo'
 import CropImg from './CropImg'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Compass, Copy, Folder, FolderInput, Eye, FolderMinus, FolderPlus, LogOut, MailCheck, Plus, Settings, Trash2, UserPlus } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Compass, Copy, Eraser, Folder, FolderInput, Eye, FolderMinus, FolderPlus, LogOut, MailCheck, Plus, Settings, Trash2, UserPlus } from 'lucide-react'
 import { useState, type DragEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink, useMatch, useNavigate } from 'react-router-dom'
 import { guildMentions, guildUnread, isUnread, messageRequests, myGuildPerms, pendingCount, unreadDms, useStore } from '../store'
 import { stopObserving } from '../lib/observe'
+import { deleteMyMessages } from '../lib/deleteMine'
 import Avatar from './Avatar'
 import GroupIcon from './GroupIcon'
 import { dmName, isGroup } from '../lib/dm'
@@ -254,6 +255,7 @@ export function useGuildMenu() {
       ...(has(perms, P.MANAGE_GUILD) || has(perms, P.MANAGE_ROLES) ? [{ label: 'Server Settings', icon: <Settings size={16} />, onClick: () => openModal({ kind: 'guildSettings', guildId }) }] : []),
       ...(has(perms, P.MANAGE_CHANNELS) ? [{ label: 'Create Channel', icon: <Plus size={16} />, onClick: () => openModal({ kind: 'createChannel', guildId }) }] : []),
       'sep',
+      { label: t('Delete My Messages'), icon: <Eraser size={16} />, danger: true, onClick: () => void deleteMyMessages({ guild_id: guildId }, g.name) },
       isOwner ? { label: 'Delete Server', icon: <Trash2 size={16} />, danger: true, onClick: del } : { label: 'Leave Server', icon: <LogOut size={16} />, danger: true, onClick: leave },
       ...(getPrefs().developerMode ? ['sep' as const, { label: 'Copy Server ID', icon: <Copy size={16} />, onClick: () => act(async () => { await navigator.clipboard.writeText(guildId); pushToast(t('Server ID copied')) }) }] : []),
     ]

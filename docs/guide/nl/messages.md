@@ -2,7 +2,7 @@
 title: Berichten
 section: Praten
 summary: Berichten schrijven, opmaken, iemand vermelden, reageren, antwoorden, bestanden toevoegen, peilingen houden, berichten inplannen en als bladwijzer opslaan.
-source: ee48714c4ed0
+source: 117a2ef12bd9
 ---
 
 ![Een gesprek met een antwoord, reacties en een peiling](shot:messages)
@@ -66,6 +66,8 @@ Klik op een reactie onder een bericht om de jouwe toe te voegen, en klik nog een
 - **Beantwoorden** citeert het origineel boven je bericht en stuurt de schrijver een melding. Druk op <kbd>Esc</kbd> om te annuleren.
 - **Bericht bewerken** verandert wat je schreef. Bewerkte berichten tonen **(bewerkt)**. Klik daarop om eerdere versies te zien.
 - **Bericht verwijderen** verwijdert het voor iedereen.
+
+Wil je alles wissen wat je op één plek hebt gestuurd, gebruik dan **Mijn berichten verwijderen**. In een server staat het in het menu onder de servernaam (of klik met rechts op het servericoon) en het geldt voor elk kanaal, elke thread en elk bericht daar. Voor een DM of groepschat klik je er in je lijst met rechts op. De berichten van anderen blijven staan, en dit kan niet ongedaan worden gemaakt.
 
 Klik op de geciteerde regel boven een antwoord om het bericht te zien waarop het reageert. **Terug** in de balk onderaan, of <kbd>Esc</kbd>, brengt je terug naar waar je was.
 

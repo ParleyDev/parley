@@ -2,7 +2,7 @@
 title: Mensajes
 section: Conversar
 summary: Escribe, da formato, menciona, reacciona, responde, adjunta archivos, haz encuestas, programa mensajes y guárdalos en marcadores.
-source: ee48714c4ed0
+source: 117a2ef12bd9
 ---
 
 ![Una conversación con una respuesta, reacciones y una encuesta](shot:messages)
@@ -66,6 +66,8 @@ Haz clic en una reacción bajo un mensaje para añadir la tuya, y vuelve a hacer
 - **Responder** cita el mensaje original encima del tuyo y avisa a su autor. Pulsa <kbd>Esc</kbd> para cancelar.
 - **Editar mensaje** cambia lo que escribiste. Los mensajes editados indican **(editado)**. Haz clic ahí para ver las versiones anteriores.
 - **Eliminar mensaje** lo borra para todos.
+
+Para borrar todo lo que has enviado en un lugar, usa **Eliminar mis mensajes**. En un servidor está en el menú bajo el nombre del servidor (o haz clic derecho en su icono) y abarca todos sus canales, hilos y publicaciones. Para un MD o un chat grupal, haz clic derecho sobre él en tu lista. Los mensajes de los demás se mantienen, y no se puede deshacer.
 
 Haz clic en la línea citada encima de una respuesta para ver el mensaje al que responde. **Atrás** en la barra inferior, o <kbd>Esc</kbd>, te devuelve a donde estabas.
 

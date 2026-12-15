@@ -1,5 +1,5 @@
 import { isAssetNameplate, NameplateVideo } from './Nameplate'
-import { Inbox, LogOut, MailCheck, Pin, PinOff, Plus, Users, X } from 'lucide-react'
+import { Eraser, Inbox, LogOut, MailCheck, Pin, PinOff, Plus, Users, X } from 'lucide-react'
 import GroupIcon from './GroupIcon'
 import { dmName, isGroup } from '../lib/dm'
 import { api } from '../lib/api'
@@ -17,6 +17,7 @@ import { OfficialTag } from './Flair'
 import StyledName from './StyledName'
 import { useT } from '../lib/i18n'
 import { globalName } from '../lib/names'
+import { deleteMyMessages } from '../lib/deleteMine'
 
 export default function DmSidebar() {
   const t = useT()
@@ -54,6 +55,7 @@ export default function DmSidebar() {
     'sep',
     ...notifEntries(d.id, 'Conversation', notifSettings),
     'sep',
+    { label: t('Delete My Messages'), icon: <Eraser size={16} />, danger: true, onClick: () => void deleteMyMessages({ channel_id: d.id }, dmName(d, users, notes)) },
     ...(isGroup(d)
       ? [{ label: t('Leave Group'), icon: <LogOut size={16} />, danger: true, onClick: () => leave(d.id, dmName(d, users, notes)) }]
       : other ? userMenu(other, e.currentTarget.getBoundingClientRect()) : []),
